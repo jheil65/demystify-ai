@@ -268,6 +268,8 @@ footer.site-footer strong{color:var(--charcoal)}
   var stage=document.getElementById("stage"), progress=document.getElementById("progress");
   var STEPS=6, idx=0;
 
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
   function drawProgress(){progress.innerHTML="";for(var i=0;i<STEPS;i++){var s=document.createElement("span");if(i<idx)s.className="done";else if(i===idx)s.className="now";progress.appendChild(s);}}
   function go(){idx++;render();document.getElementById("game").scrollIntoView({behavior:"smooth",block:"start"});}
@@ -367,7 +369,7 @@ footer.site-footer strong{color:var(--charcoal)}
       REASONS.map(function(r,ri){
         var g=GROUPS.filter(function(x){return x.key===r.key;})[0];
         return '<div class="group" data-r="'+ri+'" style="border-left:5px solid '+g.color+'"><h3>'+esc(r.q)+'</h3><div class="choices">'+
-          r.opts.map(function(o,oi){return '<button class="choice" type="button" data-o="'+oi+'">'+esc(o[0])+'</button>';}).join("")+
+          shuffle(r.opts.map(function(o,oi){return [o,oi];})).map(function(p){return '<button class="choice" type="button" data-o="'+p[1]+'">'+esc(p[0][0])+'</button>';}).join("")+
           '</div><p class="fb">'+esc(r.fb)+'</p></div>';
       }).join("")+
       '<div class="box" id="fb" style="--c:var(--blue);--bg:var(--cream)"><h3>📣 One more reason for everyone</h3><p>The check-up was announced only on the barangay Facebook page. Many seniors have no smartphone or data. <b>How</b> you invite people decides <b>who</b> shows up.</p></div><div id="nw"></div>';
@@ -377,7 +379,7 @@ footer.site-footer strong{color:var(--charcoal)}
         b.addEventListener("click",function(){
           if(gEl.classList.contains("done")) return;
           var ok=r.opts[+b.getAttribute("data-o")][1]===1;
-          gEl.querySelectorAll(".choice").forEach(function(c,ci){c.disabled=true; if(r.opts[ci][1]===1) c.classList.add("right");});
+          gEl.querySelectorAll(".choice").forEach(function(c){c.disabled=true; if(r.opts[+c.getAttribute("data-o")][1]===1) c.classList.add("right");});
           if(!ok) b.classList.add("wrong");
           gEl.querySelector(".fb").textContent=(ok?"✓ ":"The likely reason is in green. ")+r.fb;
           gEl.classList.add("done"); done++;
@@ -392,7 +394,7 @@ footer.site-footer strong{color:var(--charcoal)}
     stage.innerHTML=
       '<p class="round-label">Step 5 of 5 · Decide</p>'+
       '<h2 class="round-title">You plan next year\'s Senior Check-Up Day. What do you do?</h2>'+
-      '<div class="choices">'+DECISIONS.map(function(d,i){return '<button class="choice" type="button" data-i="'+i+'">'+esc(d[0])+'<small>'+esc(d[1])+'</small></button>';}).join("")+'</div>'+
+      '<div class="choices">'+shuffle(DECISIONS.map(function(d,i){return [d,i];})).map(function(p){var d=p[0],i=p[1];return '<button class="choice" type="button" data-i="'+i+'">'+esc(d[0])+'<small>'+esc(d[1])+'</small></button>';}).join("")+'</div>'+
       '<div class="box" id="fb"></div><div id="nw"></div>';
     stage.querySelectorAll(".choice").forEach(function(b){
       b.addEventListener("click",function(){

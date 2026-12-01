@@ -275,6 +275,8 @@ footer.site-footer strong{color:var(--charcoal)}
   };
 
   var stage=document.getElementById("stage"), progress=document.getElementById("progress");
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  MESSAGES = shuffle(MESSAGES); // new order every visit, so the answers never form a pattern
   var TOTAL = MESSAGES.length + 2; // 6 messages + fix-it + finale
   var idx=0, agree=0;
 
@@ -329,7 +331,7 @@ footer.site-footer strong{color:var(--charcoal)}
     stage.innerHTML =
       '<p class="round-label">Your turn ✍️</p>'+
       '<h2 class="round-title">Turn the generic draft into a real message</h2>'+
-      '<p style="margin-bottom:12px">Remember the community center post from Message 1? Tap each fix and watch it change.</p>'+
+      '<p style="margin-bottom:12px">Remember the community center post from earlier? Tap each fix and watch it change.</p>'+
       '<div class="fixes">'+FIX.options.map(function(o){
         return '<button class="fix" type="button" data-id="'+o.id+'" aria-pressed="false"><span class="box">✓</span>'+esc(o.label)+'</button>';
       }).join("")+'</div>'+
