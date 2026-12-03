@@ -31,7 +31,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--charcoal); outl
 /* NAV */
 .site-nav { padding-top: 28px; }
 .site-nav-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; border-bottom: 2px solid var(--charcoal); padding-bottom: 12px; }
-.wordmark { font-family: var(--display); font-weight: 700; font-size: 24px; text-decoration: none; padding: 10px 0; }
+.wordmark { font-family: var(--display); font-weight: 700; font-size: 24px; text-decoration: none; padding: 10px 0; display: flex; align-items: center; gap: 12px; }
+.wordmark img { width: 44px; height: 44px; object-fit: cover; border: 2px solid var(--charcoal); flex-shrink: 0; }
 .site-nav-links { display: flex; flex-wrap: wrap; gap: 0 28px; }
 .site-nav-links a { font-weight: 500; font-size: 16px; text-decoration: none; padding: 12px 0; }
 .site-nav a:hover { text-decoration: underline; }
@@ -44,8 +45,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--charcoal); outl
 .hero-subtitle { font-family: var(--display); font-weight: 500; font-size: clamp(1.375rem, 3vw, 1.75rem); line-height: 1.15; }
 .hero-tagline { font-size: clamp(1.0625rem, 2.2vw, 1.25rem); max-width: 34em; }
 .hero-author { display: flex; align-items: center; gap: 18px; border-top: 2px solid var(--charcoal); padding-top: 18px; margin-top: 6px; max-width: 34em; }
-.hero-author img { width: 96px; height: 96px; object-fit: cover; border: 2px solid var(--charcoal); flex-shrink: 0; }
+.hero-author img { width: 112px; height: 112px; object-fit: cover; border: 2px solid var(--charcoal); flex-shrink: 0; }
 .hero-author-name { font-weight: 700; }
+.hero-author-place { margin-top: 6px; font-weight: 500; }
+[id] { scroll-margin-top: 16px; }
 .poster { flex: 1 1 320px; min-height: 340px; background: var(--coral); position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 20px 24px; }
 .poster::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 55%; background-image: radial-gradient(#26262A 22%, transparent 24%); background-size: 14px 14px; opacity: 0.85; }
 .poster span { position: relative; font-family: var(--display); font-weight: 700; font-size: clamp(150px, 20vw, 220px); line-height: 0.8; color: var(--cream); }
@@ -112,6 +115,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--charcoal); outl
   .wrap { padding: 0 20px; }
   .site-nav { padding-top: 16px; }
   .site-nav-links { gap: 0 20px; }
+  .hero-author { align-items: flex-start; }
+  .hero-author img { width: 88px; height: 88px; }
   .hero { padding-top: 28px; padding-bottom: 48px; }
   .hero-inner { gap: 32px; }
   .poster { min-height: 132px; padding: 12px 18px; }
@@ -127,9 +132,14 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--charcoal); outl
 </head>
 <body>
 
-<nav class="site-nav wrap" aria-label="Site">
+<nav class="site-nav wrap" aria-label="On this page">
   <div class="site-nav-inner">
-    <a class="wordmark" href="./">Demystifying AI</a>
+    <a class="wordmark" href="./"><img src="jeff-avatar-duo.jpg" alt="" width="44" height="44">Demystifying AI</a>
+    <div class="site-nav-links">
+      <a href="#begin">Start learning</a>
+      <a href="#mission">The mission</a>
+      <a href="#contact">Contact</a>
+    </div>
   </div>
 </nav>
 
@@ -141,10 +151,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--charcoal); outl
       <p class="hero-subtitle">Human-Centered &amp; Equity-Driven</p>
       <p class="hero-tagline">Make AI work for humans, not the other way around. A free resource hub for educators, professionals, and anyone ready to use AI thoughtfully and equitably.</p>
       <div class="hero-author">
-        <img src="jeff-avatar-duo.jpg" alt="Cartoon portrait of Jeffery Heil" width="96" height="96">
+        <img src="jeff-photo.jpg" alt="Jeffery Heil" width="112" height="112">
         <div>
           <div class="hero-author-name">Built by Jeffery Heil</div>
           <div>30+ years in education | Ed-tech consultant &amp; speaker | Lead Expert for <a href="https://globallearningaccess.com/home" target="_blank" rel="noopener">Global Learning Access</a> | Partial Credit podcast co-host</div>
+          <div class="hero-author-place">Lives in San Diego. Learns and shares globally.</div>
         </div>
       </div>
     </div>
@@ -154,7 +165,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--charcoal); outl
 
 <main>
 
-  <section class="section wrap">
+  <section class="section wrap" id="begin">
     <div class="section-head">
       <h2>How Would You Like to Begin Your Learning Journey?</h2>
       <p>Start with Step 1, or jump to whatever you need.</p>
@@ -224,7 +235,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--charcoal); outl
     </div>
   </section>
 
-  <section class="section wrap">
+  <section class="section wrap" id="mission">
     <div class="mission">
       <div class="eyebrow">The Mission</div>
       <h2>Promote human-centered AI and make AI concepts accessible to all</h2>
@@ -232,7 +243,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--charcoal); outl
     </div>
   </section>
 
-  <section class="section wrap">
+  <section class="section wrap" id="contact">
     <div class="section-head">
       <h2>Looking for More?</h2>
     </div>
