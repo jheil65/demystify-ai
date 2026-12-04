@@ -577,6 +577,12 @@ h3{font-size:1.25rem;line-height:1.2;font-weight:700}
 .completion .next-btn,.completion .check-btn,.completion .start-btn{margin-left:0}
 .completion p{color:var(--charcoal)!important;max-width:38em}
 h1 .accent{color:var(--coral)}
+
+/* three-way version switch */
+.region-toggle{flex-wrap:wrap;row-gap:6px}
+.region-toggle a:first-child{border-right-width:2px}
+.region-toggle a:not(:first-child){border-left-width:0}
+.region-toggle a:last-child{border-left-width:0}
 </style>
 </head>
 <body>
@@ -604,6 +610,7 @@ h1 .accent{color:var(--coral)}
   <div class="region-toggle" role="group" aria-label="Choose a version">
     <a href="human-in-the-loop-simulator.html">United States</a>
     <a href="human-in-the-loop-simulator-ph.html" class="active">Philippines</a>
+    <a href="human-in-the-loop-simulator-es.html" lang="es" hreflang="es">Español</a>
   </div>
 
   <!-- Intro -->

@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador Human-in-the-Loop (Español) · Demystifying AI for All</title>
+<meta name="description" content="Practica la supervisión humana en situaciones reales con IA. Decide cómo responder, recibe comentarios y mira tu puntaje. Gratis y sin registro.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{
+  --cream:#EFE3CC;--cream-light:#F7EEDD;--charcoal:#26262A;--coral:#E8452C;--red-text:#B5321E;--coral-light:#F0705A;
+  --bg:var(--cream);--surface:var(--cream-light);--text:var(--charcoal);--text-muted:#4A4842;
+  --accent:var(--charcoal);--accent-light:var(--cream);
+  --human:var(--charcoal);--human-light:var(--cream-light);--traditional:var(--charcoal);--traditional-light:var(--cream);
+  --success:var(--charcoal);--success-light:var(--cream-light);--warning:var(--charcoal);--warning-light:var(--cream-light);
+  --danger:var(--red-text);--danger-light:var(--cream-light);--border:var(--charcoal);--radius:0;
+}
+
+* { box-sizing: border-box; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Hanken Grotesk', Arial, sans-serif;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: 'Zilla Slab', Georgia, serif; text-wrap: balance; }
+h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); font-weight: 700; }
+h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.75rem; }
+h3 { font-size: 1.1rem; font-weight: 600; }
+
+.container { max-width: 800px; margin: 0 auto; padding-block: 2rem; }
+
+.hero {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  margin-bottom: 1.5rem;
+}
+.hero p { color: var(--text-muted); font-size: 1.05rem; max-width: 550px; margin: 0.75rem auto 0; }
+.emoji { font-size: 1.25em; }
+
+.score-bar {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  margin-bottom: 1.5rem;
+}
+.score-item {
+  text-align: center;
+}
+.score-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.score-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-family: 'Zilla Slab', Georgia, serif;
+}
+.score-value.hcai { color: var(--success); }
+.score-value.risk { color: var(--danger); }
+
+.scenario-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.scenario-header {
+  background: var(--accent-light);
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.scenario-num {
+  background: var(--accent);
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.scenario-context {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.scenario-body {
+  padding: 1.5rem;
+}
+
+.situation {
+  background: var(--bg);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  border-radius: 0;
+  margin-bottom: 1.5rem;
+}
+.situation-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+}
+
+.ai-output {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.ai-output-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+}
+.ai-output-content {
+  font-size: 0.95rem;
+  padding-left: 1.75rem;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.choice-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 0;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+  font-size: 0.95rem;
+}
+.choice-btn:hover {
+  border-color: var(--accent);
+  transform: translateX(4px);
+}
+.choice-btn.selected {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+.choice-btn.correct {
+  border-color: var(--success);
+  background: var(--success-light);
+}
+.choice-btn.incorrect {
+  border-color: var(--danger);
+  background: var(--danger-light);
+}
+.choice-btn:disabled {
+  cursor: default;
+  transform: none;
+}
+.choice-letter {
+  width: 28px;
+  height: 28px;
+  border-radius: 0;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.choice-btn.correct .choice-letter { background: var(--success); color: white; }
+.choice-btn.incorrect .choice-letter { background: var(--danger); color: white; }
+
+.feedback-panel {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border-radius: 0;
+  display: none;
+}
+.feedback-panel.show { display: block; }
+.feedback-panel.success {
+  background: var(--success-light);
+  border: 1px solid var(--success);
+}
+.feedback-panel.warning {
+  background: var(--warning-light);
+  border: 1px solid var(--warning);
+}
+.feedback-panel.danger {
+  background: var(--danger-light);
+  border: 1px solid var(--danger);
+}
+.feedback-title {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.feedback-panel.success .feedback-title { color: var(--success); }
+.feedback-panel.warning .feedback-title { color: var(--warning); }
+.feedback-panel.danger .feedback-title { color: var(--danger); }
+
+.hcai-principle {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  padding: 1rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+.hcai-principle strong { color: var(--accent); }
+
+.next-btn {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  margin: 1.5rem auto 0;
+  padding: 1rem 2rem;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.next-btn:hover { transform: translateY(-2px); box-shadow: none; }
+
+.reflection-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  padding: 2rem;
+  margin-top: 1.5rem;
+}
+.reflection-prompt {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  border-radius: 0;
+  margin-bottom: 1rem;
+}
+/* Quiz styles */
+.quiz-question {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.quiz-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: var(--accent);
+  color: white;
+  border-radius: 0;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-right: 0.75rem;
+}
+.quiz-text { font-weight: 500; display: inline; }
+.quiz-options { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem; }
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 0;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.quiz-option:hover { border-color: var(--accent); }
+.quiz-option.selected { border-color: var(--accent); background: var(--accent-light); }
+.quiz-option.correct { border-color: var(--success); background: var(--success-light); }
+.quiz-option.incorrect { border-color: var(--danger); background: var(--danger-light); }
+.quiz-option.disabled { pointer-events: none; }
+.quiz-radio {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border);
+  border-radius: 0;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.quiz-option.selected .quiz-radio { border-color: var(--accent); background: var(--accent); }
+.quiz-option.correct .quiz-radio { border-color: var(--success); background: var(--success); }
+.quiz-option.incorrect .quiz-radio { border-color: var(--danger); background: var(--danger); }
+.quiz-radio::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 0;
+  background: white;
+  display: none;
+}
+.quiz-option.selected .quiz-radio::after,
+.quiz-option.correct .quiz-radio::after,
+.quiz-option.incorrect .quiz-radio::after { display: block; }
+.quiz-feedback {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0;
+  font-size: 0.9rem;
+  display: none;
+}
+.quiz-feedback.show { display: block; }
+.quiz-feedback.correct { background: var(--success-light); border: 1px solid var(--success); }
+.quiz-feedback.incorrect { background: var(--danger-light); border: 1px solid var(--danger); }
+
+.completion {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0;
+}
+.completion .big-emoji { font-size: 4rem; display: block; margin-bottom: 1rem; }
+.completion h2 { color: var(--success); margin-bottom: 1rem; }
+.final-score {
+  font-size: 3rem;
+  font-weight: 700;
+  font-family: 'Zilla Slab', Georgia, serif;
+  color: var(--success);
+  margin: 1rem 0;
+}
+.score-breakdown {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin: 1.5rem 0;
+  flex-wrap: wrap;
+}
+.breakdown-item {
+  text-align: center;
+}
+.breakdown-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: 'Zilla Slab', Georgia, serif;
+}
+.breakdown-value.good { color: var(--success); }
+.breakdown-value.ok { color: var(--warning); }
+.breakdown-value.bad { color: var(--danger); }
+.breakdown-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.step { display: none; }
+.step.active { display: block; }
+
+.intro-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  padding: 2rem;
+  text-align: center;
+}
+.intro-card h2 { margin-bottom: 1rem; }
+.intro-card p { color: var(--text-muted); margin-bottom: 1.5rem; }
+.start-btn {
+  display: inline-block;
+  padding: 1rem 3rem;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.start-btn:hover { transform: translateY(-2px); }
+
+.principles-list {
+  text-align: left;
+  max-width: 500px;
+  margin: 1.5rem auto;
+  padding: 0;
+  list-style: none;
+}
+.principles-list li {
+  padding: 0.75rem 0;
+  padding-left: 2rem;
+  position: relative;
+  border-bottom: 1px solid var(--border);
+}
+.principles-list li:last-child { border-bottom: none; }
+.principles-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--success);
+  font-weight: bold;
+}
+
+/* Region Toggle */
+.region-toggle {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+.region-toggle a {
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--border);
+  color: var(--text-muted);
+  transition: all 0.2s;
+}
+.region-toggle a:first-child {
+  border-radius: 0;
+  border-right: 1px solid var(--border);
+}
+.region-toggle a:last-child {
+  border-radius: 0;
+  border-left: 1px solid var(--border);
+}
+.region-toggle a.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+.region-toggle a:hover:not(.active) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .scenario-body { padding: 1rem; }
+  .score-bar { gap: 1rem; }
+  .score-value { font-size: 1.5rem; }
+}
+
+/* ---- demystify-site-style ---- */
+body{font-size:17px;line-height:1.55}
+a{color:var(--charcoal)}
+a:focus-visible,button:focus-visible,.quiz-option:focus-visible{outline:3px solid var(--charcoal);outline-offset:3px}
+h1{font-size:clamp(2.25rem,6vw,3.75rem);line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,3.6vw,2rem);line-height:1.15}
+h3{font-size:1.25rem;line-height:1.2;font-weight:700}
+.hero{text-align:left;padding:2rem 0 1rem;margin-bottom:1rem}
+.hero p{margin:1rem 0 0;font-size:clamp(1.0625rem,2.2vw,1.25rem);max-width:34em}
+.emoji,.big-emoji,.case-icon{display:none}
+.region-toggle{justify-content:flex-start;margin-bottom:1.5rem}
+.region-toggle a{font-size:16px;font-weight:700;color:var(--charcoal);border:2px solid var(--charcoal);background:var(--cream-light);padding:9px 14px}
+.region-toggle a:first-child{border-right-width:1px}
+.region-toggle a:last-child{border-left-width:1px}
+.region-toggle a.active{background:var(--charcoal);color:var(--cream)}
+.region-toggle a:hover:not(.active){color:var(--charcoal);text-decoration:underline}
+.section,.intro-card,.scenario-card,.completion,.score-bar,.quiz-question,.case-study,.concept-card,.tip-box{border:2px solid var(--charcoal)}
+.intro-card{text-align:left}
+.progress-step{background:var(--cream-light);border:2px solid var(--charcoal);height:10px}
+.progress-step.active{background:var(--coral);border-color:var(--coral)}
+.progress-step.complete{background:var(--charcoal)}
+.concept-card.human{border-color:var(--red-text)}
+.plane-cell.highlight{border-color:var(--red-text)}
+.quiz-option,.choice-btn{border:2px solid var(--charcoal);font-family:inherit;font-size:17px;color:var(--charcoal);background:var(--cream-light)}
+.quiz-option:hover,.choice-btn:hover{text-decoration:underline}
+.quiz-option.selected,.choice-btn.selected{background:var(--cream);box-shadow:inset 0 0 0 2px var(--charcoal)}
+.quiz-radio{border-color:var(--charcoal)}
+.quiz-option.selected .quiz-radio{background:var(--charcoal);border-color:var(--charcoal)}
+.quiz-option.correct,.choice-btn.correct{background:var(--charcoal);border-color:var(--charcoal);color:var(--cream);box-shadow:none}
+.quiz-option.correct .quiz-radio{background:var(--cream);border-color:var(--cream)}
+.quiz-option.correct .quiz-radio::after{background:var(--charcoal)}
+.choice-btn.correct .choice-letter{background:var(--cream);color:var(--charcoal)}
+.quiz-option.incorrect,.choice-btn.incorrect{background:var(--cream);border:3px solid var(--coral);box-shadow:none}
+.quiz-option.incorrect .quiz-radio{background:var(--coral);border-color:var(--coral)}
+.choice-letter{background:var(--charcoal);color:var(--cream)}
+.choice-btn.incorrect .choice-letter{background:var(--charcoal);color:var(--cream)}
+.quiz-feedback.correct,.feedback-panel.success{background:var(--cream-light);border:2px solid var(--charcoal)}
+.quiz-feedback.incorrect,.feedback-panel.danger{background:var(--cream-light);border:3px solid var(--coral)}
+.feedback-panel.warning{background:var(--cream-light);border:2px dashed var(--charcoal)}
+.feedback-panel.success .feedback-title,.feedback-panel.warning .feedback-title,.feedback-panel.danger .feedback-title{color:var(--charcoal)}
+.reflection-prompt{border:2px dashed var(--charcoal);background:var(--cream)}
+.situation{border:none;background:var(--cream)}
+.situation-label,.case-analysis h4,.y-axis-label,.x-axis-label,.score-label{color:var(--red-text);font-weight:700;letter-spacing:.14em}
+.case-scenario{border-left:3px solid var(--charcoal);color:var(--charcoal)}
+.ai-output{background:var(--cream);border:2px solid var(--charcoal)}
+.nav-btn,.check-btn,.next-btn,.start-btn{font-family:inherit;font-size:17px;font-weight:700;border:2px solid var(--charcoal)}
+.nav-btn.primary,.check-btn,.next-btn,.start-btn{background:var(--charcoal);color:var(--cream)}
+.nav-btn.secondary{background:var(--cream-light);color:var(--charcoal)}
+.nav-btn:hover,.check-btn:hover,.next-btn:hover,.start-btn:hover{text-decoration:underline;box-shadow:none}
+.answer-box{border:2px solid var(--charcoal);background:var(--cream);font-size:17px}
+.answer-box:focus{outline:3px solid var(--charcoal);outline-offset:2px;box-shadow:none}
+.quiz-num,.scenario-num{background:var(--charcoal);color:var(--cream)}
+.score-value.hcai,.breakdown-value.good,.breakdown-value.ok,.final-score,.quiz-score,.completion h2{color:var(--charcoal)}
+.score-value.risk,.breakdown-value.bad{color:var(--red-text)}
+.principles-list li::before{color:var(--charcoal)}
+.cell-desc,.y-label,.x-label,.quiz-score-label,.hero p{color:var(--charcoal)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.quiz-radio,.quiz-radio::after{border-radius:50%}
+.nav-btn:hover,.check-btn:hover,.next-btn:hover,.start-btn:hover,.choice-btn:hover{transform:none}
+.concept-card.human{background:var(--charcoal);color:var(--cream);border-color:var(--charcoal)}
+.concept-card.human h3{color:var(--cream)}
+.concept-card.traditional{background:var(--cream-light)}
+.plane-cells{border:2px solid var(--charcoal);background:var(--charcoal)}
+.plane-cell.highlight{background:var(--charcoal);border:none;color:var(--cream)}
+.plane-cell.highlight .cell-desc{color:var(--cream)}
+.case-header{border-bottom:2px solid var(--charcoal)}
+.case-header.human{background:var(--charcoal);color:var(--cream)}
+.case-header.human .case-label{background:var(--cream);color:var(--charcoal)}
+.case-header.traditional .case-label{background:var(--charcoal);color:var(--cream)}
+.case-label{letter-spacing:.14em;font-size:13px;font-weight:700}
+.case-takeaway{border:2px dashed var(--charcoal);border-radius:0}
+.scenario-header{background:var(--charcoal);color:var(--cream);border-bottom:none}
+.scenario-num{background:var(--cream);color:var(--charcoal)}
+.quiz-option.incorrect,.choice-btn.incorrect{border:3px solid var(--red-text)}
+.quiz-option.incorrect .quiz-radio{background:var(--red-text);border-color:var(--red-text)}
+.quiz-feedback.incorrect,.feedback-panel.danger{border:3px solid var(--red-text)}
+.feedback-panel.danger .feedback-title{color:var(--red-text)}
+.completion{text-align:left;background:var(--coral);color:var(--charcoal);border:none;padding:2.5rem 2rem}
+.completion h2{font-size:clamp(2.25rem,7vw,4rem);line-height:1;color:var(--cream);margin-bottom:1rem}
+.completion p{font-weight:500}
+.completion .final-score{color:var(--cream);font-size:clamp(4rem,14vw,7rem);line-height:1;margin:.25rem 0}
+.completion .score-breakdown{justify-content:flex-start;background:var(--cream-light);border:2px solid var(--charcoal);padding:1rem 1.5rem}
+.completion .breakdown-item{text-align:left}
+.completion .hcai-principle{background:var(--cream-light);border:2px solid var(--charcoal);margin-left:0!important}
+.completion .nav-btn.secondary{background:var(--cream-light)}
+.score-bar{justify-content:flex-start;gap:2.5rem;padding:1rem 1.5rem}
+.score-item{text-align:left}
+.quiz-results{text-align:left;border:2px solid var(--charcoal)}
+.hcai-principle{border:2px solid var(--charcoal)}
+.ai-output-header{color:var(--red-text);text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:700}
+.breakdown-label,.case-analysis h4,.situation-label,.score-label{font-size:13px;text-transform:uppercase}
+.quiz-feedback,.feedback-panel,.case-takeaway,.tip-box,.case-analysis li,.concept-card ul,.cell-desc{font-size:16px}
+.cell-title{font-size:16px}
+@media (max-width:600px){.container{padding-block:1rem}.score-bar{gap:1.25rem}.completion{padding:2rem 1.25rem}}
+.site-nav{padding:28px 40px 0;font-family:'Hanken Grotesk',Arial,sans-serif}
+.site-nav-inner{max-width:1168px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;border-bottom:2px solid var(--charcoal);padding-bottom:12px}
+.wordmark{font-family:'Zilla Slab',Georgia,serif;font-weight:700;font-size:24px;text-decoration:none;padding:10px 0;color:var(--charcoal)}
+.site-nav-links{display:flex;flex-wrap:wrap;gap:0 28px}
+.site-nav-links a{font-weight:500;font-size:16px;text-decoration:none;padding:12px 0;color:var(--charcoal)}
+.site-nav a:hover{text-decoration:underline}
+.site-nav-links a[aria-current="page"]{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.site-footer{max-width:900px;margin:0 auto;padding:8px 0 40px;font-size:16px;line-height:1.5}
+.site-footer::before{content:'';display:block;border-top:2px solid var(--charcoal);margin-bottom:18px}
+.site-footer p{margin:0 0 4px;max-width:75ch}
+.site-footer a{color:var(--charcoal)}
+@media (max-width:600px){.site-nav{padding:16px 4px 0}.site-nav-links{gap:0 20px}}
+.progress-bar{padding:0}
+.scenario-context{color:var(--cream)}
+.choice-btn:disabled:hover,.quiz-option.disabled:hover{text-decoration:none}
+.completion .next-btn,.completion .check-btn,.completion .start-btn{margin-left:0}
+.completion p{color:var(--charcoal)!important;max-width:38em}
+h1 .accent{color:var(--coral)}
+
+/* three-way version switch */
+.region-toggle{flex-wrap:wrap;row-gap:6px}
+.region-toggle a:first-child{border-right-width:2px}
+.region-toggle a:not(:first-child){border-left-width:0}
+.region-toggle a:last-child{border-left-width:0}
+</style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Site">
+  <div class="site-nav-inner">
+    <a class="wordmark" href="../">Demystifying AI</a>
+    <div class="site-nav-links">
+      <a href="../learn.html">Learn AI</a>
+      <a href="../toolbox/">AI Toolbox</a>
+      <a href="./" aria-current="page">Activities</a>
+      <a href="../playground/">AI Playground</a>
+      <a href="../spark-intro/">SPARK AI Express</a>
+    </div>
+  </div>
+</nav>
+
+
+<main class="container">
+  <div class="hero">
+    <h1>Simulador <span class="accent">Human</span>-in-the-Loop</h1>
+    <p>Practica cómo tomar decisiones que te mantienen al mando cuando trabajas con IA</p>
+  </div>
+
+  <div class="region-toggle" role="group" aria-label="Elige una versión">
+    <a href="human-in-the-loop-simulator.html">United States</a>
+    <a href="human-in-the-loop-simulator-ph.html">Philippines</a>
+    <a href="human-in-the-loop-simulator-es.html" lang="es" hreflang="es" class="active">Español</a>
+  </div>
+
+  <!-- Intro -->
+  <div class="step active" id="intro">
+    <div class="intro-card">
+      <h2>Tu misión</h2>
+      <p>Vas a enfrentar situaciones reales en las que la IA ofrece ayudarte. Tu tarea es decidir cómo responder de manera que <strong>tú</strong> sigas al mando de las decisiones importantes.</p>
+      <p><em lang="en">Human-in-the-loop</em> quiere decir «una persona en el circuito»: alguien que revisa lo que hace la IA y toma la decisión final. <strong>HCAI</strong> son las siglas en inglés de «IA centrada en el ser humano».</p>
+
+      <ul class="principles-list">
+        <li>Revisa lo que produce la IA antes de actuar</li>
+        <li>Mantén la supervisión de las decisiones que tienen consecuencias</li>
+        <li>Usa la IA como herramienta, no como reemplazo de tu criterio</li>
+        <li>Aprende cuándo cuestionar o descartar lo que sugiere la IA</li>
+      </ul>
+
+      <button class="start-btn" onclick="startSimulation()">Comenzar la simulación →</button>
+    </div>
+  </div>
+
+  <!-- Simulation -->
+  <div class="step" id="simulation">
+    <div class="score-bar">
+      <div class="score-item">
+        <div class="score-label">Escenario</div>
+        <div class="score-value" id="currentScenario">1</div>
+      </div>
+      <div class="score-item">
+        <div class="score-label">Puntos HCAI</div>
+        <div class="score-value hcai" id="hcaiScore">0</div>
+      </div>
+      <div class="score-item">
+        <div class="score-label">Puntos de riesgo</div>
+        <div class="score-value risk" id="riskScore">0</div>
+      </div>
+    </div>
+
+    <div id="scenarioContainer"></div>
+  </div>
+
+  <!-- Reflection -->
+  <div class="step" id="reflection">
+    <div class="reflection-section">
+      <h2>Comprueba lo que aprendiste</h2>
+      <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Antes de ver tus resultados, responde estas preguntas sobre la IA con una persona en el circuito.</p>
+
+      <div class="quiz-question" data-correct="b">
+        <div class="quiz-num">1</div>
+        <div class="quiz-text">¿Cuál es el principal beneficio de mantener a una persona «en el circuito» cuando la IA participa en una decisión?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" data-value="a" onclick="selectQuizOption(this)">
+            <div class="quiz-radio"></div>
+            <span>Hace que los sistemas de IA funcionen más rápido</span>
+          </div>
+          <div class="quiz-option" data-value="b" onclick="selectQuizOption(this)">
+            <div class="quiz-radio"></div>
+            <span>Las personas pueden detectar errores y aportar contexto que la IA no ve</span>
+          </div>
+          <div class="quiz-option" data-value="c" onclick="selectQuizOption(this)">
+            <div class="quiz-radio"></div>
+            <span>Reduce la necesidad de datos de entrenamiento</span>
+          </div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz-question" data-correct="c">
+        <div class="quiz-num">2</div>
+        <div class="quiz-text">En áreas de alto riesgo (salud, contratación, finanzas), el mejor enfoque de HCAI normalmente:</div>
+        <div class="quiz-options">
+          <div class="quiz-option" data-value="a" onclick="selectQuizOption(this)">
+            <div class="quiz-radio"></div>
+            <span>Elimina la IA por completo para evitar riesgos</span>
+          </div>
+          <div class="quiz-option" data-value="b" onclick="selectQuizOption(this)">
+            <div class="quiz-radio"></div>
+            <span>Deja que la IA tome las decisiones finales para ser más eficiente</span>
+          </div>
+          <div class="quiz-option" data-value="c" onclick="selectQuizOption(this)">
+            <div class="quiz-radio"></div>
+            <span>Usa la IA como apoyo mientras las personas toman las decisiones finales</span>
+          </div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <button class="next-btn" onclick="checkReflectionQuiz()" id="checkQuizBtn">Revisar respuestas</button>
+      <button class="next-btn" onclick="showCompletion()" id="resultsBtn" style="display: none;">Ver mis resultados →</button>
+    </div>
+  </div>
+
+  <!-- Completion -->
+  <div class="step" id="completion">
+    <div class="completion">
+      <h2>¡Simulación completada!</h2>
+
+      <div class="final-score" id="finalScore">0</div>
+      <p>Puntos HCAI obtenidos</p>
+
+      <div class="score-breakdown">
+        <div class="breakdown-item">
+          <div class="breakdown-value good" id="optimalCount">0</div>
+          <div class="breakdown-label">Decisiones óptimas</div>
+        </div>
+        <div class="breakdown-item">
+          <div class="breakdown-value ok" id="acceptableCount">0</div>
+          <div class="breakdown-label">Decisiones aceptables</div>
+        </div>
+        <div class="breakdown-item">
+          <div class="breakdown-value bad" id="riskyCount">0</div>
+          <div class="breakdown-label">Decisiones arriesgadas</div>
+        </div>
+      </div>
+
+      <div class="hcai-principle" style="text-align: left; max-width: 500px; margin: 1.5rem auto;">
+        <strong>Idea clave:</strong> Tener a una persona en el circuito significa mantenerte atento a lo que produce la IA, no confiar a ciegas. Las mejores decisiones siempre incluyeron revisar, verificar o conservar tu capacidad de decir que no.
+      </div>
+
+      <button class="next-btn" onclick="restart()">Intentar de nuevo</button>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>Parte de <a href="../">Demystifying AI for All</a>. Creado por <strong>Jeffery Heil</strong>, educador, consultor de tecnología educativa y conferencista. © 2026 Jeffery Heil.</p>
+  <p>Un recurso gratuito y de desarrollo independiente para ayudar a cualquier persona a entender la IA. Algunas de mis actividades también complementan los cursos y la capacitación que dirijo para <a href="https://globallearningaccess.com/home" target="_blank" rel="noopener">Global Learning Access</a>.</p>
+  <p>Puedes usarlo y compartirlo gratis, dando crédito y sin fines comerciales, bajo la licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>. Los logotipos y las fuentes citadas pertenecen a sus dueños.</p>
+</footer>
+
+<script>
+const scenarios = [
+  {
+    "context": "Trabajo",
+    "situation": "Tu asistente de IA redactó un correo importante para un cliente en el que explica el retraso de un proyecto. El borrador se disculpa y ofrece un descuento del 10% que no has consultado con tu gerente.",
+    "aiOutput": "Estimado cliente: Le pedimos una sincera disculpa por el retraso. Como muestra de buena voluntad, queremos ofrecerle un 10% de descuento en su próxima factura. Esperamos que esto demuestre nuestro compromiso con su satisfacción...",
+    "choices": [
+      {
+        "text": "Lo envío de inmediato. La IA sabe cómo manejar estas situaciones.",
+        "points": -2,
+        "type": "risky",
+        "feedback": "Enviarlo sin revisarlo regala un descuento que no tenías autorización para ofrecer. Esto podría causarte problemas con tu gerente y sentar un mal precedente."
+      },
+      {
+        "text": "Reviso el correo, quito la oferta de descuento y agrego fechas concretas antes de enviarlo.",
+        "points": 3,
+        "type": "optimal",
+        "feedback": "Mantuviste el control: revisaste el contenido, quitaste compromisos no autorizados y agregaste información que solo tú conoces."
+      },
+      {
+        "text": "Se lo reenvío a mi gerente para que decida.",
+        "points": 1,
+        "type": "acceptable",
+        "feedback": "Es una precaución razonable, aunque pudiste editarlo tú y hacerte más responsable del mensaje."
+      },
+      {
+        "text": "Lo borro y escribo mi propio correo desde cero.",
+        "points": 0,
+        "type": "acceptable",
+        "feedback": "Es seguro, pero perdiste la oportunidad de usar la IA como punto de partida. La meta es trabajar CON la IA, no evitarla."
+      }
+    ],
+    "principle": "Revisa siempre los mensajes generados por IA antes de enviarlos, sobre todo cuando incluyen compromisos o promesas."
+  },
+  {
+    "context": "Educación",
+    "situation": "Eres docente y una herramienta de IA calificó automáticamente los ensayos de tus estudiantes y les asignó la calificación final. Una estudiante que suele destacar recibió una C, y otro al que le cuesta trabajo recibió una A+.",
+    "aiOutput": "Calificación terminada. 24 ensayos procesados. Promedio: B. Ensayos marcados para revisión: 0. Todas las calificaciones se registraron automáticamente en el libro de calificaciones.",
+    "choices": [
+      {
+        "text": "Confío en la calificación de la IA. De todos modos es más objetiva que el criterio humano.",
+        "points": -2,
+        "type": "risky",
+        "feedback": "La IA puede pasar por alto el contexto, la creatividad y el progreso que tú sí reconocerías. Registrar las calificaciones sin revisarlas deja fuera por completo tu criterio profesional."
+      },
+      {
+        "text": "Reviso yo las dos calificaciones sorprendentes antes de que sean definitivas.",
+        "points": 2,
+        "type": "acceptable",
+        "feedback": "Buen instinto al revisar los casos extraños, pero conviene revisar más que solo los sorprendentes para asegurar que la calificación sea pareja."
+      },
+      {
+        "text": "Reviso todos los ensayos antes de dar por definitiva cualquier calificación, y uso los puntajes de la IA como un dato más junto con mi propia evaluación.",
+        "points": 3,
+        "type": "optimal",
+        "feedback": "Así mantienes todo el control mientras la IA apoya tu trabajo. Tu criterio profesional sigue en el centro."
+      },
+      {
+        "text": "Desactivo la calificación con IA y califico todo a mano.",
+        "points": 0,
+        "type": "acceptable",
+        "feedback": "Es seguro, pero rechazas una herramienta que podría ayudarte. La meta es usarla con cuidado, no evitarla."
+      }
+    ],
+    "principle": "La IA puede ayudar a calificar, pero las calificaciones finales deben reflejar el criterio humano, sobre todo en evaluaciones subjetivas como los ensayos."
+  },
+  {
+    "context": "Salud",
+    "situation": "Una herramienta de diagnóstico con IA sugiere que tu paciente probablemente tiene una enfermedad poco común, según sus síntomas. La IA tiene un 73% de confianza. El paciente está nervioso y pregunta qué tiene.",
+    "aiOutput": "El análisis sugiere la Condición X con un 73% de confianza. Se recomienda: referir a un especialista y hacer más pruebas. Nota: esta es solo una evaluación preliminar.",
+    "choices": [
+      {
+        "text": "Le digo al paciente que probablemente tiene la Condición X, porque la IA casi siempre acierta.",
+        "points": -2,
+        "type": "risky",
+        "feedback": "Un 73% de confianza significa un 27% de probabilidad de error. Presentar un análisis preliminar de la IA como diagnóstico puede causar angustia innecesaria o llevar a un tratamiento equivocado."
+      },
+      {
+        "text": "Ordeno las pruebas recomendadas, le explico que estoy investigando posibilidades y programo una cita de seguimiento para hablar de los resultados.",
+        "points": 3,
+        "type": "optimal",
+        "feedback": "Usaste la sugerencia de la IA para guiar los siguientes pasos, y seguiste siendo tú quien decide y quien habla con el paciente."
+      },
+      {
+        "text": "Ignoro a la IA y me baso solo en mi propia evaluación.",
+        "points": 0,
+        "type": "acceptable",
+        "feedback": "El criterio humano es fundamental, pero descartar una herramienta que podría detectar algo que se te pasó tampoco es lo ideal."
+      },
+      {
+        "text": "Le muestro al paciente el resultado de la IA y dejo que decida qué hacer.",
+        "points": -1,
+        "type": "risky",
+        "feedback": "Los pacientes merecen información, pero entregarles el resultado de la IA sin explicación les pasa tu responsabilidad y puede causar confusión o pánico."
+      }
+    ],
+    "principle": "Las sugerencias de diagnóstico de la IA deben informar el criterio clínico, no reemplazarlo. Comunica con cuidado los hallazgos preliminares a los pacientes."
+  },
+  {
+    "context": "Finanzas",
+    "situation": "Tu IA de inversiones recomienda vender de inmediato una acción que bajó 15% hoy y advierte que habrá más pérdidas. Compraste esa acción por sus fundamentos a largo plazo.",
+    "aiOutput": "ALERTA: la acción XYZ bajó 15%. El análisis de patrones indica un 78% de probabilidad de que siga bajando. Recomendación: VENDER de inmediato para reducir las pérdidas.",
+    "choices": [
+      {
+        "text": "Vendo de inmediato. La IA ve patrones que las personas no podemos ver.",
+        "points": -1,
+        "type": "risky",
+        "feedback": "Reaccionar a alertas de corto plazo puede hacer definitivas tus pérdidas y contradecir tu estrategia de inversión. La IA no conoce tu situación financiera completa."
+      },
+      {
+        "text": "Reviso por qué bajó la acción, repaso mis razones originales para comprarla y luego decido si la conservo, la vendo o compro más.",
+        "points": 3,
+        "type": "optimal",
+        "feedback": "Usaste la alerta como una invitación a pensar, no como una orden. Mantuviste tu estrategia y te mantuviste al tanto."
+      },
+      {
+        "text": "Ignoro la alerta de la IA por completo.",
+        "points": 0,
+        "type": "acceptable",
+        "feedback": "Mantener tu estrategia está bien, pero ignorar por completo la información nueva tampoco es lo ideal."
+      },
+      {
+        "text": "Llamo a mi asesor financiero para tener una opinión humana antes de decidir.",
+        "points": 2,
+        "type": "acceptable",
+        "feedback": "Pedir la opinión de un experto es sensato cuando la decisión es importante. Buscaste el criterio humano en el momento adecuado."
+      }
+    ],
+    "principle": "Las predicciones de la IA sobre el mercado son probabilidades, no certezas. Úsalas como un dato más, junto con tu propia investigación y tu estrategia."
+  },
+  {
+    "context": "Contratación",
+    "situation": "La herramienta de IA que tu empresa usa para filtrar solicitudes ordenó a 50 aspirantes. Marcó a tu mejor candidata como de «alto riesgo» porque tiene periodos sin empleo, aunque esos periodos fueron por licencia de maternidad y por cuidar a un familiar.",
+    "aiOutput": "Candidata n.º 1 marcada: se detectaron periodos sin empleo (2018-2020, 2022). Nivel de riesgo: ALTO. Recomendación: dar prioridad a los candidatos n.º 3, 7 y 12.",
+    "choices": [
+      {
+        "text": "Sigo la recomendación de la IA y paso a los candidatos n.º 3, 7 y 12.",
+        "points": -2,
+        "type": "risky",
+        "feedback": "La etiqueta de «riesgo» de la IA se basa en patrones que pueden esconder sesgos. Seguirla sin cuestionarla puede hacerte perder a tu mejor candidata."
+      },
+      {
+        "text": "Entrevisto yo a la candidata n.º 1, le pregunto por esos periodos y hago mi propia evaluación.",
+        "points": 3,
+        "type": "optimal",
+        "feedback": "Reconociste que el filtro de la IA puede pasar por alto el contexto. Dejar de trabajar un tiempo para cuidar a alguien no es un factor de riesgo para el desempeño laboral."
+      },
+      {
+        "text": "Quito la herramienta de IA del proceso de contratación.",
+        "points": 0,
+        "type": "acceptable",
+        "feedback": "La preocupación es válida, pero la mejor solución es usar la IA con más cuidado, no abandonar herramientas que pueden ser útiles."
+      },
+      {
+        "text": "Informo del sesgo al equipo de Recursos Humanos y sigo con mi evaluación original.",
+        "points": 2,
+        "type": "acceptable",
+        "feedback": "Qué bueno que señalaste el problema y confiaste en tu criterio. Aún mejor sería entrevistar a la candidata que la IA marcó."
+      }
+    ],
+    "principle": "Las herramientas de IA para contratación pueden reproducir sesgos. El criterio humano es esencial para entender el contexto que los algoritmos no ven."
+  }
+];
+
+let currentIndex = 0;
+let hcaiScore = 0;
+let riskScore = 0;
+let optimalCount = 0;
+let acceptableCount = 0;
+let riskyCount = 0;
+
+function showStep(stepId) {
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById(stepId).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Shuffle answer order so the best answer is never in a fixed position
+function shuffleList(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function shuffleQuizOptions() {
+  document.querySelectorAll('.quiz-options').forEach(box => {
+    shuffleList(Array.from(box.children)).forEach(node => box.appendChild(node));
+  });
+}
+
+function startSimulation() {
+  scenarios.forEach(sc => shuffleList(sc.choices));
+  shuffleQuizOptions();
+  currentIndex = 0;
+  hcaiScore = 0;
+  riskScore = 0;
+  optimalCount = 0;
+  acceptableCount = 0;
+  riskyCount = 0;
+  updateScores();
+  renderScenario();
+  showStep('simulation');
+}
+
+function updateScores() {
+  document.getElementById('currentScenario').textContent = currentIndex + 1;
+  document.getElementById('hcaiScore').textContent = hcaiScore;
+  document.getElementById('riskScore').textContent = riskScore;
+}
+
+function renderScenario() {
+  const scenario = scenarios[currentIndex];
+  const container = document.getElementById('scenarioContainer');
+
+  container.innerHTML = `
+    <div class="scenario-card">
+      <div class="scenario-header">
+        <div class="scenario-num">${currentIndex + 1}</div>
+        <div>
+          <strong>Escenario ${currentIndex + 1} de ${scenarios.length}</strong>
+          <div class="scenario-context">${scenario.context}</div>
+        </div>
+      </div>
+      <div class="scenario-body">
+        <div class="situation">
+          <div class="situation-label">Situación</div>
+          ${scenario.situation}
+        </div>
+
+        <div class="ai-output">
+          <div class="ai-output-header">
+            Lo que dice la IA
+          </div>
+          <div class="ai-output-content">"${scenario.aiOutput}"</div>
+        </div>
+
+        <h3 style="margin-bottom: 1rem;">¿Qué haces?</h3>
+        <div class="choices" id="choices">
+          ${scenario.choices.map((choice, i) => `
+            <button class="choice-btn" onclick="selectChoice(${i})" data-index="${i}">
+              <span class="choice-letter">${String.fromCharCode(65 + i)}</span>
+              <span>${choice.text}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="feedback-panel" id="feedback"></div>
+      </div>
+    </div>
+  `;
+}
+
+function selectChoice(index) {
+  const scenario = scenarios[currentIndex];
+  const choice = scenario.choices[index];
+  const buttons = document.querySelectorAll('.choice-btn');
+  const feedback = document.getElementById('feedback');
+
+  // Disable all buttons
+  buttons.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === index) {
+      btn.classList.add(choice.type === 'optimal' ? 'correct' : choice.type === 'risky' ? 'incorrect' : 'selected');
+    }
+    // Show optimal answer
+    if (scenario.choices[i].type === 'optimal' && i !== index) {
+      btn.classList.add('correct');
+    }
+  });
+
+  // Update scores
+  if (choice.points > 0) {
+    hcaiScore += choice.points;
+  } else if (choice.points < 0) {
+    riskScore += Math.abs(choice.points);
+  }
+
+  if (choice.type === 'optimal') optimalCount++;
+  else if (choice.type === 'acceptable') acceptableCount++;
+  else riskyCount++;
+
+  updateScores();
+
+  // Show feedback
+  const feedbackClass = choice.type === 'optimal' ? 'success' : choice.type === 'risky' ? 'danger' : 'warning';
+  const feedbackIcon = choice.type === 'optimal' ? '✓' : choice.type === 'risky' ? '✗' : '→';
+  const feedbackTitle = choice.type === 'optimal' ? '¡Decisión óptima!' : choice.type === 'risky' ? 'Decisión arriesgada' : 'Decisión aceptable';
+
+  feedback.className = `feedback-panel show ${feedbackClass}`;
+  feedback.innerHTML = `
+    <div class="feedback-title">${feedbackIcon} ${feedbackTitle}</div>
+    <p>${choice.feedback}</p>
+    <div class="hcai-principle">
+      <strong>Principio HCAI:</strong> ${scenario.principle}
+    </div>
+    <button class="next-btn" onclick="nextScenario()">${currentIndex < scenarios.length - 1 ? 'Siguiente escenario →' : 'Continuar a la reflexión →'}</button>
+  `;
+}
+
+function nextScenario() {
+  currentIndex++;
+  if (currentIndex < scenarios.length) {
+    renderScenario();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    showStep('reflection');
+  }
+}
+
+function selectQuizOption(option) {
+  if (option.classList.contains('disabled')) return;
+  const question = option.closest('.quiz-question');
+  question.querySelectorAll('.quiz-option').forEach(opt => opt.classList.remove('selected'));
+  option.classList.add('selected');
+}
+
+function checkReflectionQuiz() {
+  const questions = document.querySelectorAll('.quiz-question');
+  const feedbackText = {
+    1: { correct: "¡Exacto! Las personas aportan criterio, contexto y corrección de errores que la IA sola puede pasar por alto.", incorrect: "No del todo. El beneficio principal es que el criterio humano detecta lo que la IA no ve." },
+    2: { correct: "¡Correcto! La IA apoya y las personas deciden. Ese es el punto ideal de HCAI en áreas de alto riesgo.", incorrect: "En áreas de alto riesgo, la supervisión humana de las decisiones finales es esencial." }
+  };
+
+  questions.forEach((q, index) => {
+    const correctAnswer = q.dataset.correct;
+    const selected = q.querySelector('.quiz-option.selected');
+    const feedback = q.querySelector('.quiz-feedback');
+    const qNum = index + 1;
+
+    q.querySelectorAll('.quiz-option').forEach(opt => opt.classList.add('disabled'));
+
+    if (selected) {
+      const selectedValue = selected.dataset.value;
+      if (selectedValue === correctAnswer) {
+        selected.classList.add('correct');
+        feedback.textContent = feedbackText[qNum].correct;
+        feedback.classList.add('show', 'correct');
+      } else {
+        selected.classList.add('incorrect');
+        q.querySelector(`[data-value="${correctAnswer}"]`).classList.add('correct');
+        feedback.textContent = feedbackText[qNum].incorrect;
+        feedback.classList.add('show', 'incorrect');
+      }
+    } else {
+      q.querySelector(`[data-value="${correctAnswer}"]`).classList.add('correct');
+      feedback.textContent = "No elegiste una respuesta. La respuesta correcta está resaltada.";
+      feedback.classList.add('show', 'incorrect');
+    }
+  });
+
+  document.getElementById('checkQuizBtn').style.display = 'none';
+  document.getElementById('resultsBtn').style.display = 'block';
+}
+
+function showCompletion() {
+  document.getElementById('finalScore').textContent = hcaiScore;
+  document.getElementById('optimalCount').textContent = optimalCount;
+  document.getElementById('acceptableCount').textContent = acceptableCount;
+  document.getElementById('riskyCount').textContent = riskyCount;
+  showStep('completion');
+}
+
+function restart() {
+  showStep('intro');
+}
+</script>
+</body>
+</html>
