@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code It: Describe a Tool, Watch It Appear · Demystifying AI for All</title>
+<meta name="description" content="A free 25-minute build lab. Describe a small tool in plain words, let AI build it, then test it yourself. No coding, no login. By Jeffery Heil.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{--cream:#EFE3CC;--cream-light:#F7EEDD;--charcoal:#26262A;--coral:#E8452C;--red-text:#B5321E;--coral-light:#F0705A}
+*{box-sizing:border-box;margin:0}
+body{background:var(--cream);color:var(--charcoal);font-family:'Hanken Grotesk',Arial,sans-serif;font-size:17px;line-height:1.55;padding:0 16px}
+h1,h2,h3{font-family:'Zilla Slab',Georgia,serif;font-weight:700;text-wrap:balance}
+a{color:var(--charcoal)}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,.drop:focus-visible{outline:3px solid var(--charcoal);outline-offset:3px}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+.eyebrow{display:block;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red-text);margin-bottom:8px}
+
+/* header */
+.intro{padding:40px 0 28px}
+.crumb{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;margin-bottom:20px;font-size:16px}
+.crumb a{font-weight:700}
+.crumb .tag{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red-text)}
+.intro h1{font-size:clamp(2.25rem,6.2vw,4rem);line-height:1;letter-spacing:-.01em}
+.intro h1 .accent{color:var(--coral)}
+.intro .lead{font-size:clamp(1.0625rem,2.2vw,1.25rem);max-width:34em;margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{border:2px solid var(--charcoal);padding:5px 12px;font-size:16px;font-weight:500}
+.saved{margin-top:14px;font-size:16px}
+.saved b{font-weight:700}
+
+/* blocks */
+.block{background:var(--cream-light);border:2px solid var(--charcoal);padding:28px;margin-bottom:28px}
+.block>h2{font-size:clamp(1.625rem,3.4vw,2.25rem);line-height:1.1;margin-bottom:10px}
+.block>h2+p{max-width:40em}
+.block h3{font-size:1.375rem;line-height:1.2;margin-bottom:6px}
+.block p+p{margin-top:10px}
+.sub{margin-top:26px;padding-top:22px;border-top:2px solid var(--charcoal)}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;margin-top:22px}
+.cols3>div{border-top:2px solid var(--charcoal);padding:14px 0 4px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.note{border:2px dashed var(--charcoal);padding:18px 20px;margin-top:24px}
+.note h3{font-size:1.25rem}
+.note ul,.plain{padding-left:1.1em;margin-top:6px}
+.note li,.plain li{margin-bottom:4px}
+
+/* charcoal demo band */
+.band{background:var(--charcoal);color:var(--cream);padding:26px;margin-top:26px}
+.band .eyebrow{color:var(--coral-light)}
+.band h3{font-size:1.5rem}
+.band p{max-width:40em}
+.demo{background:var(--cream-light);color:var(--charcoal);border:2px solid var(--cream);padding:20px}
+.demo h4{font-family:'Zilla Slab',Georgia,serif;font-size:1.375rem;margin-bottom:10px}
+.demo .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.demo .out{border:2px solid var(--charcoal);padding:12px 14px;margin-top:14px}
+.demo .out strong{font-family:'Zilla Slab',Georgia,serif;font-size:1.5rem}
+.demo .msg{font-size:16px;margin-top:4px;min-height:1.5em}
+.said{border-top:2px solid var(--cream);padding-top:12px}
+.said blockquote{font-style:italic;margin:4px 0 14px}
+.said ul{list-style:none;padding:0}
+.said li{margin-bottom:6px}
+
+/* fields */
+label.q,.q{display:block;font-weight:700;font-size:17px;margin-bottom:4px}
+.help{font-size:16px;margin-bottom:8px;max-width:44em}
+input[type=text],input[type=number],textarea,select{width:100%;font:inherit;color:var(--charcoal);background:var(--cream);border:2px solid var(--charcoal);border-radius:0;padding:10px 12px}
+textarea{resize:vertical;line-height:1.5}
+.field{margin-top:22px}
+.qrow{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
+.state{font-size:14px;font-weight:700;letter-spacing:.04em;border:2px solid var(--charcoal);padding:2px 9px;white-space:nowrap}
+.state.ok{background:var(--charcoal);color:var(--cream)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px;font-size:16px}
+.btn{display:inline-block;font:inherit;font-weight:700;font-size:17px;text-decoration:none;padding:12px 20px;border:2px solid var(--charcoal);border-radius:0;background:var(--charcoal);color:var(--cream);cursor:pointer}
+.btn:hover{text-decoration:underline}
+.btn-soft{background:var(--cream-light);color:var(--charcoal)}
+.btn-small{font-size:16px;padding:7px 14px}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:12px}
+.needs{border:3px solid var(--red-text);padding:10px 14px;margin:12px 0;font-weight:500}
+.needs.ready{border:2px solid var(--charcoal)}
+.flag{outline:3px solid var(--red-text);outline-offset:3px}
+.yours{border-left:5px solid var(--charcoal);padding:6px 0 6px 14px;margin:0 0 12px;font-size:16px}
+.yours b{display:block}
+.yours span{white-space:pre-wrap}
+
+/* how-to in gemini */
+.how{background:var(--charcoal);color:var(--cream);padding:26px;margin-top:26px}
+.how .eyebrow{color:var(--coral-light)}
+.how h3{font-size:1.5rem}
+.how a.btn{background:var(--cream);color:var(--charcoal);border-color:var(--cream)}
+.how ol{list-style:none;padding:0;margin:18px 0 0;counter-reset:s}
+.how li{counter-increment:s;border-top:2px solid var(--cream);padding:12px 0 10px 44px;position:relative}
+.how li::before{content:counter(s);position:absolute;left:0;top:8px;font-family:'Zilla Slab',Georgia,serif;font-weight:700;font-size:1.75rem;line-height:1.2}
+.how .fine{font-size:16px;margin-top:10px}
+.how .addr{font-weight:700;user-select:all}
+
+.round{border-top:2px solid var(--charcoal);padding-top:16px;margin-top:18px}
+pre.recipe{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:16px;background:var(--cream);border:2px solid var(--charcoal);padding:14px;max-height:22rem;overflow-y:auto;margin-top:10px}
+.checks label{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--charcoal);padding:12px 14px;margin-top:10px;cursor:pointer}
+.checks input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:#26262A}
+.checks label.on{background:var(--charcoal);color:var(--cream)}
+.test{display:grid;grid-template-columns:2fr 1fr;gap:12px 16px;align-items:end;border-top:2px solid var(--charcoal);padding-top:14px;margin-top:16px}
+.test label{display:block;font-weight:700;font-size:16px;margin-bottom:4px}
+
+/* screenshot */
+.drop{border:2px dashed var(--charcoal);padding:22px;text-align:center;cursor:pointer;margin-top:10px}
+.drop.over{background:var(--cream)}
+.drop img{display:block;max-width:100%;max-height:300px;margin:0 auto 10px;border:2px solid var(--charcoal)}
+.hidden{display:none !important}
+.warn{border:3px solid var(--red-text);padding:10px 14px;margin-top:10px}
+
+/* finish */
+.finish{background:var(--coral);color:var(--charcoal);border:2px solid var(--charcoal);padding:32px 28px;margin-bottom:28px}
+.finish h2{font-size:clamp(2.25rem,6vw,3.75rem);line-height:1;color:var(--cream-light);margin-bottom:12px}
+.finish p{font-size:1.125rem;max-width:34em;font-weight:500}
+.tally{font-family:'Zilla Slab',Georgia,serif;font-weight:700;font-size:1.5rem}
+.cta{border:2px solid var(--charcoal);background:var(--cream-light);padding:24px 28px;margin-bottom:40px}
+.cta h2{font-size:1.75rem;margin-bottom:6px}
+.cta p{max-width:40em;margin-bottom:14px}
+.print-only{display:none}
+
+@media (max-width:760px){.cols3,.cols2,.test{grid-template-columns:1fr}.cols2{gap:0}}
+@media (max-width:600px){.wrap{padding:0 4px}.block,.band,.how,.finish,.cta{padding:20px}.intro{padding:28px 0 22px}.demo .pair{grid-template-columns:1fr}}
+
+.site-nav{padding:28px 40px 0;font-family:'Hanken Grotesk',Arial,sans-serif}
+.site-nav-inner{max-width:1168px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;border-bottom:2px solid var(--charcoal);padding-bottom:12px}
+.wordmark{font-family:'Zilla Slab',Georgia,serif;font-weight:700;font-size:24px;text-decoration:none;padding:10px 0;color:var(--charcoal)}
+.site-nav-links{display:flex;flex-wrap:wrap;gap:0 28px}
+.site-nav-links a{font-weight:500;font-size:16px;text-decoration:none;padding:12px 0;color:var(--charcoal)}
+.site-nav a:hover{text-decoration:underline}
+.site-nav-links a[aria-current="page"]{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.site-footer{max-width:920px;margin:0 auto;padding:8px 24px 40px;font-size:16px;line-height:1.5}
+.site-footer::before{content:'';display:block;border-top:2px solid var(--charcoal);margin-bottom:18px}
+.site-footer p{margin:0 0 4px;max-width:75ch}
+@media (max-width:600px){.site-nav{padding:16px 4px 0}.site-nav-links{gap:0 20px}.site-footer{padding-left:4px;padding-right:4px}}
+
+@media print{
+  body{background:#fff;font-size:13px;padding:0}
+  .site-nav,.no-print,button,.btn,.crumb a,.chips,.saved,.ideas,.needs,.cta,.band,.how{display:none !important}
+  textarea,input[type=text],.drop .empty{display:none !important}
+  .print-only{display:block !important;white-space:pre-wrap;word-break:break-word;border:1px solid #26262A;padding:6px 9px;min-height:2em;background:#fff}
+  .block,.finish{background:#fff;break-inside:auto;padding:14px;margin-bottom:12px;border-width:1px}
+  .finish h2{color:#26262A;font-size:22px}
+  .field,.round,.test,.checks label{break-inside:avoid}
+  pre.recipe{max-height:none;overflow:visible;background:#fff}
+  .drop{border:none;padding:0;text-align:left}
+  .drop img{max-height:340px;margin:0}
+  .checks label.on{background:#fff;color:#26262A;border-width:3px}
+}
+</style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Site">
+  <div class="site-nav-inner">
+    <a class="wordmark" href="../">Demystifying AI</a>
+    <div class="site-nav-links">
+      <a href="../learn.html">Learn AI</a>
+      <a href="../toolbox/">AI Toolbox</a>
+      <a href="../activities/">Activities</a>
+      <a href="./" aria-current="page">AI Playground</a>
+      <a href="../spark-intro/">SPARK AI Express</a>
+    </div>
+  </div>
+</nav>
+
+<header class="intro"><div class="wrap">
+  <div class="crumb"><a href="./">← AI Playground</a><span class="tag">Build lab · About 25 minutes</span></div>
+  <h1><span class="accent">Code</span> It: Describe a Tool, Watch It Appear</h1>
+  <p class="lead">You do not need to know code. You need to know what the people you serve need.</p>
+  <div class="chips">
+    <span class="chip">About 25 minutes</span>
+    <span class="chip">No login here</span>
+    <span class="chip">Describe, generate, test, refine</span>
+  </div>
+  <p class="saved no-print"><b id="save-status">Your work saves in this browser as you type.</b> Nothing is sent anywhere.</p>
+</div></header>
+
+<main class="wrap">
+
+  <!-- ============ BEFORE YOU BUILD ============ -->
+  <section class="block" aria-labelledby="h-before">
+    <span class="eyebrow">Before you build</span>
+    <h2 id="h-before">You are about to build a working tool by describing it</h2>
+    <p>For most of history, if you wanted a small tool for your work, you needed a programmer. Today you can describe it in plain words and watch it appear. People call this <strong>vibe coding</strong>. The hard part was never the code. It is knowing what your people need, and you already know that.</p>
+
+    <div class="cols3">
+      <div>
+        <span class="eyebrow">What it is</span>
+        <h3>Describe, generate, test, refine</h3>
+        <p>You <strong>describe</strong> the tool in plain words. The AI <strong>generates</strong> the code. You <strong>test</strong> it. You tell the AI what to change, and it <strong>refines</strong> it. In Gemini, a space called <strong>Canvas</strong> shows the working tool beside your chat.</p>
+      </div>
+      <div>
+        <span class="eyebrow">What it is not</span>
+        <h3>Not magic, and not private</h3>
+        <p>A tool can <strong>look</strong> right and still <strong>calculate wrong</strong>. That is why you test it with an answer you already know. And when you share a tool by link, <strong>anyone with the link can use it</strong>, so never put real names or private details in it.</p>
+      </div>
+      <div>
+        <span class="eyebrow">In other AI tools</span>
+        <h3>The idea travels with you</h3>
+        <p>This lab uses the free version of Gemini as its example. ChatGPT (Canvas) and Claude (Artifacts) can do this too, and both offered it on their free plans when this was written. Free plans have limits, and they change.</p>
+      </div>
+    </div>
+
+    <div class="band">
+      <span class="eyebrow">A real working example</span>
+      <h3>Try a tool that was built this way</h3>
+      <p>A sari-sari store owner wanted to price new items quickly. She described the tool in three sentences. Try it: change the numbers.</p>
+      <div class="cols2" style="margin-top:18px">
+        <div class="demo">
+          <h4>Presyo Helper</h4>
+          <div class="pair">
+            <div><label class="q" for="demo-cost">My cost per item (₱)</label><input type="number" id="demo-cost" value="100" min="0" inputmode="decimal"></div>
+            <div><label class="q" for="demo-markup">Markup (%)</label><input type="number" id="demo-markup" value="20" min="0" inputmode="decimal"></div>
+          </div>
+          <div class="out" aria-live="polite">
+            <p>Selling price: <strong id="demo-price">₱120.00</strong></p>
+            <p>Profit per item: <b id="demo-profit">₱20.00</b></p>
+            <p class="msg" id="demo-msg"></p>
+          </div>
+        </div>
+        <div class="said">
+          <span class="eyebrow">What she typed to build it</span>
+          <blockquote>"Build a small web app for a sari-sari store owner. I type my cost and my markup percent, and it shows the selling price and my profit in pesos. Test: cost 100 and markup 20 must show 120."</blockquote>
+          <span class="eyebrow">Then she made it better in three rounds</span>
+          <ul>
+            <li><strong>Look:</strong> "Make the numbers bigger so I can read them on my phone."</li>
+            <li><strong>Usefulness:</strong> "Add a button to clear the boxes for the next item."</li>
+            <li><strong>Functionality:</strong> "If I leave a box empty, show a friendly message."</li>
+          </ul>
+          <p style="margin-top:10px">Notice the <strong>test</strong> in her request. She knew the right answer before the AI wrote anything.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3>Small tools people have built in 10 minutes</h3>
+      <div class="cols3" style="margin-top:12px">
+        <div><span class="eyebrow">Educators</span><p>A random name picker. A 10-question review quiz with a score. A countdown timer for activities.</p></div>
+        <div><span class="eyebrow">Trainers</span><p>An opening-shift checklist with a progress bar. A practice quiz on a procedure. A call-handling scorecard.</p></div>
+        <div><span class="eyebrow">Small businesses and teams</span><p>A price and profit calculator. An order total with delivery fee. A budget splitter for a project.</p></div>
+      </div>
+      <p style="margin-top:10px"><strong>Keep it small today.</strong> One job, one screen. You can grow it later.</p>
+    </div>
+
+    <div class="note">
+      <h3>Before you start: what you need</h3>
+      <ul>
+        <li><strong>A Google account</strong>, signed in to Gemini. The free version is enough for this lab, and there is no software to install.</li>
+        <li><strong>A computer is smoother</strong>, because Canvas shows your tool beside the chat. A phone also works: your tool opens on its own screen.</li>
+        <li><strong>No real personal data.</strong> Use made-up names and sample numbers while you build.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ STEP 1 ============ -->
+  <section class="block" id="part-1" aria-labelledby="h-1">
+    <span class="eyebrow">Step 1 · You describe · 5 minutes · No AI yet</span>
+    <h2 id="h-1">Decide what to build, and how you will know it works</h2>
+    <p>Answer these three questions <strong>before</strong> you open Gemini. A clear description is the whole skill. The AI will build exactly what you describe, so this thinking is yours.</p>
+
+    <div class="field">
+      <div class="qrow"><label class="q" for="tool-input">1A. The small tool I want, and who will use it</label><span class="state" id="st-1a">1 or more sentences</span></div>
+      <div class="ideas no-print">
+        <span>Need an idea? Load one, then change it to fit your work:</span>
+        <button type="button" class="btn btn-soft btn-small idea-btn" data-text="A countdown timer for my class activities. I am the user. I want my students to see on the screen how much time is left.">Beginner idea</button>
+        <button type="button" class="btn btn-soft btn-small idea-btn" data-text="An opening-shift checklist for new trainees. They tick each task, and a progress bar shows how much is done.">Intermediate idea</button>
+        <button type="button" class="btn btn-soft btn-small idea-btn" data-text="An order calculator for our small business. Staff enter the items, quantity, and delivery area, and it shows the total with the delivery fee and a senior discount option.">Advanced idea</button>
+      </div>
+      <textarea id="tool-input" rows="3" placeholder="Example: A ... for ... so they can ... (name the tool, who uses it, and why)"></textarea>
+    </div>
+
+    <div class="cols2">
+      <div class="field">
+        <div class="qrow"><label class="q" for="inout-input">1B. What goes in, and what comes out</label><span class="state" id="st-1b">2 parts</span></div>
+        <p class="help">What will the person type or tap? What should the tool show them?</p>
+        <textarea id="inout-input" rows="5" placeholder="Goes in: the number of minutes, and a Start button.&#10;Comes out: a large countdown, and a &quot;Time is up!&quot; message at zero."></textarea>
+      </div>
+      <div class="field">
+        <div class="qrow"><label class="q" for="check-input">1C. My test: an answer I already know</label><span class="state" id="st-1c">1 or more sentences</span></div>
+        <p class="help">Write one example where you know the right result <strong>before</strong> the AI builds anything. This is your human checkpoint.</p>
+        <textarea id="check-input" rows="5" placeholder="Example: If I enter 1 minute and press Start, it must count down from 1:00 to 0:00 and then show &quot;Time is up!&quot;"></textarea>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="q" for="role-input">Optional: my role and where I work</label>
+      <p class="help">One short line. It goes into your request so the tool fits your setting.</p>
+      <input type="text" id="role-input" placeholder="e.g., a senior high school teacher in Quezon City / a sari-sari store owner / a BPO trainer">
+    </div>
+  </section>
+
+  <!-- ============ STEP 2 ============ -->
+  <section class="block" id="part-2" aria-labelledby="h-2">
+    <span class="eyebrow">Step 2 · The AI generates, you refine · 12 minutes</span>
+    <h2 id="h-2">Let Gemini build it, then make it better in three rounds</h2>
+
+    <div class="field">
+      <div class="qrow"><label class="q" for="build-request">2A. My build request</label><span class="state" id="st-2a">Not written yet</span></div>
+      <p class="help">The button below does not use AI. It arranges what you wrote in Step 1. You can also write your own: say what the tool is, who uses it, what goes in, what comes out, and your test.</p>
+      <div class="needs no-print" id="needs-request" role="status"></div>
+      <div class="row no-print" style="margin-top:0;margin-bottom:12px"><button type="button" class="btn" id="request-btn">Build my request from Step 1</button></div>
+      <textarea id="build-request" rows="10" placeholder="Your build request appears here. Read it and change anything."></textarea>
+      <div class="row no-print"><button type="button" class="btn btn-soft btn-small copy-btn" data-copy="build-request">Copy my request</button></div>
+    </div>
+
+    <div class="how">
+      <span class="eyebrow">Now do this · About 4 minutes</span>
+      <h3>Build your tool in Gemini Canvas</h3>
+      <p>Keep two tabs open: this page, and Gemini.</p>
+      <div class="row"><a class="btn" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Open Gemini in a new tab</a><span class="fine">Or open a new tab yourself and type <span class="addr">gemini.google.com</span></span></div>
+      <ol>
+        <li><strong>Open Gemini and start a new chat.</strong></li>
+        <li><strong>Turn on Canvas.</strong> Click the <strong>+</strong> in the prompt bar, then choose <strong>Canvas</strong>.</li>
+        <li><strong>Paste your request from 2A and send it.</strong> Gemini writes the code. This can take a minute.</li>
+        <li><strong>Watch your tool appear.</strong> A panel opens beside the chat with a working preview. Click around in it. You built that.</li>
+        <li><strong>See an error or a blank panel? That is normal.</strong> Type "It shows an error. Please fix it." and send. Fixing by asking is part of the skill.</li>
+      </ol>
+      <p class="fine"><strong>Curious about the code?</strong> Click <strong>Code</strong> at the top of the Canvas panel to see what Gemini wrote. You do not need to read it. Buttons may look a little different from this description, because Google updates Gemini often.</p>
+    </div>
+
+    <div class="sub">
+      <div class="qrow"><h3>2B. Three rounds of "make it better"</h3><span class="state" id="st-2b">0 of 3 rounds written</span></div>
+      <p class="help">Your first version is a starting point. Now improve it in <strong>three separate steps</strong>: its look, its usefulness, and its functionality. For each round, write your prompt here first, copy it, send it in Gemini, then try your tool before the next round. Writing it here keeps your whole process, so you can repeat it or share it.</p>
+
+      <div class="round">
+        <label class="q" for="round-1">Round 1 · The look: how should it look and feel?</label>
+        <p class="help">Colors, bigger text, your school or shop name, a friendlier title. Write the exact prompt you will send.</p>
+        <textarea id="round-1" rows="2" placeholder="e.g., Make the buttons bigger, use teal and purple, and put the title &quot;Grade 10 Activity Timer&quot; at the top."></textarea>
+        <div class="row no-print"><button type="button" class="btn btn-soft btn-small copy-btn" data-copy="round-1">Copy this prompt</button></div>
+      </div>
+      <div class="round">
+        <label class="q" for="round-2">Round 2 · Usefulness: what one thing would make it more useful?</label>
+        <p class="help">One small feature the person using it would thank you for. Write the exact prompt you will send.</p>
+        <textarea id="round-2" rows="2" placeholder="e.g., Add a button that copies the result so I can paste it into a message."></textarea>
+        <div class="row no-print"><button type="button" class="btn btn-soft btn-small copy-btn" data-copy="round-2">Copy this prompt</button></div>
+      </div>
+      <div class="round">
+        <label class="q" for="round-3">Round 3 · Functionality: how should it work when something goes wrong?</label>
+        <p class="help">What should happen if someone leaves a box empty or types something odd? Write the exact prompt you will send.</p>
+        <textarea id="round-3" rows="2" placeholder="e.g., If a box is empty or has letters instead of numbers, show a kind message. Never show an error."></textarea>
+        <div class="row no-print"><button type="button" class="btn btn-soft btn-small copy-btn" data-copy="round-3">Copy this prompt</button></div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="qrow"><h3>My full build recipe</h3><span class="state" id="st-recipe">0 of 4 prompts</span></div>
+      <p>This box fills in by itself from your request in 2A and your three rounds in 2B. It is the whole process in one place. A colleague could follow it to build the same tool, and it prints inside your PDF.</p>
+      <pre class="recipe" id="recipe-pre"></pre>
+      <div class="row no-print"><button type="button" class="btn btn-soft btn-small" id="copy-recipe-btn">Copy my full recipe</button></div>
+    </div>
+
+    <div class="sub" id="part-2c">
+      <div class="qrow"><h3>2C. Safety check</h3><span class="state" id="st-2c">0 of 3 checked</span></div>
+      <p class="help">The two laws named here are from the Philippines. The habits behind them are good practice anywhere.</p>
+      <div class="checks">
+        <label><input type="checkbox" id="chk-1" class="gate"><span><strong>Data privacy (RA 10173):</strong> I used <strong>made-up names and sample numbers</strong>. No real student, client, or customer details are in my request or my tool.</span></label>
+        <label><input type="checkbox" id="chk-2" class="gate"><span><strong>Source rights (RA 8293):</strong> I did not ask the AI to copy another company's logo, design, or content.</span></label>
+        <label><input type="checkbox" id="chk-3" class="gate"><span><strong>Public link:</strong> I understand that if I share my tool, <strong>anyone with the link can use it</strong>.</span></label>
+      </div>
+    </div>
+
+    <div class="note">
+      <h3>Cannot find Canvas, or prefer another AI?</h3>
+      <p>Your request works anywhere. In ChatGPT, ask it to use Canvas. In Claude, your tool appears in a side panel called an Artifact. In any other AI tool, look for a preview or canvas option. You can still complete every part of this lab.</p>
+    </div>
+  </section>
+
+  <!-- ============ STEP 3 ============ -->
+  <section class="block" id="part-3" aria-labelledby="h-3">
+    <span class="eyebrow">Step 3 · You test and judge · 8 minutes</span>
+    <h2 id="h-3">Test it three ways, then decide if you trust it</h2>
+    <p><strong>Why test?</strong> A tool that looks finished can still give a wrong answer. You are the only one who knows what "right" means for your work. If a test fails, that is useful: tell Gemini exactly what went wrong and ask it to fix it.</p>
+
+    <div class="field">
+      <div class="qrow"><h3>3A. My three tests</h3><span class="state" id="st-3a">0 of 3 tests recorded</span></div>
+      <div class="test">
+        <div>
+          <div class="yours"><b>Your test from 1C:</b><span id="echo-1c">Not written yet. Go back to 1C and write it first.</span></div>
+          <label for="test-1">Test 1: my known answer</label>
+          <input type="text" id="test-1" placeholder="What I entered, and what I expected to see">
+        </div>
+        <div><label for="test-1-result">Did it match?</label>
+          <select id="test-1-result"><option value="">Choose...</option><option>Correct the first time</option><option>Wrong, then fixed after I asked</option><option>Still wrong</option></select></div>
+      </div>
+      <div class="test">
+        <div><label for="test-2">Test 2: a second real example</label><input type="text" id="test-2" placeholder="A different example from your work"></div>
+        <div><label for="test-2-result">Result</label>
+          <select id="test-2-result"><option value="">Choose...</option><option>Worked well</option><option>Needed a fix</option><option>Did not work</option></select></div>
+      </div>
+      <div class="test">
+        <div><label for="test-3">Test 3: try to break it</label><input type="text" id="test-3" placeholder="e.g., leave a box empty, type letters where numbers go, or enter a huge number"></div>
+        <div><label for="test-3-result">What happened?</label>
+          <select id="test-3-result"><option value="">Choose...</option><option>It handled it kindly</option><option>It broke, then I had it fixed</option><option>It broke</option></select></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="qrow"><label class="q" for="fix-input">3B. What testing showed me</label><span class="state" id="st-3b">0 of 2 sentences</span></div>
+      <p class="help">What did the tool get right? What did it get wrong or miss, and what did you ask Gemini to change?</p>
+      <textarea id="fix-input" rows="3" placeholder="Write at least 2 complete sentences."></textarea>
+    </div>
+    <div class="field">
+      <div class="qrow"><label class="q" for="judge-input">3C. Who this helps, and what I would still check myself</label><span class="state" id="st-3c">0 of 2 sentences</span></div>
+      <p class="help">Who would use this tool, and what does it free you to do? What would you never rely on it for without checking?</p>
+      <textarea id="judge-input" rows="3" placeholder="Write at least 2 complete sentences."></textarea>
+    </div>
+  </section>
+
+  <!-- ============ STEP 4 ============ -->
+  <section class="block" id="part-4" aria-labelledby="h-4">
+    <span class="eyebrow">Step 4 · Keep your work</span>
+    <h2 id="h-4">Add a screenshot, then save your lab</h2>
+    <p>Everything on this page is for you. Nothing is sent to anyone. Save a PDF to keep your request, your recipe, your tests, and a picture of your tool.</p>
+
+    <div class="field">
+      <span class="q">A screenshot of your tool working (PNG or JPG)</span>
+      <p class="help">Show your tool with a test result on screen. <strong>Check that no personal details about real people are visible.</strong></p>
+      <div class="warn hidden" id="pdf-warn">That file is a PDF. Please add a <strong>screenshot image</strong> (PNG or JPG) so it prints inside your lab PDF.</div>
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Add a screenshot">
+        <input type="file" id="file-input" accept="image/*" class="hidden">
+        <div class="empty" id="drop-empty">
+          <p><strong>Click to choose a screenshot, drag one here, or copy one and press Ctrl+V (Cmd+V on Mac) anywhere on this page.</strong></p>
+          <p class="help" style="margin:6px auto 0">On a phone, tap here and choose the screenshot from your photos.</p>
+        </div>
+        <div class="hidden" id="drop-full">
+          <img id="shot-img" src="" alt="Screenshot of my tool working">
+          <p id="shot-meta" style="font-weight:700"></p>
+          <button type="button" class="btn btn-soft btn-small no-print" id="shot-remove">Remove this screenshot</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="q" for="share-link">Optional: my tool's share link</label>
+      <p class="help">At the top right of the Canvas panel, click <strong>Share &amp; export</strong>, then <strong>Share</strong>, and copy the link. Paste it here so it is saved in your PDF. Test it in a private window first. Remember: anyone with the link can use your tool.</p>
+      <input type="text" id="share-link" placeholder="Paste your tool's share link here (optional)">
+    </div>
+    <div class="field">
+      <label class="q" for="name-input">Optional: my name</label>
+      <p class="help">It appears at the top of your PDF. It stays in this browser.</p>
+      <input type="text" id="name-input" placeholder="Your name">
+    </div>
+  </section>
+
+  <section class="finish hidden" id="finish" aria-live="polite">
+    <h2>You built a tool.</h2>
+    <p>You described it, watched it appear, and tested it like a pro. Save your PDF below, then try the recipe again with a new idea.</p>
+  </section>
+
+  <section class="block no-print" aria-labelledby="h-save">
+    <span class="eyebrow">Save and finish</span>
+    <h2 id="h-save">Save my lab as a PDF</h2>
+    <p class="tally" id="tally">0 of 6 parts complete</p>
+    <div class="needs" id="needs-all" role="status"></div>
+    <p>You can save at any time. In the print window, choose <strong>Save as PDF</strong>.</p>
+    <div class="row"><button type="button" class="btn" id="pdf-btn">Save my lab as a PDF</button></div>
+    <div class="sub">
+      <h3>Start again</h3>
+      <p>Your work stays in this browser, even if you refresh, until you clear it. Save your PDF first if you want to keep it.</p>
+      <div class="row"><button type="button" class="btn btn-soft btn-small" id="reset-btn">Clear my work and start fresh</button></div>
+      <div class="warn hidden" id="reset-box">
+        <p><strong>Clear everything?</strong> This erases your answers, checkboxes, and screenshot from this browser.</p>
+        <div class="row"><button type="button" class="btn btn-small" id="reset-yes">Yes, clear it</button><button type="button" class="btn btn-soft btn-small" id="reset-no">Keep my work</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="h-deeper">
+    <span class="eyebrow">Want to go deeper?</span>
+    <h2 id="h-deeper">This lab is also part of a course</h2>
+    <p>Code It is one of the labs I use in <strong>ENGAGE</strong>, a course offered by Global Learning Access, where a small tool like yours can grow into a full project.</p>
+    <a class="btn" href="https://globallearningaccess.com/home" target="_blank" rel="noopener">Visit Global Learning Access</a>
+    <p style="margin:14px 0 0"><a href="./">Back to the AI Playground</a></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Part of <a href="../">Demystifying AI for All</a>. Created by <strong>Jeffery Heil</strong>, educator, ed-tech consultant, and speaker. © 2026 Jeffery Heil.</p>
+  <p>An independently developed, free resource to help anyone understand AI. Some of my activities also supplement the courses and training I lead for <a href="https://globallearningaccess.com/home" target="_blank" rel="noopener">Global Learning Access</a>.</p>
+  <p>Free to use and share with credit, for non-commercial purposes, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>. Logos and quoted sources belong to their owners.</p>
+</footer>
+
+<script>
+(function(){
+  var KEY = "daia-code-it-v1";
+  var shotName = "", shotUrl = "";
+  function $(id){ return document.getElementById(id); }
+  function val(id){ return ($(id).value || "").trim(); }
+  function words(t){ return (t || "").trim().split(/\s+/).filter(Boolean).length; }
+  function sentences(t){
+    if(!t || !t.trim()) return 0;
+    return t.trim().split(/[.!?]+(?:\s+|$)/).map(function(s){return s.trim();}).filter(function(s){return s.split(/\s+/).length >= 3;}).length;
+  }
+  function copyText(t){
+    var ok = false;
+    try{ var ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.left = "-9999px"; document.body.appendChild(ta); ta.select(); ok = document.execCommand("copy"); document.body.removeChild(ta); }catch(e){}
+    if(!ok && navigator.clipboard){ try{ navigator.clipboard.writeText(t); ok = true; }catch(e){} }
+    return ok;
+  }
+  function state(id, ok, okText, waitText){ var el = $(id); el.textContent = ok ? okText : waitText; el.className = "state" + (ok ? " ok" : ""); }
+
+  /* ---- the example tool ---- */
+  function peso(n){ return "₱" + n.toLocaleString("en-PH", {minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function runDemo(){
+    var c = parseFloat($("demo-cost").value), m = parseFloat($("demo-markup").value);
+    if(isNaN(c) || isNaN(m) || c < 0 || m < 0){
+      $("demo-price").textContent = "₱0.00"; $("demo-profit").textContent = "₱0.00";
+      $("demo-msg").textContent = "Please type a cost and a markup to see your price."; return;
+    }
+    var profit = c * m / 100;
+    $("demo-price").textContent = peso(c + profit); $("demo-profit").textContent = peso(profit); $("demo-msg").textContent = "";
+  }
+
+  /* ---- request and recipe ---- */
+  function buildRequest(){
+    var tool = val("tool-input"), inout = val("inout-input"), check = val("check-input"), role = val("role-input");
+    var roleLine = role ? "\n- I am " + role.replace(/^i am /i, "").replace(/\.$/, "") + "." : "";
+    return "Build a small web app on one page.\n\nWHAT IT IS AND WHO USES IT\n" + tool +
+      "\n\nWHAT GOES IN AND WHAT COMES OUT\n" + inout +
+      "\n\nIT MUST PASS THIS TEST\n" + check +
+      "\n\nHOW IT SHOULD LOOK AND BEHAVE\n- Simple and friendly, with large buttons and text that are easy to use on a phone.\n- Plain language labels." + roleLine +
+      "\n- No login. Do not collect or store personal information.\n- If someone leaves a box empty or types something unexpected, show a kind message, never an error.\n\nAfter you build it, tell me in 3 plain sentences what you made and how to use it.";
+  }
+  function buildRecipe(){
+    function v(id){ return val(id) || "[Not written yet]"; }
+    return "MY TOOL RECIPE\nHow to use: open your AI tool, turn on its canvas or preview, and send these four prompts one at a time. Try the tool after each one.\n\nPROMPT 1: THE FIRST BUILD\n" + v("build-request") +
+      "\n\nPROMPT 2: MAKE IT BETTER (THE LOOK)\n" + v("round-1") +
+      "\n\nPROMPT 3: MAKE IT BETTER (USEFULNESS)\n" + v("round-2") +
+      "\n\nPROMPT 4: MAKE IT BETTER (FUNCTIONALITY)\n" + v("round-3") +
+      "\n\nLast step: test it with an answer you already know before you trust it.";
+  }
+  function step1Missing(){
+    var m = [];
+    if(words($("tool-input").value) < 8) m.push(["1A", "tool-input"]);
+    if(words($("inout-input").value) < 10) m.push(["1B", "inout-input"]);
+    if(words($("check-input").value) < 8) m.push(["1C", "check-input"]);
+    return m;
+  }
+
+  /* ---- progress ---- */
+  function update(){
+    var miss = step1Missing(), names = miss.map(function(x){return x[0];});
+    state("st-1a", names.indexOf("1A") < 0, "Tool named", "1 or more sentences");
+    state("st-1b", names.indexOf("1B") < 0, "In and out described", "2 parts");
+    state("st-1c", names.indexOf("1C") < 0, "Test ready", "1 or more sentences");
+
+    var nr = $("needs-request");
+    if(miss.length){ nr.className = "needs no-print"; nr.textContent = "Still needed: a fuller answer for " + names.join(", ") + " in Step 1. Then this button will build your request."; }
+    else { nr.className = "needs ready no-print"; nr.textContent = "Ready. Press Build my request from Step 1."; }
+
+    var reqOk = words($("build-request").value) >= 20, rounds = 0;
+    [1,2,3].forEach(function(n){ if(words($("round-" + n).value) >= 3) rounds++; });
+    state("st-2a", reqOk, "Request written", "Not written yet");
+    state("st-2b", rounds === 3, "3 of 3 rounds written", rounds + " of 3 rounds written");
+    var rp = rounds + (reqOk ? 1 : 0);
+    state("st-recipe", rp === 4, "4 of 4 prompts", rp + " of 4 prompts");
+    $("recipe-pre").textContent = buildRecipe();
+
+    var gates = 0;
+    document.querySelectorAll(".gate").forEach(function(cb){ cb.parentNode.classList.toggle("on", cb.checked); if(cb.checked) gates++; });
+    state("st-2c", gates === 3, "3 of 3 checked", gates + " of 3 checked");
+
+    $("echo-1c").textContent = val("check-input") || "Not written yet. Go back to 1C and write it first.";
+    var tests = 0;
+    [1,2,3].forEach(function(n){ if(val("test-" + n).length >= 5 && $("test-" + n + "-result").selectedIndex > 0) tests++; });
+    state("st-3a", tests === 3, "3 of 3 tests recorded", tests + " of 3 tests recorded");
+    var sb = sentences($("fix-input").value), sc = sentences($("judge-input").value);
+    state("st-3b", sb >= 2, sb + " sentences", sb + " of 2 sentences");
+    state("st-3c", sc >= 2, sc + " sentences", sc + " of 2 sentences");
+
+    var parts = [
+      [!miss.length, "Step 1: answer " + (names.join(", ") || "1A, 1B, 1C")],
+      [reqOk && rounds === 3, "Step 2: your request in 2A and three rounds in 2B (" + rp + " of 4 prompts written)"],
+      [gates === 3, "Step 2C: tick the safety check (" + gates + " of 3)"],
+      [tests === 3, "Step 3A: record three tests (" + tests + " of 3)"],
+      [sb >= 2 && sc >= 2, "Step 3B and 3C: two sentences each"],
+      [!!shotUrl, "Step 4: add a screenshot"]
+    ];
+    var open = parts.filter(function(p){return !p[0];}), done = parts.length - open.length;
+    $("tally").textContent = done + " of 6 parts complete";
+    var na = $("needs-all");
+    if(open.length){ na.className = "needs"; na.innerHTML = "<strong>Still open:</strong><ul class=\"plain\">" + open.map(function(p){return "<li>" + p[1] + "</li>";}).join("") + "</ul>"; }
+    else { na.className = "needs ready"; na.textContent = "Every part is complete. Press Save my lab as a PDF."; }
+    $("finish").classList.toggle("hidden", open.length > 0);
+  }
+
+  /* ---- save and load ---- */
+  function save(){
+    var when = new Date().toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}), textOk = true, shotOk = true;
+    try{
+      var fields = {}, checks = {};
+      document.querySelectorAll("main input[type=text], main textarea, main select").forEach(function(el){ if(el.id) fields[el.id] = el.value; });
+      document.querySelectorAll(".gate").forEach(function(cb){ checks[cb.id] = cb.checked; });
+      localStorage.setItem(KEY, JSON.stringify({fields:fields, checks:checks, shotName:shotName}));
+    }catch(e){ textOk = false; }
+    try{ if(shotUrl) localStorage.setItem(KEY + "-shot", shotUrl); else localStorage.removeItem(KEY + "-shot"); }catch(e){ shotOk = false; }
+    $("save-status").textContent = !textOk ? "This browser cannot save your work. Save your PDF before you leave."
+      : !shotOk ? "Answers saved at " + when + ". The screenshot could not be saved, so add it again if you refresh."
+      : "Saved in this browser at " + when + ".";
+  }
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY); if(!raw) return;
+      var d = JSON.parse(raw);
+      Object.keys(d.fields || {}).forEach(function(id){ var el = $(id); if(el) el.value = d.fields[id]; });
+      Object.keys(d.checks || {}).forEach(function(id){ var cb = $(id); if(cb) cb.checked = !!d.checks[id]; });
+      var shot = ""; try{ shot = localStorage.getItem(KEY + "-shot") || ""; }catch(e){}
+      if(shot) showShot(d.shotName || "My tool screenshot", shot, true);
+      $("save-status").textContent = "Welcome back. Your saved work is loaded.";
+    }catch(e){}
+  }
+
+  /* ---- screenshot ---- */
+  function showShot(name, url, quiet){
+    shotName = name; shotUrl = url;
+    $("shot-img").src = url; $("shot-meta").textContent = "Added: " + name + ". It will print inside your PDF.";
+    $("drop-empty").classList.add("hidden"); $("drop-full").classList.remove("hidden");
+    if(!quiet){ save(); update(); }
+  }
+  function clearShot(){
+    shotName = ""; shotUrl = ""; $("shot-img").src = ""; $("file-input").value = "";
+    $("drop-full").classList.add("hidden"); $("drop-empty").classList.remove("hidden"); $("pdf-warn").classList.add("hidden");
+  }
+  function shrink(dataUrl, cb){
+    var img = new Image();
+    img.onload = function(){
+      try{
+        var scale = Math.min(1, 1400 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+        c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+        var ctx = c.getContext("2d"); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height);
+        cb(c.toDataURL("image/jpeg", 0.82));
+      }catch(e){ cb(dataUrl); }
+    };
+    img.onerror = function(){ cb(dataUrl); };
+    img.src = dataUrl;
+  }
+  function takeFile(file, fallbackName){
+    if(!file) return;
+    if(file.type === "application/pdf"){ $("pdf-warn").classList.remove("hidden"); return; }
+    if(file.type.indexOf("image/") !== 0) return;
+    $("pdf-warn").classList.add("hidden");
+    var reader = new FileReader();
+    reader.onload = function(ev){ shrink(ev.target.result, function(url){ showShot(file.name || fallbackName, url); }); };
+    reader.readAsDataURL(file);
+  }
+
+  /* ---- printing ---- */
+  function preparePrint(){
+    document.querySelectorAll("main textarea, main input[type=text]").forEach(function(el){
+      var m = el.nextElementSibling;
+      if(!m || !m.classList.contains("print-only")){ m = document.createElement("div"); m.className = "print-only"; el.insertAdjacentElement("afterend", m); }
+      m.textContent = el.value.trim() || "[Not written]";
+    });
+  }
+  window.addEventListener("beforeprint", preparePrint);
+
+  /* ---- wire up ---- */
+  load(); runDemo();
+  $("demo-cost").addEventListener("input", runDemo);
+  $("demo-markup").addEventListener("input", runDemo);
+  document.querySelectorAll("main input[type=text], main textarea, main select, .gate").forEach(function(el){
+    el.addEventListener("input", function(){ el.classList.remove("flag"); update(); save(); });
+    el.addEventListener("change", function(){ update(); save(); });
+  });
+  var ideas = Array.prototype.slice.call(document.querySelectorAll(".idea-btn"));
+  ideas.forEach(function(btn){ btn.addEventListener("click", function(){
+    var box = $("tool-input"), text = btn.getAttribute("data-text"), cur = box.value.trim();
+    var isSample = ideas.some(function(b){ return b.getAttribute("data-text") === cur; });
+    box.value = (cur && !isSample) ? cur + "\n" + text : text;
+    box.classList.remove("flag"); box.focus(); update(); save();
+  }); });
+  $("request-btn").addEventListener("click", function(){
+    var miss = step1Missing();
+    if(miss.length){
+      miss.forEach(function(x){ $(x[1]).classList.add("flag"); });
+      $(miss[0][1]).scrollIntoView({block:"center"}); $(miss[0][1]).focus({preventScroll:true}); return;
+    }
+    var box = $("build-request"); box.value = buildRequest(); update(); save(); box.focus();
+  });
+  document.querySelectorAll(".copy-btn").forEach(function(btn){ btn.addEventListener("click", function(){
+    var t = val(btn.getAttribute("data-copy")), was = btn.textContent;
+    btn.textContent = !t ? "Write it first, then copy" : copyText(t) ? "Copied. Paste it into your AI tool." : "Select the text and copy it";
+    setTimeout(function(){ btn.textContent = was; }, 2600);
+  }); });
+  $("copy-recipe-btn").addEventListener("click", function(e){
+    var btn = e.currentTarget, was = btn.textContent;
+    btn.textContent = copyText(buildRecipe()) ? "Copied. Paste it anywhere to keep or share." : "Select the text in the box and copy it";
+    setTimeout(function(){ btn.textContent = was; }, 2800);
+  });
+
+  var drop = $("drop"), fileInput = $("file-input");
+  drop.addEventListener("click", function(e){ if(!$("shot-remove").contains(e.target)) fileInput.click(); });
+  drop.addEventListener("keydown", function(e){ if((e.key === "Enter" || e.key === " ") && e.target === drop){ e.preventDefault(); fileInput.click(); } });
+  fileInput.addEventListener("change", function(e){ takeFile(e.target.files && e.target.files[0], "My tool screenshot"); });
+  drop.addEventListener("dragover", function(e){ e.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave", function(){ drop.classList.remove("over"); });
+  drop.addEventListener("drop", function(e){ e.preventDefault(); drop.classList.remove("over"); takeFile(e.dataTransfer.files && e.dataTransfer.files[0], "My tool screenshot"); });
+  document.addEventListener("paste", function(e){
+    var items = (e.clipboardData && e.clipboardData.items) || [];
+    for(var i = 0; i < items.length; i++){
+      if(items[i].kind === "file" && items[i].type.indexOf("image/") === 0){
+        if(shotUrl) return;
+        e.preventDefault(); takeFile(items[i].getAsFile(), "My tool screenshot"); drop.scrollIntoView({block:"center"}); return;
+      }
+    }
+  });
+  $("shot-remove").addEventListener("click", function(e){ e.stopPropagation(); clearShot(); save(); update(); });
+
+  $("pdf-btn").addEventListener("click", function(){ preparePrint(); window.print(); });
+  $("reset-btn").addEventListener("click", function(){ $("reset-box").classList.remove("hidden"); });
+  $("reset-no").addEventListener("click", function(){ $("reset-box").classList.add("hidden"); });
+  $("reset-yes").addEventListener("click", function(){
+    try{ localStorage.removeItem(KEY); localStorage.removeItem(KEY + "-shot"); }catch(e){}
+    document.querySelectorAll("main input[type=text], main textarea").forEach(function(el){ el.value = ""; el.classList.remove("flag"); });
+    document.querySelectorAll("main select").forEach(function(s){ s.selectedIndex = 0; });
+    document.querySelectorAll(".gate").forEach(function(cb){ cb.checked = false; });
+    clearShot(); $("reset-box").classList.add("hidden"); update();
+    $("save-status").textContent = "Cleared. Ready for a fresh start.";
+    window.scrollTo(0, 0);
+  });
+  update();
+})();
+</script>
+</body>
+</html>
