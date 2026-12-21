@@ -169,6 +169,11 @@ footer.site-footer strong{color:var(--charcoal)}
 .site-footer p{margin:0 0 4px;max-width:75ch}
 .site-footer a{color:var(--charcoal)}
 @media (max-width:600px){.site-nav{padding:16px 4px 0}.site-nav-links{gap:0 20px}}
+.game-edition{display:flex;flex-wrap:wrap;margin-top:18px}
+.game-edition a,.game-edition span{font-family:'Hanken Grotesk',Arial,sans-serif;font-size:16px;font-weight:700;text-decoration:none;border:2px solid var(--charcoal);background:var(--cream-light);padding:7px 12px;color:var(--charcoal)}
+.game-edition :first-child{border-right-width:1px}.game-edition :last-child{border-left-width:1px}
+.game-edition span{background:var(--charcoal);color:var(--cream)}
+.game-edition a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -195,6 +200,7 @@ footer.site-footer strong{color:var(--charcoal)}
     <span class="chip">Nothing is saved</span>
     <span class="chip">No wrong answers</span>
   </div>
+  <nav class="game-edition" aria-label="Choose an edition"><span aria-current="page">Philippines</span><a href="../playground-global/idea-mixer.html">US · Canada · Australia</a></nav>
 </div></header>
 
 <main class="wrap">
