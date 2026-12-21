@@ -86,6 +86,16 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--charcoal); outl
 .band .eyebrow { color: var(--coral-light); }
 .band .group-link { color: var(--cream); border-top-color: rgba(239, 227, 204, 0.4); }
 
+/* TWO DOORS: guided or on your own */
+.door { background: var(--cream-light); border: 2px solid var(--charcoal); padding: 26px 28px; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; margin-bottom: 34px; }
+.door-text { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.door-text .eyebrow { font-size: 13px; }
+.door-text h3 { font-family: var(--display); font-weight: 700; font-size: 28px; line-height: 1.1; }
+.door-text p { font-size: 17px; max-width: 60ch; }
+.door-own { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
+.door-own .eyebrow { font-size: 13px; }
+.door-own p { font-size: 17px; }
+
 /* MISSION */
 .mission { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
 .mission h2 { font-family: var(--display); font-weight: 700; font-size: clamp(1.875rem, 5vw, 3.25rem); line-height: 1.05; max-width: 20em; text-wrap: balance; }
@@ -166,6 +176,18 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--charcoal); outl
   <section class="section wrap" id="begin">
     <div class="section-head">
       <h2>How Would You Like to Begin Your Learning Journey?</h2>
+      <p>Two ways in. Take a guided path, or explore on your own.</p>
+    </div>
+    <div class="door">
+      <div class="door-text">
+        <div class="eyebrow">Guided</div>
+        <h3>Meet the Demystifier</h3>
+        <p>Answer three quick questions and get a short path through this site, matched to what you want to learn and how much time you have. No magic. I will show you how the trick works.</p>
+      </div>
+      <a href="demystifier/" class="btn">Meet the Demystifier</a>
+    </div>
+    <div class="door-own">
+      <div class="eyebrow">On your own</div>
       <p>Start with Step 1, or jump to whatever you need.</p>
     </div>
     <div class="band groups">
