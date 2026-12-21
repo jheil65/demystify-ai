@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Run This with Your Group · AI Playground · Demystifying AI for All</title>
+<meta name="description" content="Seven free, printable facilitator cards, one for each AI Playground game. Each card turns a 5-minute game into a 20-minute group session, with a no-screen version. By Jeffery Heil.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{--cream:#EFE3CC;--cream-light:#F7EEDD;--charcoal:#26262A;--coral:#E8452C;--red-text:#B5321E;--coral-light:#F0705A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hanken Grotesk',Arial,sans-serif;background:var(--cream);color:var(--charcoal);font-size:17px;line-height:1.5;padding:0 16px}
+h1,h2,h3{font-family:'Zilla Slab',Georgia,serif;font-weight:700;text-wrap:balance}
+a{color:var(--charcoal)}
+button{font-family:inherit;color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--charcoal);outline-offset:3px}
+.wrap{max-width:920px;margin:0 auto}
+.eyebrow{display:block;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red-text)}
+
+.site-nav{padding:28px 40px 0}
+.site-nav-inner{max-width:1168px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;border-bottom:2px solid var(--charcoal);padding-bottom:12px}
+.wordmark{font-family:'Zilla Slab',Georgia,serif;font-weight:700;font-size:24px;text-decoration:none;padding:10px 0;color:var(--charcoal)}
+.site-nav-links{display:flex;flex-wrap:wrap;gap:0 28px}
+.site-nav-links a{font-weight:500;font-size:16px;text-decoration:none;padding:12px 0;color:var(--charcoal)}
+.site-nav a:hover{text-decoration:underline}
+.site-nav-links a[aria-current="page"]{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+
+.intro{padding:2rem 0 1rem}
+.crumb a{font-weight:700;font-size:16px}
+.intro h1{font-size:clamp(2.25rem,6vw,3.75rem);line-height:1.02;letter-spacing:-.01em;margin:10px 0 12px}
+.intro h1 .accent{color:var(--coral)}
+.intro > .wrap > p{font-size:clamp(1.0625rem,2.2vw,1.25rem);max-width:34em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{border:2px solid var(--charcoal);font-size:16px;font-weight:500;padding:5px 12px}
+.game-edition{display:flex;flex-wrap:wrap;margin-top:18px}
+.game-edition a,.game-edition span{font-size:16px;font-weight:700;text-decoration:none;border:2px solid var(--charcoal);background:var(--cream-light);padding:7px 12px;color:var(--charcoal)}
+.game-edition :first-child{border-right-width:1px}.game-edition :last-child{border-left-width:1px}
+.game-edition span{background:var(--charcoal);color:var(--cream)}
+.game-edition a:hover{text-decoration:underline}
+
+.how{background:var(--charcoal);color:var(--cream);padding:28px 30px;margin:20px 0 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px 36px}
+.how .eyebrow{color:var(--coral-light);margin-bottom:6px}
+.how h2{font-size:24px;line-height:1.15;margin-bottom:6px}
+.pick{margin-bottom:28px}
+.pick h2{font-size:28px;line-height:1.1;margin-bottom:10px}
+.pick ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 28px;counter-reset:c}
+.pick li{border-top:2px solid var(--charcoal);padding:10px 0;counter-increment:c;font-weight:700}
+.pick li::before{content:counter(c) ". "}
+.printall{display:inline-block;margin-top:16px;font-weight:700;font-size:17px;padding:15px 26px;border:0;background:var(--charcoal);color:var(--cream);cursor:pointer}
+.printall:hover{text-decoration:underline}
+
+.gcard{background:var(--cream-light);border:2px solid var(--charcoal);padding:28px;margin-bottom:28px;scroll-margin-top:16px}
+.gcard-head h2{font-size:clamp(1.625rem,4vw,2.25rem);line-height:1.08;margin:6px 0 10px}
+.gcard-head p{max-width:65ch}
+.gcard-head .idea{font-size:19px;margin-bottom:4px}
+.gcard-actions{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:14px}
+.gcard-actions .open{font-weight:700;border:2px solid var(--charcoal);padding:9px 16px;text-decoration:none;background:var(--cream)}
+.gcard-actions .open:hover{text-decoration:underline}
+.printone{background:none;border:0;font-size:17px;font-weight:700;text-decoration:underline;cursor:pointer;padding:9px 0}
+.ttt{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 24px;border-top:2px solid var(--charcoal);border-bottom:2px solid var(--charcoal);margin:20px 0;padding:14px 0}
+.ttt dt{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red-text)}
+.ttt div{padding:4px 0}
+.cols{columns:2 320px;column-gap:36px}
+.cols section{break-inside:avoid;margin-bottom:18px}
+.cols h3{font-size:22px;line-height:1.15;margin-bottom:6px}
+.cols h3 span{font-family:'Hanken Grotesk',Arial,sans-serif;font-size:16px;font-weight:500;margin-left:6px}
+.cols ul,.cols ol{padding-left:1.2em}
+.cols li{margin-top:5px}
+.cols .watch{border:2px dashed var(--charcoal);padding:14px 16px}
+.cols .seasoned{background:var(--charcoal);color:var(--cream);padding:14px 16px}
+.gcard-foot{border-top:2px solid var(--charcoal);padding-top:12px;margin-top:4px}
+.print-credit{display:none}
+
+.site-footer{max-width:920px;margin:0 auto;padding:8px 0 40px;font-size:16px;line-height:1.5}
+.site-footer::before{content:'';display:block;border-top:2px solid var(--charcoal);margin-bottom:18px}
+.site-footer p{margin:0 0 4px;max-width:75ch}
+@media (max-width:600px){.site-nav{padding:16px 4px 0}.site-nav-links{gap:0 20px}.intro{padding-top:1.25rem}.gcard{padding:20px}.how{padding:22px 20px}}
+
+@media print{
+  @page{margin:12mm}
+  body{background:#fff;padding:0;font-size:11pt;line-height:1.38}
+  .site-nav,.intro,.how,.pick,.site-footer,.no-print{display:none !important}
+  .wrap{max-width:none}
+  .gcard{background:#fff;border:0;padding:0;margin:0;break-after:page}
+  .gcard:last-of-type{break-after:auto}
+  body.print-one .gcard{display:none}
+  body.print-one .gcard.printing{display:block;break-after:auto}
+  .gcard-head h2{font-size:20pt;margin:2pt 0 5pt}
+  .gcard-head .idea{font-size:11.5pt}
+  .eyebrow,.ttt dt{font-size:8pt;color:#26262A}
+  .ttt{margin:8pt 0;padding:6pt 0;grid-template-columns:1.4fr 1.2fr 1fr;border-width:1.5pt}
+  .cols{columns:2;column-gap:20pt}
+  .cols section{margin-bottom:8pt}
+  .cols h3{font-size:12.5pt;margin-bottom:2pt}
+  .cols h3 span{font-size:9pt}
+  .cols li{margin-top:2pt}
+  .cols .watch{border:1.5pt dashed #26262A;padding:6pt 8pt}
+  .cols .seasoned{background:#fff;color:#26262A;border:1.5pt solid #26262A;padding:6pt 8pt}
+  .gcard-foot{border-top:1.5pt solid #26262A;padding-top:5pt}
+  .print-credit{display:block;font-size:8pt;margin-top:4pt}
+}
+</style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Site">
+  <div class="site-nav-inner">
+    <a class="wordmark" href="../">Demystifying AI</a>
+    <div class="site-nav-links">
+      <a href="../learn.html">Learn AI</a>
+      <a href="../toolbox/">AI Toolbox</a>
+      <a href="../activities/">Activities</a>
+      <a href="./" aria-current="page">AI Playground</a>
+      <a href="../spark-intro/">SPARK AI Express</a>
+    </div>
+  </div>
+</nav>
+
+<header class="intro"><div class="wrap">
+  <div class="crumb"><a href="./">← AI Playground</a></div>
+  <h1>Run This with Your <span class="accent">Group</span></h1>
+  <p>Seven facilitator cards, one for each Playground game. Each card turns a 5-minute game into a 20-minute session for a class, a training cohort, or a team. You do not need to be an AI expert to run one.</p>
+  <div class="chips">
+    <span class="chip">20 minutes each</span>
+    <span class="chip">One screen, or none</span>
+    <span class="chip">Each card prints on one page</span>
+  </div>
+  <nav class="game-edition" aria-label="Choose an edition"><span aria-current="page">Philippines</span><a href="../playground-global/run-with-your-group.html">US · Canada · Australia</a></nav>
+</div></header>
+
+<main class="wrap">
+
+  <section class="how" aria-label="How every card works">
+    <div>
+      <span class="eyebrow">Every card</span>
+      <h2>Task, Tools, Time</h2>
+      <p>Each card tells you what the group does, what you need, and how the 20 minutes are spent: set up, play, talk, then make it yours.</p>
+    </div>
+    <div>
+      <span class="eyebrow">Your job</span>
+      <h2>Ask and listen</h2>
+      <p>The game does the teaching. You read out loud, ask the questions, and make room for every voice. Anyone may pass.</p>
+    </div>
+    <div>
+      <span class="eyebrow">Two extras</span>
+      <h2>No screen, or more depth</h2>
+      <p>Every card has a version that needs no screen at all, and an extension for seasoned facilitators.</p>
+    </div>
+  </section>
+
+  <section class="pick" aria-labelledby="h-pick">
+    <h2 id="h-pick">Choose a card</h2>
+    <ol><li><a href="#ai-or-human">AI or Human?</a></li><li><a href="#finish-the-sentence">Finish the Sentence</a></li><li><a href="#three-audiences">Same Message, Three Audiences</a></li><li><a href="#whos-missing">Who&#x27;s Missing?</a></li><li><a href="#idea-mixer">Idea Mixer</a></li><li><a href="#would-you">Would You?</a></li><li><a href="#confident-mistake">The Confident Mistake</a></li></ol>
+    <button type="button" class="printall" id="printAll">Print all seven cards</button>
+  </section>
+
+  <article class="gcard" id="ai-or-human" aria-labelledby="h-ai-or-human">
+    <header class="gcard-head">
+      <span class="eyebrow">Card 1 of 7 · Foundations Module 1 · Intro to AI</span>
+      <h2 id="h-ai-or-human">Run "AI or Human?" with your group</h2>
+      <p class="idea"><b>The big idea:</b> You cannot reliably catch AI by its style. Judge the message, not the author.</p>
+      <p><b>Best for:</b> Groups who worry about &quot;catching&quot; AI use: teachers, trainers, and supervisors.</p>
+      <div class="gcard-actions no-print">
+        <a class="open" href="ai-or-human.html">Open AI or Human?</a>
+        <button type="button" class="printone" data-card="ai-or-human">Print this card</button>
+      </div>
+    </header>
+    <dl class="ttt">
+      <div><dt>Task</dt><dd>Vote on whether each message came from AI or a real person, name the clues you used, then face the twist together.</dd></div>
+      <div><dt>Tools</dt><dd>One screen everyone can see (a projector, a TV, or one phone passed around). Paper or sticky notes. No accounts.</dd></div>
+      <div><dt>Time</dt><dd>20 minutes: 2 to set up, 10 to play, 5 to talk, 3 to make it yours.</dd></div>
+    </dl>
+    <div class="cols">
+      <section><h3>Set up <span>2 minutes</span></h3><ul><li>Open the game on the shared screen.</li><li>Say: &quot;We are detectives today. Tell me your clue, not only your vote.&quot;</li><li>Do not mention that there is a twist.</li></ul></section>
+      <section><h3>Play <span>10 minutes</span></h3><ol><li>Read each message out loud. Keep a quick pace, about a minute each.</li><li>Everyone votes at the same time: hand up for AI, hand flat on the table for a real person.</li><li>Ask one person on each side for the clue they used. Write the clues where everyone can see them.</li><li>Tap the majority vote. At &quot;Your turn,&quot; let the group call out the details that would make the message real, and type them in.</li><li>Read the twist out loud, then stay quiet for a moment.</li></ol></section>
+      <section><h3>Talk <span>5 minutes</span></h3><ul><li>Look at our list of clues. Which ones also describe a careful human writer?</li><li>Who gets hurt when we accuse someone based on style alone?</li><li>If you suspected someone used AI, how would you find out fairly?</li></ul></section>
+      <section><h3>Make it yours <span>3 minutes</span></h3><p>In pairs, choose one generic message from your own work, such as a notice or a reminder. List three details that would make it real: a date, a place, a name.</p></section>
+      <section class="watch"><h3>Watch for</h3><ul><li><b>Pride in spotting AI.</b> Let it build. The twist does the teaching.</li><li><b>Feeling tricked after the twist.</b> Say: &quot;Everyone misses these, and so do AI detector tools.&quot;</li><li><b>Talk turns to blaming students or staff.</b> Bring it back: &quot;Judge the message, not the author.&quot;</li></ul></section>
+      <section><h3>No screen? No problem.</h3><p>Read the six messages out loud from one phone. People vote with their hands, and you keep the list of clues on paper. The twist needs no screen.</p></section>
+      <section class="seasoned"><h3>For seasoned facilitators</h3><p>Ask the group to draft one line for a fair-use policy. What will we ask in place of &quot;Did AI write this?&quot; Compare their line with any AI guidance your organization already has.</p></section>
+      <section><h3>Close</h3><p>Each person finishes this sentence: "In place of asking &quot;Did AI write this?&quot;, I will ask ___."</p></section>
+    </div>
+    <p class="gcard-foot"><b>Ground rule:</b> Anyone may pass. Invite people to share, and thank them when they do.</p>
+    <p class="print-credit">DemystifyingAIforAll.org · Created by Jeffery Heil · Free to use and share with credit, non-commercial, CC BY-NC-SA 4.0</p>
+  </article>
+  <article class="gcard" id="finish-the-sentence" aria-labelledby="h-finish-the-sentence">
+    <header class="gcard-head">
+      <span class="eyebrow">Card 2 of 7 · Foundations Module 2 · How AI Works</span>
+      <h2 id="h-finish-the-sentence">Run "Finish the Sentence" with your group</h2>
+      <p class="idea"><b>The big idea:</b> AI predicts. It does not know.</p>
+      <p><b>Best for:</b> Any group new to AI. This is the best first card to run.</p>
+      <div class="gcard-actions no-print">
+        <a class="open" href="finish-the-sentence.html">Open Finish the Sentence</a>
+        <button type="button" class="printone" data-card="finish-the-sentence">Print this card</button>
+      </div>
+    </header>
+    <dl class="ttt">
+      <div><dt>Task</dt><dd>Guess the next word in five quick rounds, compare your guesses with the AI&#x27;s, then name one thing about your community that AI would predict wrong.</dd></div>
+      <div><dt>Tools</dt><dd>One screen everyone can see (a projector, a TV, or one phone passed around). Paper or sticky notes. No accounts.</dd></div>
+      <div><dt>Time</dt><dd>20 minutes: 2 to set up, 10 to play, 5 to talk, 3 to make it yours.</dd></div>
+    </dl>
+    <div class="cols">
+      <section><h3>Set up <span>2 minutes</span></h3><ul><li>Open the game on the shared screen.</li><li>Say: &quot;Call out the first word that comes to mind. Fast is better than right.&quot;</li></ul></section>
+      <section><h3>Play <span>10 minutes</span></h3><ol><li>Read the sentence out loud and pause at the blank.</li><li>Everyone says or writes their word at the same moment.</li><li>Name the two most common guesses, then tap the top one.</li><li>Ask: &quot;Why did so many of us say the same word?&quot;</li><li>When a round adds context, ask: &quot;What changed our guess?&quot;</li></ol></section>
+      <section><h3>Talk <span>5 minutes</span></h3><ul><li>Which round surprised us most?</li><li>When did extra context change what we predicted?</li><li>What does AI repeat because it is common, even when it is not true for us?</li></ul></section>
+      <section><h3>Make it yours <span>3 minutes</span></h3><p>In pairs, write one sentence starter about your community or your work that AI would probably finish wrong. Read it out loud and let the group guess what AI would say.</p></section>
+      <section class="watch"><h3>Watch for</h3><ul><li><b>&quot;So AI is useless?&quot;</b> No. Prediction with good context is powerful. Ask: &quot;What would we need to tell it?&quot;</li><li><b>A prediction that is a stereotype.</b> Name it plainly and ask who it leaves out.</li><li><b>Hunting for trick answers.</b> Remind them that the common answer is the point.</li></ul></section>
+      <section><h3>No screen? No problem.</h3><p>You play the AI. Read sentence starters out loud (&quot;Happy birthday to ...&quot;) and let the group finish them. Then read one about your own town or workplace and compare the guesses.</p></section>
+      <section class="seasoned"><h3>For seasoned facilitators</h3><p>Run one more round where the group predicts as &quot;an AI that has only read our school newsletter&quot; or &quot;our company emails.&quot; Use it to show how what a model was trained on shapes what it says, and who is missing from that writing.</p></section>
+      <section><h3>Close</h3><p>Each person finishes this sentence: "AI would probably get ___ wrong about us, so I will tell it ___."</p></section>
+    </div>
+    <p class="gcard-foot"><b>Ground rule:</b> Anyone may pass. Invite people to share, and thank them when they do.</p>
+    <p class="print-credit">DemystifyingAIforAll.org · Created by Jeffery Heil · Free to use and share with credit, non-commercial, CC BY-NC-SA 4.0</p>
+  </article>
+  <article class="gcard" id="three-audiences" aria-labelledby="h-three-audiences">
+    <header class="gcard-head">
+      <span class="eyebrow">Card 3 of 7 · Foundations Module 3 · Writing and Communication</span>
+      <h2 id="h-three-audiences">Run "Same Message, Three Audiences" with your group</h2>
+      <p class="idea"><b>The big idea:</b> The same news needs different words for different people. AI writes for &quot;everyone&quot; unless you tell it who.</p>
+      <p><b>Best for:</b> Anyone who writes to more than one kind of reader: staff, families, customers, learners.</p>
+      <div class="gcard-actions no-print">
+        <a class="open" href="three-audiences.html">Open Same Message, Three Audiences</a>
+        <button type="button" class="printone" data-card="three-audiences">Print this card</button>
+      </div>
+    </header>
+    <dl class="ttt">
+      <div><dt>Task</dt><dd>Build one message for three very different readers, see how each one reacts, then describe a real reader of your own.</dd></div>
+      <div><dt>Tools</dt><dd>One screen everyone can see (a projector, a TV, or one phone passed around). Paper or sticky notes. No accounts.</dd></div>
+      <div><dt>Time</dt><dd>20 minutes: 2 to set up, 10 to play, 5 to talk, 3 to make it yours.</dd></div>
+    </dl>
+    <div class="cols">
+      <section><h3>Set up <span>2 minutes</span></h3><ul><li>Open the game on the shared screen.</li><li>Split the room into three teams, one for each reader in the game.</li><li>Say: &quot;Your team speaks for your reader. Tell us what they need.&quot;</li></ul></section>
+      <section><h3>Play <span>10 minutes</span></h3><ol><li>Read the news out loud, then introduce each reader.</li><li>For each reader, that reader&#x27;s team chooses the parts of the message and says why.</li><li>Press Send and read the reaction out loud.</li><li>On the side by side screen, ask: &quot;What changed, and what stayed the same?&quot;</li></ol></section>
+      <section><h3>Talk <span>5 minutes</span></h3><ul><li>What did each reader need that the others did not?</li><li>Which reader would a generic AI draft fail first?</li><li>What do you know about your readers that AI cannot know?</li></ul></section>
+      <section><h3>Make it yours <span>3 minutes</span></h3><p>Each person writes three lines about someone they write to often: your relationship, the language they read best, and what they need to do. That is the context to give AI next time.</p></section>
+      <section class="watch"><h3>Watch for</h3><ul><li><b>Teams pick the &quot;nicest&quot; option.</b> Ask them to read it as that person would.</li><li><b>Jokes about the reader who needs simpler language.</b> Steer back to respect. Clear is not the same as lesser.</li><li><b>&quot;AI cannot do tone.&quot;</b> It can, once you name the reader.</li></ul></section>
+      <section><h3>No screen? No problem.</h3><p>Write one piece of news on the board, such as a schedule change. Three teams each write the message for a different reader (a boss, an elder, a business partner) and read it out loud.</p></section>
+      <section class="seasoned"><h3>For seasoned facilitators</h3><p>Add a fourth reader from your own community that the game left out. If the group has devices, have pairs paste their three-line reader description into an AI tool and compare the draft with and without it.</p></section>
+      <section><h3>Close</h3><p>Each person finishes this sentence: "The next time I ask AI to write for someone, I will tell it ___ about them."</p></section>
+    </div>
+    <p class="gcard-foot"><b>Ground rule:</b> Anyone may pass. Invite people to share, and thank them when they do.</p>
+    <p class="print-credit">DemystifyingAIforAll.org · Created by Jeffery Heil · Free to use and share with credit, non-commercial, CC BY-NC-SA 4.0</p>
+  </article>
+  <article class="gcard" id="whos-missing" aria-labelledby="h-whos-missing">
+    <header class="gcard-head">
+      <span class="eyebrow">Card 4 of 7 · Foundations Module 4 · Data and Insights</span>
+      <h2 id="h-whos-missing">Run "Who&#x27;s Missing?" with your group</h2>
+      <p class="idea"><b>The big idea:</b> Always ask: out of how many? AI cannot see who is not in the data. You can.</p>
+      <p><b>Best for:</b> Groups that read reports, surveys, or attendance numbers.</p>
+      <div class="gcard-actions no-print">
+        <a class="open" href="whos-missing.html">Open Who&#x27;s Missing?</a>
+        <button type="button" class="printone" data-card="whos-missing">Print this card</button>
+      </div>
+    </header>
+    <dl class="ttt">
+      <div><dt>Task</dt><dd>Work through a report that looks like a success, find the people it leaves out, then name who is missing from one report of your own.</dd></div>
+      <div><dt>Tools</dt><dd>One screen everyone can see (a projector, a TV, or one phone passed around). Paper or sticky notes. No accounts.</dd></div>
+      <div><dt>Time</dt><dd>20 minutes: 2 to set up, 10 to play, 5 to talk, 3 to make it yours.</dd></div>
+    </dl>
+    <div class="cols">
+      <section><h3>Set up <span>2 minutes</span></h3><ul><li>Open the game on the shared screen.</li><li>Say: &quot;This report looks like good news. Our job is to be kind and curious about it.&quot;</li></ul></section>
+      <section><h3>Play <span>10 minutes</span></h3><ol><li>Read the report out loud. Ask for thumbs up or down: is the program working? Do not correct anyone yet.</li><li>Move through the steps. Let the group call out an answer before you tap.</li><li>At &quot;Why are they missing?&quot;, give pairs one minute to talk before the group chooses.</li><li>At the last step, vote on the plan.</li></ol></section>
+      <section><h3>Talk <span>5 minutes</span></h3><ul><li>When did your opinion of the report change?</li><li>The AI did the math correctly and still gave bad advice. Why?</li><li>Who do we forget to count in our own work?</li></ul></section>
+      <section><h3>Make it yours <span>3 minutes</span></h3><p>Each table chooses a real report, survey, or attendance list from its work and writes: who is in it, who is missing, and one way to hear from them.</p></section>
+      <section class="watch"><h3>Watch for</h3><ul><li><b>Blaming the people who did not come.</b> Ask what got in their way: timing, distance, cost, health, or how they were invited.</li><li><b>Worry about the math.</b> Do the numbers together, out loud. Rounding is fine.</li><li><b>Someone in the room may be one of the &quot;missing&quot; in real life.</b> Keep the examples about systems, never about a person.</li></ul></section>
+      <section><h3>No screen? No problem.</h3><p>Read the report&#x27;s numbers out loud from one phone and draw the groups on the board. Ask: &quot;What else do we want to know before we call this a success?&quot;</p></section>
+      <section class="seasoned"><h3>For seasoned facilitators</h3><p>Bring a real report from your organization with names removed. Run the same questions on it, then ask a harder one: who decided what got measured?</p></section>
+      <section><h3>Close</h3><p>Each person finishes this sentence: "In my next report, I will ask who is missing from ___."</p></section>
+    </div>
+    <p class="gcard-foot"><b>Ground rule:</b> Anyone may pass. Invite people to share, and thank them when they do.</p>
+    <p class="print-credit">DemystifyingAIforAll.org · Created by Jeffery Heil · Free to use and share with credit, non-commercial, CC BY-NC-SA 4.0</p>
+  </article>
+  <article class="gcard" id="idea-mixer" aria-labelledby="h-idea-mixer">
+    <header class="gcard-head">
+      <span class="eyebrow">Card 5 of 7 · Foundations Module 5 · Ideas and Creativity</span>
+      <h2 id="h-idea-mixer">Run "Idea Mixer" with your group</h2>
+      <p class="idea"><b>The big idea:</b> Your solution first. AI should build on your thinking, not replace it.</p>
+      <p><b>Best for:</b> Teams and classes working on a real problem, or stuck on one.</p>
+      <div class="gcard-actions no-print">
+        <a class="open" href="idea-mixer.html">Open Idea Mixer</a>
+        <button type="button" class="printone" data-card="idea-mixer">Print this card</button>
+      </div>
+    </header>
+    <dl class="ttt">
+      <div><dt>Task</dt><dd>Spin a problem, write your own solution before asking AI, then mix in an unexpected point of view and choose one idea to test small.</dd></div>
+      <div><dt>Tools</dt><dd>One screen everyone can see (a projector, a TV, or one phone passed around). Paper or sticky notes. No accounts.</dd></div>
+      <div><dt>Time</dt><dd>20 minutes: 2 to set up, 10 to play, 5 to talk, 3 to make it yours.</dd></div>
+    </dl>
+    <div class="cols">
+      <section><h3>Set up <span>2 minutes</span></h3><ul><li>Open the game on the shared screen. Hand out paper.</li><li>Say: &quot;We write first. AI goes second.&quot;</li></ul></section>
+      <section><h3>Play <span>10 minutes</span></h3><ol><li>Spin a problem. Everyone writes their own solution on paper for one silent minute.</li><li>Hear two or three, then type one in.</li><li>Show what the plain prompt gives. Ask: &quot;How does it compare with ours?&quot;</li><li>Spin a point of view. Ask the group to predict what that person would suggest before you reveal it.</li><li>Vote on the one idea you would try.</li></ol></section>
+      <section><h3>Talk <span>5 minutes</span></h3><ul><li>Which was strongest: our idea, the plain AI answer, or the mix? What made it stronger?</li><li>What did writing first do for our thinking?</li><li>Whose point of view is missing when we make decisions at work?</li></ul></section>
+      <section><h3>Make it yours <span>3 minutes</span></h3><p>Each table writes down a real problem, one unexpected point of view to mix in, and the smallest test it could run this week.</p></section>
+      <section class="watch"><h3>Watch for</h3><ul><li><b>Skipping the silent writing minute.</b> Protect it. It is the lesson.</li><li><b>The group is dazzled by AI&#x27;s ideas.</b> Ask: &quot;Which one fits our people?&quot;</li><li><b>Silly points of view.</b> Welcome them, then ask what truth they hold.</li></ul></section>
+      <section><h3>No screen? No problem.</h3><p>Fill two paper bags with slips: problems in one, points of view in the other. Draw one of each. The people in the room are the mixer.</p></section>
+      <section class="seasoned"><h3>For seasoned facilitators</h3><p>The game ends with a ready-made prompt. Have pairs run it in their own AI tool on a real problem, then judge the output against criteria the group sets before looking.</p></section>
+      <section><h3>Close</h3><p>Each person finishes this sentence: "Before I ask AI for ideas about ___, I will write my own first."</p></section>
+    </div>
+    <p class="gcard-foot"><b>Ground rule:</b> Anyone may pass. Invite people to share, and thank them when they do.</p>
+    <p class="print-credit">DemystifyingAIforAll.org · Created by Jeffery Heil · Free to use and share with credit, non-commercial, CC BY-NC-SA 4.0</p>
+  </article>
+  <article class="gcard" id="would-you" aria-labelledby="h-would-you">
+    <header class="gcard-head">
+      <span class="eyebrow">Card 6 of 7 · Foundations Module 6 · Ethics and Responsible Use</span>
+      <h2 id="h-would-you">Run "Would You?" with your group</h2>
+      <p class="idea"><b>The big idea:</b> Good reasons matter more than quick answers.</p>
+      <p><b>Best for:</b> Any group that has to decide how AI will and will not be used.</p>
+      <div class="gcard-actions no-print">
+        <a class="open" href="would-you.html">Open Would You?</a>
+        <button type="button" class="printone" data-card="would-you">Print this card</button>
+      </div>
+    </header>
+    <dl class="ttt">
+      <div><dt>Task</dt><dd>Make a call on three situations as a group, hear the reasons behind each call, then write one &quot;Would you?&quot; question from your own work.</dd></div>
+      <div><dt>Tools</dt><dd>One screen everyone can see (a projector, a TV, or one phone passed around). Paper or sticky notes. No accounts.</dd></div>
+      <div><dt>Time</dt><dd>20 minutes: 2 to set up, 10 to play, 5 to talk, 3 to make it yours.</dd></div>
+    </dl>
+    <div class="cols">
+      <section><h3>Set up <span>2 minutes</span></h3><ul><li>Open the game on the shared screen.</li><li>Say: &quot;There are no right answers today. I am listening for your reasons.&quot;</li><li>Plan to stop and talk on the three situations that fit your group best. The feedback and job application situations suit workplaces. The essay suits schools. Move quickly through the others.</li></ul></section>
+      <section><h3>Play <span>10 minutes</span></h3><ol><li>Read the situation out loud.</li><li>Everyone shows a call at the same time: thumb up for yes, flat hand for &quot;only with conditions,&quot; thumb down for no.</li><li>Ask one person from each call for their reason.</li><li>Tap the group&#x27;s majority call, then read the three voices on screen. Ask: &quot;Whose reason did we not think of?&quot;</li></ol></section>
+      <section><h3>Talk <span>5 minutes</span></h3><ul><li>Which situation split us the most, and why?</li><li>When someone said &quot;it depends,&quot; what did it depend on?</li><li>Who is affected by this decision but is not in this room?</li></ul></section>
+      <section><h3>Make it yours <span>3 minutes</span></h3><p>In pairs, write one &quot;Would you?&quot; question from your own work or school. Post them on the wall. The best one opens your next meeting.</p></section>
+      <section class="watch"><h3>Watch for</h3><ul><li><b>Fast agreement.</b> Ask: &quot;Who might see this differently?&quot;</li><li><b>One loud voice.</b> Go to the quietest call first.</li><li><b>&quot;It depends.&quot;</b> That is &quot;only with conditions.&quot; Ask: &quot;What is the condition?&quot;</li></ul></section>
+      <section><h3>No screen? No problem.</h3><p>Read the situation out loud and name three corners of the room: Yes, Only with conditions, No. People go to their corner and talk with whoever is there before sharing out.</p></section>
+      <section class="seasoned"><h3>For seasoned facilitators</h3><p>After three situations, put your organization&#x27;s real AI guidance in front of the group, or the fact that there is none. Where would it have helped with these calls, and where is it silent?</p></section>
+      <section><h3>Close</h3><p>Each person finishes this sentence: "Before I use AI for ___, I will ask ___."</p></section>
+    </div>
+    <p class="gcard-foot"><b>Ground rule:</b> Anyone may pass. Invite people to share, and thank them when they do.</p>
+    <p class="print-credit">DemystifyingAIforAll.org · Created by Jeffery Heil · Free to use and share with credit, non-commercial, CC BY-NC-SA 4.0</p>
+  </article>
+  <article class="gcard" id="confident-mistake" aria-labelledby="h-confident-mistake">
+    <header class="gcard-head">
+      <span class="eyebrow">Card 7 of 7 · Bonus game · From the Demystifier</span>
+      <h2 id="h-confident-mistake">Run "The Confident Mistake" with your group</h2>
+      <p class="idea"><b>The big idea:</b> AI sounds as sure when it is wrong as when it is right. You have to check.</p>
+      <p><b>Best for:</b> Anyone who repeats, shares, or acts on what AI tells them.</p>
+      <div class="gcard-actions no-print">
+        <a class="open" href="confident-mistake.html">Open The Confident Mistake</a>
+        <button type="button" class="printone" data-card="confident-mistake">Print this card</button>
+      </div>
+    </header>
+    <dl class="ttt">
+      <div><dt>Task</dt><dd>Find the made-up parts in three AI replies as a group, then build your own &quot;check every time&quot; list.</dd></div>
+      <div><dt>Tools</dt><dd>One screen everyone can see (a projector, a TV, or one phone passed around). Paper or sticky notes. No accounts.</dd></div>
+      <div><dt>Time</dt><dd>20 minutes: 2 to set up, 10 to play, 5 to talk, 3 to make it yours.</dd></div>
+    </dl>
+    <div class="cols">
+      <section><h3>Set up <span>2 minutes</span></h3><ul><li>Open the game on the shared screen and read the opening out loud.</li><li>Say: &quot;We will miss some. I missed some too. That is the lesson.&quot;</li></ul></section>
+      <section><h3>Play <span>10 minutes</span></h3><ol><li>Read the question and the AI reply out loud.</li><li>Go through the reply one segment at a time. Hands up if you think it is made up.</li><li>Tap the segments the majority chose. Before the reveal, ask: &quot;How could we check this in under a minute?&quot;</li><li>Reveal, and read the misses out loud.</li></ol></section>
+      <section><h3>Talk <span>5 minutes</span></h3><ul><li>What did the made-up parts have in common?</li><li>Why did they sound true?</li><li>What have we repeated from AI without checking?</li></ul></section>
+      <section><h3>Make it yours <span>3 minutes</span></h3><p>Each table writes a &quot;check every time&quot; list for its own work: three kinds of details it will always confirm, and where it will confirm them.</p></section>
+      <section class="watch"><h3>Watch for</h3><ul><li><b>Embarrassment about misses.</b> Say: &quot;Missing them is the point.&quot;</li><li><b>&quot;So we can never trust AI.&quot;</b> Not quite. Use it, and check the specifics.</li><li><b>Someone insists a made-up item is real.</b> Say: &quot;That is how convincing it is. How would we check?&quot;</li></ul></section>
+      <section><h3>No screen? No problem.</h3><p>Read one reply out loud, one sentence at a time. People raise a hand when they hear something they would check. Count the hands for each sentence, then read the reveal.</p></section>
+      <section class="seasoned"><h3>For seasoned facilitators</h3><p>Bring a real AI answer about your own field that contains one error you have confirmed. Let the group hunt for it, then have them confirm one claim live with a trusted source.</p></section>
+      <section><h3>Close</h3><p>Each person finishes this sentence: "The next time AI gives me a ___, I will check it by ___."</p></section>
+    </div>
+    <p class="gcard-foot"><b>Ground rule:</b> Anyone may pass. Invite people to share, and thank them when they do.</p>
+    <p class="print-credit">DemystifyingAIforAll.org · Created by Jeffery Heil · Free to use and share with credit, non-commercial, CC BY-NC-SA 4.0</p>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <p>Part of <a href="../">Demystifying AI for All</a>. Created by <strong>Jeffery Heil</strong>, educator, ed-tech consultant, and speaker. © 2026 Jeffery Heil.</p>
+  <p>An independently developed, free resource to help anyone understand AI. Some of my activities also supplement the courses and training I lead for <a href="https://globallearningaccess.com/home" target="_blank" rel="noopener">Global Learning Access</a>.</p>
+  <p>Free to use and share with credit, for non-commercial purposes, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>. Logos and quoted sources belong to their owners.</p>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  function clear(){ document.body.classList.remove('print-one'); Array.prototype.forEach.call(document.querySelectorAll('.gcard.printing'), function(c){ c.classList.remove('printing'); }); }
+  Array.prototype.forEach.call(document.querySelectorAll('.printone'), function(b){
+    b.addEventListener('click', function(){
+      clear();
+      document.body.classList.add('print-one');
+      document.getElementById(b.getAttribute('data-card')).classList.add('printing');
+      window.print();
+    });
+  });
+  document.getElementById('printAll').addEventListener('click', function(){ clear(); window.print(); });
+  window.addEventListener('afterprint', clear);
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bd52202e57cc448caf8023f1639ce27d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
