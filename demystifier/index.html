@@ -267,6 +267,9 @@ footer.site-footer p + p{margin-top:6px}
     finish:   {title:'Finish the Sentence', where:'AI Playground game', mins:'About 5 minutes', link:{pg:'finish-the-sentence.html'},
                before:'You just did this once with me. Now do it a few more times and watch how much the words around a blank change your guess.',
                after:'When did your guess change because of the words around it?'},
+    predict:  {title:'How AI Predicts the Next Word', where:'Explainer, narrated', mins:'About 3 minutes', link:{url:'../explainers/how-ai-predicts/'},
+               before:'You have felt the guess. Now watch what happens inside the machine when it makes one. Turn your sound on and raise the curtain.',
+               after:'Why is a likely answer not always a true one?'},
     aiorhuman:{title:'AI or Human?', where:'AI Playground game', mins:'About 5 minutes', link:{pg:'ai-or-human.html'},
                before:'Look for the clues that a message came from a machine. Trust your ear. You know more than you think.',
                after:'Which clue gave the AI away most often?'},
@@ -325,7 +328,7 @@ footer.site-footer p + p{margin-top:6px}
 
   /* ---------- the four trails. Each is one ordered list; time decides how far down it goes ---------- */
   var TRAILS = {
-    see:    {name:'See what AI really is', tiers:[['finish'],['aiorhuman','llmbox'],['tries','wouldyou']],
+    see:    {name:'See what AI really is', tiers:[['finish'],['predict','aiorhuman','llmbox'],['tries','wouldyou']],
              says:'You are about to see behind the curtain. I will go first at every stop, then you try.'},
     better: {name:'Get better results from AI', tiers:[['audiences'],['prompt'],['lab','skill','portable']],
              says:'You already have the habit. Now we sharpen it. Try each stop your way first, then compare.'},
