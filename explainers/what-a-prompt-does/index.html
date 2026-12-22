@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a Prompt Really Does | Demystifying AI for All</title>
+<meta name="description" content="A two-minute narrated animation on what a prompt really does: the context window, how added context changes the odds, and four details to include. Free, no login.">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{--cream:#EFE3CC;--cream-light:#F7EEDD;--charcoal:#26262A;--coral:#E8452C;--red-text:#B5321E;--coral-light:#F0705A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--charcoal);font:400 17px/1.5 "Hanken Grotesk",Arial,sans-serif}
+.page{max-width:1280px;margin:0 auto;padding:32px 20px 40px}
+.col{max-width:760px}
+@media (min-width:720px){.page{padding:40px 56px}}
+h1,h2{font-family:"Zilla Slab",Georgia,serif;font-weight:700;text-wrap:balance;margin:0}
+.eyebrow{font:700 14px/1.3 "Hanken Grotesk",Arial,sans-serif;text-transform:uppercase;letter-spacing:.2em;color:var(--red-text);margin:0 0 10px}
+p{margin:0 0 14px;max-width:65ch}
+.note{border:2px dashed var(--charcoal);padding:10px 14px;font-size:16px;margin:16px 0 0;max-width:65ch}
+:focus-visible{outline:3px solid var(--charcoal);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.site-nav{padding:28px 56px 0}
+.site-nav-inner{max-width:1168px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;border-bottom:2px solid var(--charcoal);padding-bottom:12px}
+.wordmark{font-family:"Zilla Slab",Georgia,serif;font-weight:700;font-size:24px;text-decoration:none;padding:10px 0;color:var(--charcoal)}
+.site-nav-links{display:flex;flex-wrap:wrap;gap:0 28px}
+.site-nav-links a{font-weight:500;font-size:16px;text-decoration:none;padding:12px 0;color:var(--charcoal)}
+.site-nav a:hover{text-decoration:underline}
+.site-nav-links a[aria-current="page"]{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+@media (max-width:719px){.site-nav{padding:16px 20px 0}.site-nav-links{gap:0 20px}}
+</style>
+<nav class="site-nav" aria-label="Site">
+  <div class="site-nav-inner">
+    <a class="wordmark" href="../../">Demystifying AI</a>
+    <div class="site-nav-links">
+      <a href="../../learn.html">Learn AI</a>
+      <a href="../../toolbox/">AI Toolbox</a>
+      <a href="../../activities/">Activities</a>
+      <a href="../../playground/">AI Playground</a>
+      <a href="../../explainers/" aria-current="page">Explainers</a>
+      <a href="../../spark-intro/">SPARK AI Express</a>
+    </div>
+  </div>
+</nav>
+<main class="page">
+
+<style>
+h1{font-size:clamp(40px,9vw,64px);line-height:1}
+h1 .accent{color:var(--coral)}
+.lead{font-size:20px;margin:16px 0 0}
+.rule{border:0;border-top:2px solid var(--charcoal);margin:28px 0 20px}
+.intro-row{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-start;justify-content:space-between}
+.intro-text{flex:1 1 320px;max-width:760px}
+.host{margin:0;flex:0 0 auto}
+.host img{display:block;width:100%;max-width:200px;height:auto;border:2px solid var(--charcoal)}
+.host figcaption{font-size:16px;margin-top:10px;max-width:200px}
+@media (max-width:719px){.host{display:flex;gap:14px;align-items:center;flex:1 1 100%}.host img{width:96px;flex:none}.host figcaption{margin:0;max-width:none;flex:1;min-width:0}}
+</style>
+<header class="intro-row">
+  <div class="intro-text">
+  <p class="eyebrow">The Demystifier explains...</p>
+  <h1>What a Prompt <span class="accent">Really</span> Does</h1>
+  <p class="lead">Seven short steps, narrated by Jeffery Heil, on what happens to the words you type, and why the details you add change the answer you get.</p>
+  </div>
+  <figure class="host">
+    <img src="../../jeff-avatar-duo-480.jpg" alt="Avatar of Jeffery Heil, the Demystifier" width="480" height="480">
+    <figcaption>Explained by the Demystifier, in Jeff's own voice.</figcaption>
+  </figure>
+</header>
+<hr class="rule">
+<div class="col">
+
+<style>
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0 0 20px}
+.count{font-weight:700;margin:0;flex:1 1 auto}
+.btn{background:var(--charcoal);color:var(--cream);font:700 17px/1.2 "Hanken Grotesk",Arial,sans-serif;padding:15px 26px;border:0;border-radius:0;cursor:pointer}
+.link{background:none;border:0;padding:6px 0;font:500 16px/1.2 "Hanken Grotesk",Arial,sans-serif;color:var(--charcoal);text-decoration:underline;cursor:pointer}
+.link[disabled]{visibility:hidden}
+.bar.nav{position:sticky;bottom:0;background:var(--cream);border-top:2px solid var(--charcoal);padding:12px 0;margin:20px 0 0}
+.scene{margin:0 0 36px}
+.js .scene{display:none;margin:0}
+.js .scene.on{display:block}
+.scene h2{font-size:clamp(30px,6.5vw,40px);line-height:1.05;margin:0 0 14px}
+.stage{background:var(--cream-light);border:2px solid var(--charcoal);padding:22px 16px;margin:0 0 18px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;max-width:520px}
+.small{font-size:16px;margin:10px 0 0}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+<div class="bar" id="top">
+  <p class="count" id="count" aria-live="polite">Step 1 of 7</p>
+  <button class="link" id="replay" type="button">Play with narration</button>
+  <button class="link" id="mute" type="button">Turn sound off</button>
+</div>
+
+<!-- 1 -->
+<style>
+.scene{--a:1.4s;--b:1.4s;--c:1.9s;--g:.22s}
+.stage{position:relative}
+.stage.first{min-height:250px;padding-top:56px}
+.curtain{display:none;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.js .curtain{display:block}
+.drape{position:absolute;left:0;right:0;top:0;bottom:0;background-color:var(--coral);background-image:repeating-linear-gradient(90deg,transparent 0 20px,var(--charcoal) 20px 22px,transparent 22px 38px,var(--charcoal) 38px 40px,transparent 40px 66px,var(--charcoal) 66px 68px,transparent 68px 80px);transition:transform 1.7s cubic-bezier(.55,0,.2,1)}
+.drape::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:radial-gradient(circle at 50% 0,var(--coral) 17px,transparent 18px) 0 0/36px 18px repeat-x}
+.valance{position:absolute;left:0;right:0;top:0;height:26px;background:var(--charcoal)}
+.valance::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:radial-gradient(circle at 50% 0,var(--charcoal) 13px,transparent 14px) 0 0/28px 14px repeat-x}
+.curtain.open .drape{transform:translateY(-112%)}
+.js .shut .stage~p{visibility:hidden}
+.lbl{display:block;font:700 13px/1.3 "Hanken Grotesk",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red-text);margin:0 0 4px}
+.pbox{border:2px solid var(--charcoal);background:var(--cream);padding:10px 14px;margin:0 0 12px;font-weight:700;font-size:19px}
+.rbox{border:2px dashed var(--charcoal);padding:10px 14px;margin:0}
+.play .rbox{animation:rise .5s var(--a) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+</style>
+<section class="scene on" data-next="Next: A starting point" style="--a:1.6s" data-n="--a:3.7s">
+  <p class="eyebrow">Step 1 · The plain request</p>
+  <h2>A plain request gets a plain answer</h2>
+  <div class="stage first">
+    <div class="pbox"><span class="lbl">You type</span>Write a welcome message.</div>
+    <div class="rbox"><span class="lbl">AI replies</span>Welcome! We are so glad you are here. We look forward to a great experience together.</div>
+    <p class="small">Example prompt and reply, for illustration.</p>
+    <div class="curtain" id="curtain" aria-hidden="true"><div class="drape"></div><div class="valance"></div></div>
+  </div>
+  <p>The reply is polite and pleasant, and it could be for anyone. The AI is not being lazy. It is working with the only thing it has: your words.</p>
+  <p>The next steps show what a prompt does inside the machine, and how to give it more to work with.</p>
+</section>
+
+<!-- 2 -->
+<style>
+.toks{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.toks li{border:2px solid var(--charcoal);background:var(--cream);font:700 20px/1 "Hanken Grotesk",Arial,sans-serif;padding:10px 8px;white-space:pre}
+.toks .given{background:var(--charcoal);color:var(--cream)}
+.play .toks .given{animation:rise .4s var(--a) both}
+.play .toks .new{animation:rise .35s both;animation-delay:calc(var(--b) + var(--i)*var(--g))}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;font-size:16px}
+.key b{display:inline-block;width:14px;height:14px;border:2px solid var(--charcoal);margin-right:6px;vertical-align:-2px}
+.key .k1{background:var(--charcoal)}
+</style>
+<section class="scene" data-next="Next: The window" style="--a:.2s;--b:1s;--g:.3s" data-n="--a:3.6s;--b:8.5s;--g:.6s">
+  <p class="eyebrow">Step 2 · A starting point</p>
+  <h2>Your prompt is where the guessing starts</h2>
+  <div class="stage">
+    <ul class="toks" aria-label="Five tokens from your prompt, followed by six tokens the AI adds one at a time">
+      <li class="given">Write</li><li class="given"> a</li><li class="given"> welcome</li><li class="given"> message</li><li class="given">.</li>
+      <li class="new" style="--i:0">Welcome</li><li class="new" style="--i:1">!</li><li class="new" style="--i:2"> We</li><li class="new" style="--i:3"> are</li><li class="new" style="--i:4"> so</li><li class="new" style="--i:5"> glad</li>
+    </ul>
+    <p class="key"><span><b class="k1"></b>Your prompt</span><span><b></b>What the AI adds</span></p>
+    <p class="small">Example tokens, for illustration.</p>
+  </div>
+  <p>An AI model predicts what comes next. Your prompt is the start of the text, and the model continues from it, one token at a time.</p>
+  <p>Change the start and you change everything that follows. That is why the same tool can give two people very different answers.</p>
+</section>
+
+<!-- 3 -->
+<style>
+.win{border:4px solid var(--charcoal);background:var(--cream);margin:0 0 14px}
+.win-bar{display:block;background:var(--charcoal);color:var(--cream);font:700 13px/1 "Hanken Grotesk",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:8px 12px}
+.win-in{padding:14px 12px;font-weight:700;font-size:19px}
+.out{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.out li{border:2px dashed var(--charcoal);padding:8px 10px;font-size:16px}
+.verdict{font-weight:700;margin:12px 0 0}
+.play .win{animation:rise .5s var(--a) both}
+.play .out li{animation:rise .4s both;animation-delay:calc(var(--b) + var(--i)*var(--g))}
+.play .verdict{animation:fade .5s var(--c) both}
+</style>
+<section class="scene" data-next="Next: The odds" style="--a:.2s;--b:1s;--g:.5s;--c:2.8s" data-n="--a:3s;--b:11s;--g:1.4s;--c:15.9s">
+  <p class="eyebrow">Step 3 · The window</p>
+  <h2>The AI only sees what is in the window</h2>
+  <div class="stage">
+    <div class="win"><span class="win-bar">Context window</span><div class="win-in">Write a welcome message.</div></div>
+    <span class="lbl">Outside the window</span>
+    <ul class="out"><li style="--i:0">your students</li><li style="--i:1">your purpose</li><li style="--i:2">what you tried last week</li></ul>
+    <p class="verdict">Not typed, not seen.</p>
+  </div>
+  <p>The AI works inside a context window. It can use whatever is in that window: your prompt, the conversation so far, and anything you attach.</p>
+  <p>Everything else is invisible to it. Your students, your purpose, what you tried last week. If you did not type it, the AI does not have it.</p>
+</section>
+
+<!-- 4 -->
+<style>
+.add{background:var(--charcoal);color:var(--cream);padding:0 .25em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.play .add{animation:fade .6s var(--b) both}
+.odds{display:grid;grid-template-columns:auto 1fr 3.2em;gap:10px 12px;align-items:center;margin:14px 0 0}
+.odds dt{font-weight:700}
+.odds dd{margin:0}
+.odds .track{height:26px;border-left:2px solid var(--charcoal)}
+.odds .fill{display:block;height:100%;width:var(--w1);min-width:3px;background:var(--charcoal);transform-origin:left}
+@keyframes shift{from{width:var(--w0)}to{width:var(--w1)}}
+@keyframes out{from{opacity:1}to{opacity:0}}
+.play .odds .fill{animation:grow .7s var(--a) both,shift 1.2s var(--c) both}
+.pct{position:relative}
+.pct i{font-style:normal}
+.pct .p0{position:absolute;left:0;top:0;opacity:0}
+.play .pct .p0{animation:out .3s var(--c) both}
+.play .pct .p1{animation:fade .3s var(--c) both}
+</style>
+<section class="scene" data-next="Next: What to add" style="--a:.3s;--b:1.4s;--c:2.4s" data-n="--a:3.6s;--b:7s;--c:10.5s">
+  <p class="eyebrow">Step 4 · The odds</p>
+  <h2>Context changes the odds</h2>
+  <div class="stage">
+    <div class="pbox" style="margin:0"><span class="lbl">You type</span>Write a welcome message <span class="add">for the families of my ninth graders, to start the school year.</span></div>
+    <dl class="odds" aria-label="Before the added context, four kinds of welcome message are equally likely. After it, a classroom message is far more likely.">
+      <dt>Office</dt><dd class="track"><span class="fill" style="--w0:25%;--w1:5%"></span></dd><dd class="pct"><i class="p0">25%</i><i class="p1">5%</i></dd>
+      <dt>Party</dt><dd class="track"><span class="fill" style="--w0:25%;--w1:4%"></span></dd><dd class="pct"><i class="p0">25%</i><i class="p1">4%</i></dd>
+      <dt>Hotel</dt><dd class="track"><span class="fill" style="--w0:25%;--w1:3%"></span></dd><dd class="pct"><i class="p0">25%</i><i class="p1">3%</i></dd>
+      <dt>Classroom</dt><dd class="track"><span class="fill" style="--w0:25%;--w1:88%"></span></dd><dd class="pct"><i class="p0">25%</i><i class="p1"><strong>88%</strong></i></dd>
+    </dl>
+    <p class="small">Example numbers, for illustration.</p>
+  </div>
+  <p>"Write a welcome message" could go many ways: an office, a party, a hotel, a classroom. With nothing else to go on, the AI has to guess, and its guess lands in the middle.</p>
+  <p>Tell it who the message is for and why, and the odds shift. The likely answers start to look like the answer you need.</p>
+</section>
+
+<!-- 5 -->
+<style>
+.cards{display:grid;gap:8px;margin:0;padding:12px;list-style:none}
+@media (min-width:560px){.cards{grid-template-columns:1fr 1fr}}
+.cards li{border:2px solid var(--charcoal);background:var(--cream-light);padding:10px 12px}
+.cards strong{display:block}
+.play .cards li{animation:rise .45s both;animation-delay:calc(var(--a) + var(--i)*var(--g))}
+</style>
+<section class="scene" data-next="Next: The edges" style="--a:.3s;--g:.45s" data-n="--a:3.5s;--g:1.9s">
+  <p class="eyebrow">Step 5 · What to add</p>
+  <h2>Four things to put in the window</h2>
+  <div class="stage">
+    <div class="win" style="margin:0"><span class="win-bar">Context window</span>
+      <ul class="cards">
+        <li style="--i:0"><strong>Who it is for</strong>Families of my ninth graders</li>
+        <li style="--i:1"><strong>What you want it to do</strong>Welcome them and share the first week</li>
+        <li style="--i:2"><strong>What good looks like</strong>Warm, short, in English and Spanish</li>
+        <li style="--i:3"><strong>What to leave out</strong>School jargon and long lists</li>
+      </ul>
+    </div>
+    <p class="small">Example details, for illustration.</p>
+  </div>
+  <p>Four details do most of the work: who it is for, what you want it to do, what good looks like, and what to leave out.</p>
+  <p>You do not need special wording. You need the details only you know.</p>
+</section>
+
+<!-- 6 -->
+<style>
+.edge{position:relative;height:96px;overflow:hidden;margin:0 0 4px}
+.strip{position:absolute;top:14px;left:0;display:flex;gap:6px;margin:0;padding:0;list-style:none;transform:translateX(-140px)}
+.strip li{flex:none;box-sizing:border-box;width:64px;height:64px;display:flex;align-items:center;justify-content:center;border:2px dashed var(--charcoal);font:700 16px/1 "Hanken Grotesk",Arial,sans-serif}
+.edge>.strip{left:30%}
+.frame{position:absolute;top:0;bottom:0;left:30%;right:0;border:4px solid var(--charcoal);background:var(--cream);overflow:hidden}
+.frame .strip{left:-4px;top:10px}
+.frame .strip li{border-style:solid;background:var(--cream-light)}
+.frame .strip .goal{background:var(--charcoal);color:var(--cream)}
+@keyframes slide{from{transform:none}to{transform:translateX(-140px)}}
+.play .strip{animation:slide 2.6s var(--a) both ease-in-out}
+.play .strip .again{animation:fade .5s var(--b) both}
+</style>
+<section class="scene" data-next="Next: What it means" style="--a:.5s;--b:3.4s" data-n="--a:7.2s;--b:17.2s">
+  <p class="eyebrow">Step 6 · The edges</p>
+  <h2>The window has edges</h2>
+  <div class="stage">
+    <div class="edge" role="img" aria-label="A row of chat messages slides through a window. The first message, your goal, slides out past the left edge. Later the goal is said again and is back inside the window.">
+      <ul class="strip" aria-hidden="true"><li>Goal</li><li>2</li><li>3</li><li>4</li><li class="again">Goal</li></ul>
+      <div class="frame"><ul class="strip" aria-hidden="true"><li class="goal">Goal</li><li>2</li><li>3</li><li>4</li><li class="goal again">Goal</li></ul></div>
+    </div>
+    <p class="small">Solid: inside the window. Dashed: outside it.</p>
+  </div>
+  <p>The window holds only so much text. In a very long chat, details from the start can fade or fall out of view.</p>
+  <p>A new chat usually starts with an empty window. When the answers start to drift, say the important things again.</p>
+</section>
+
+<!-- 7 -->
+<style>
+.finish{background:var(--coral);padding:28px 20px;margin:0 0 20px}
+.finish h2{color:var(--cream-light);font-size:clamp(44px,12vw,84px);line-height:.96;margin:0}
+.take{margin:0;padding:0;list-style:none;max-width:65ch}
+.take li{border-top:2px solid var(--charcoal);padding:12px 0}
+.play .finish h2{animation:rise .6s var(--a) both}
+</style>
+<section class="scene" data-next="Start over" style="--a:.2s" data-n="--a:2.8s">
+  <p class="eyebrow">Step 7 · What it means for you</p>
+  <div class="finish"><h2>It answers your words. Not your thoughts.</h2></div>
+  <ul class="take">
+    <li><strong>It answers the prompt you typed.</strong> The situation in your head never reaches it unless you write it down.</li>
+    <li><strong>A vague prompt gets an average answer.</strong> The more the AI has to guess, the more general it gets.</li>
+    <li><strong>Your context is your expertise.</strong> Only you know your people, your purpose, and what good looks like.</li>
+    <li><strong>Check the window, then check the answer.</strong> Good context improves the odds. It does not make the answer true.</li>
+  </ul>
+</section>
+
+<div class="bar nav">
+  <button class="link" id="back" type="button" disabled>Back</button>
+  <span style="flex:1 1 auto"></span>
+  <button class="btn" id="next" type="button">Next: A starting point</button>
+</div>
+</div>
+
+</main>
+<style>
+footer.site-footer{max-width:1280px;margin:0 auto;padding:20px 20px 48px;font-size:16px}
+footer.site-footer::before{content:'';display:block;border-top:2px solid var(--charcoal);margin-bottom:18px}
+footer.site-footer p{margin:0;max-width:75ch}
+footer.site-footer p + p{margin-top:6px}
+footer.site-footer a{color:var(--charcoal)}
+@media (min-width:720px){footer.site-footer{padding:20px 56px 56px}}
+</style>
+<footer class="site-footer">
+  <p>Part of <a href="../../">Demystifying AI for All</a>. Created by <strong>Jeffery Heil</strong>, educator, ed-tech consultant, and speaker. © 2026 Jeffery Heil.</p>
+  <p>An independently developed, free resource to help anyone understand AI. Some of my activities also supplement the courses and training I lead for <a href="https://globallearningaccess.com/home" target="_blank" rel="noopener">Global Learning Access</a>.</p>
+  <p>Free to use and share with credit, for non-commercial purposes, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>. Logos and quoted sources belong to their owners.</p>
+</footer>
+<script>
+(function(){
+  var scenes=[].slice.call(document.querySelectorAll('.scene')),i=0;
+  var next=document.getElementById('next'),back=document.getElementById('back'),
+      count=document.getElementById('count'),replay=document.getElementById('replay');
+  document.documentElement.classList.add('js');
+  var mute=document.getElementById('mute'),curtain=document.getElementById('curtain'),opened=false,sound=true,clips=[],cur=null,started=false;
+  replay.hidden=true;scenes[0].classList.add('shut');
+  function openCurtain(){opened=true;curtain.classList.add('open');scenes[0].classList.remove('shut');replay.hidden=false;replay.textContent='Replay this step';next.textContent=scenes[0].getAttribute('data-next');play(scenes[0],true)}
+  function clip(n){if(!clips[n]){clips[n]=new Audio('step'+(n+1)+'.mp3');clips[n].preload='auto'}return clips[n]}
+  function stop(){if(cur){cur.pause();cur=null}}
+  function anim(s,narrated){
+    s.style.cssText=narrated?s.getAttribute('data-n'):s.getAttribute('data-s');
+    s.classList.remove('play');void s.offsetWidth;s.classList.add('play');
+  }
+  // gesture is true when a tap or key press led here: browsers only allow sound then.
+  function play(s,gesture){
+    stop();
+    if(!(sound&&gesture)){anim(s,false);return}
+    var a=clip(i);cur=a;
+    try{a.currentTime=0}catch(e){}
+    anim(s,true);
+    var p;try{p=a.play()}catch(e){anim(s,false);return}
+    if(p&&p.then)p.then(function(){started=true;replay.textContent='Replay this step';
+      if(i<scenes.length-1)clip(i+1)},function(){if(cur===a){cur=null;anim(s,false)}});
+  }
+  function show(n,gesture){
+    i=n;scenes.forEach(function(s,j){s.classList.toggle('on',j===i)});
+    count.textContent='Step '+(i+1)+' of '+scenes.length;
+    next.textContent=opened?scenes[i].getAttribute('data-next'):'Raise the curtain';
+    back.disabled=i===0;play(scenes[i],gesture);
+    if(gesture)document.getElementById('top').scrollIntoView({block:'start'});
+  }
+  scenes.forEach(function(s){s.setAttribute('data-s',s.getAttribute('style')||'')});
+  next.addEventListener('click',function(){if(!opened){openCurtain();return}show(i===scenes.length-1?0:i+1,true)});
+  back.addEventListener('click',function(){if(i>0)show(i-1,true)});
+  replay.addEventListener('click',function(){play(scenes[i],true)});
+  mute.addEventListener('click',function(){
+    sound=!sound;mute.textContent=sound?'Turn sound off':'Turn sound on';
+    if(!sound){stop();replay.textContent='Replay this step'}
+    else if(!started)replay.textContent='Play with narration';
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'&&!opened){openCurtain();return}
+    if(e.key==='ArrowRight'&&i<scenes.length-1)show(i+1,true);
+    if(e.key==='ArrowLeft'&&i>0)show(i-1,true);
+  });
+  show(0,false);
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bd52202e57cc448caf8023f1639ce27d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
