@@ -76,6 +76,16 @@ h1 .accent{color:var(--coral)}
 <div class="col">
 
 <style>
+.watch{margin:0 0 22px;background:var(--cream-light);border:2px solid var(--charcoal);padding:14px 16px}
+.watch summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center}
+.watch summary::-webkit-details-marker{display:none}
+.watch summary svg{grid-row:1/span 3;width:44px;height:44px}
+.watch .eyebrow{margin:0}
+.watch .w-title{font:700 22px/1.15 "Zilla Slab",Georgia,serif;text-decoration:underline;text-underline-offset:3px}
+.watch .w-sub{font-size:16px}
+.watch[open] summary{margin-bottom:4px}
+.watch video{display:block;width:100%;max-width:760px;aspect-ratio:16/9;margin:10px 0 0;border:2px solid var(--charcoal);background:var(--charcoal)}
+.watch video.tall{max-width:300px;aspect-ratio:9/16}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0 0 20px}
 .count{font-weight:700;margin:0;flex:1 1 auto}
 .btn{background:var(--charcoal);color:var(--cream);font:700 17px/1.2 "Hanken Grotesk",Arial,sans-serif;padding:15px 26px;border:0;border-radius:0;cursor:pointer}
@@ -92,6 +102,15 @@ h1 .accent{color:var(--coral)}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 </style>
+<details class="watch" id="watch">
+  <summary>
+    <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" fill="none" stroke="#26262A" stroke-width="2"/><path d="M17 12 L33 22 L17 32 Z" fill="#26262A"/></svg>
+    <span class="eyebrow">Prefer to watch?</span>
+    <span class="w-title">Play the 2-minute video</span>
+    <span class="w-sub">The same explainer with captions and music. About 6 MB of data.</span>
+  </summary>
+  <video id="vid" controls playsinline preload="none"></video>
+</details>
 <div class="bar" id="top">
   <p class="count" id="count" aria-live="polite">Step 1 of 7</p>
   <button class="link" id="replay" type="button">Play with narration</button>
@@ -321,13 +340,22 @@ footer.site-footer a{color:var(--charcoal)}
   function openCurtain(){opened=true;curtain.classList.add('open');scenes[0].classList.remove('shut');replay.hidden=false;replay.textContent='Replay this step';next.textContent=scenes[0].getAttribute('data-next');play(scenes[0],true)}
   function clip(n){if(!clips[n]){clips[n]=new Audio('step'+(n+1)+'.mp3');clips[n].preload='auto'}return clips[n]}
   function stop(){if(cur){cur.pause();cur=null}}
+  var watch=document.getElementById('watch'),vid=document.getElementById('vid');
+  if(watch&&vid){
+    watch.addEventListener('toggle',function(){
+      if(watch.open&&!vid.getAttribute('src')){var t=window.innerWidth<600?'tall':'wide';vid.className=t;vid.poster='poster-'+t+'.jpg';vid.src='video-'+t+'.mp4'}
+      if(!watch.open)vid.pause();
+    });
+    vid.addEventListener('play',function(){stop()});
+  }
+
   function anim(s,narrated){
     s.style.cssText=narrated?s.getAttribute('data-n'):s.getAttribute('data-s');
     s.classList.remove('play');void s.offsetWidth;s.classList.add('play');
   }
   // gesture is true when a tap or key press led here: browsers only allow sound then.
   function play(s,gesture){
-    stop();
+    stop();if(gesture&&vid&&!vid.paused)vid.pause();
     if(!(sound&&gesture)){anim(s,false);return}
     var a=clip(i);cur=a;
     try{a.currentTime=0}catch(e){}
