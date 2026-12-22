@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How AI Predicts the Next Word | Demystifying AI for All</title>
+<meta name="description" content="A two-minute narrated animation on how AI predicts the next word: tokens, weights, odds, and training, and what that means for you. Free, no login.">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{--cream:#EFE3CC;--cream-light:#F7EEDD;--charcoal:#26262A;--coral:#E8452C;--red-text:#B5321E;--coral-light:#F0705A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--charcoal);font:400 17px/1.5 "Hanken Grotesk",Arial,sans-serif}
+.page{max-width:1280px;margin:0 auto;padding:32px 20px 40px}
+.col{max-width:760px}
+@media (min-width:720px){.page{padding:40px 56px}}
+h1,h2{font-family:"Zilla Slab",Georgia,serif;font-weight:700;text-wrap:balance;margin:0}
+.eyebrow{font:700 14px/1.3 "Hanken Grotesk",Arial,sans-serif;text-transform:uppercase;letter-spacing:.2em;color:var(--red-text);margin:0 0 10px}
+p{margin:0 0 14px;max-width:65ch}
+.note{border:2px dashed var(--charcoal);padding:10px 14px;font-size:16px;margin:16px 0 0;max-width:65ch}
+:focus-visible{outline:3px solid var(--charcoal);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.site-nav{padding:28px 56px 0}
+.site-nav-inner{max-width:1168px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;border-bottom:2px solid var(--charcoal);padding-bottom:12px}
+.wordmark{font-family:"Zilla Slab",Georgia,serif;font-weight:700;font-size:24px;text-decoration:none;padding:10px 0;color:var(--charcoal)}
+.site-nav-links{display:flex;flex-wrap:wrap;gap:0 28px}
+.site-nav-links a{font-weight:500;font-size:16px;text-decoration:none;padding:12px 0;color:var(--charcoal)}
+.site-nav a:hover{text-decoration:underline}
+.site-nav-links a[aria-current="page"]{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+@media (max-width:719px){.site-nav{padding:16px 20px 0}.site-nav-links{gap:0 20px}}
+</style>
+<nav class="site-nav" aria-label="Site">
+  <div class="site-nav-inner">
+    <a class="wordmark" href="../../">Demystifying AI</a>
+    <div class="site-nav-links">
+      <a href="../../learn.html">Learn AI</a>
+      <a href="../../toolbox/">AI Toolbox</a>
+      <a href="../../activities/">Activities</a>
+      <a href="../../playground/">AI Playground</a>
+      <a href="../../explainers/" aria-current="page">Explainers</a>
+      <a href="../../spark-intro/">SPARK AI Express</a>
+    </div>
+  </div>
+</nav>
+<main class="page">
+
+<style>
+h1{font-size:clamp(40px,9vw,64px);line-height:1}
+h1 .accent{color:var(--coral)}
+.lead{font-size:20px;margin:16px 0 0}
+.rule{border:0;border-top:2px solid var(--charcoal);margin:28px 0 20px}
+.intro-row{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-start;justify-content:space-between}
+.intro-text{flex:1 1 320px;max-width:760px}
+.host{margin:0;flex:0 0 auto}
+.host img{display:block;width:100%;max-width:200px;height:auto;border:2px solid var(--charcoal)}
+.host figcaption{font-size:16px;margin-top:10px;max-width:200px}
+@media (max-width:719px){.host{display:flex;gap:14px;align-items:center;flex:1 1 100%}.host img{width:96px;flex:none}.host figcaption{margin:0;max-width:none;flex:1;min-width:0}}
+</style>
+<header class="intro-row">
+  <div class="intro-text">
+  <p class="eyebrow">The Demystifier explains...</p>
+  <h1>How AI <span class="accent">Predicts</span> the Next Word</h1>
+  <p class="lead">Seven short steps, narrated by Jeffery Heil, from the text you type to the answer you get. Along the way you will meet tokens and weights, the two ideas that explain most of what a chatbot does.</p>
+  </div>
+  <figure class="host">
+    <img src="../../jeff-avatar-duo-480.jpg" alt="Avatar of Jeffery Heil, the Demystifier" width="480" height="480">
+    <figcaption>Explained by the Demystifier, in Jeff's own voice.</figcaption>
+  </figure>
+</header>
+<hr class="rule">
+<div class="col">
+
+<style>
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0 0 20px}
+.count{font-weight:700;margin:0;flex:1 1 auto}
+.btn{background:var(--charcoal);color:var(--cream);font:700 17px/1.2 "Hanken Grotesk",Arial,sans-serif;padding:15px 26px;border:0;border-radius:0;cursor:pointer}
+.link{background:none;border:0;padding:6px 0;font:500 16px/1.2 "Hanken Grotesk",Arial,sans-serif;color:var(--charcoal);text-decoration:underline;cursor:pointer}
+.link[disabled]{visibility:hidden}
+.bar.nav{position:sticky;bottom:0;background:var(--cream);border-top:2px solid var(--charcoal);padding:12px 0;margin:20px 0 0}
+.scene{margin:0 0 36px}
+.js .scene{display:none;margin:0}
+.js .scene.on{display:block}
+.scene h2{font-size:clamp(30px,6.5vw,40px);line-height:1.05;margin:0 0 14px}
+.stage{background:var(--cream-light);border:2px solid var(--charcoal);padding:22px 16px;margin:0 0 18px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;max-width:520px}
+.small{font-size:16px;margin:10px 0 0}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+<div class="bar" id="top">
+  <p class="count" id="count" aria-live="polite">Step 1 of 7</p>
+  <button class="link" id="replay" type="button">Play with narration</button>
+  <button class="link" id="mute" type="button">Turn sound off</button>
+</div>
+
+<!-- 1 -->
+<style>
+.guess{font:700 clamp(30px,8vw,48px)/1.15 "Zilla Slab",Georgia,serif;margin:6px 0}
+.blank{display:inline-block;min-width:2.4em;border-bottom:5px solid var(--charcoal);text-align:center}
+.blank b{display:inline-block;background:var(--charcoal);color:var(--cream);padding:0 .18em}
+.scene{--a:1.4s;--b:1.4s;--c:1.9s;--g:.22s}
+.play .blank b{animation:fade .4s var(--a) both}
+.stage{position:relative}
+.stage.first{min-height:150px;display:flex;align-items:center}
+.curtain{display:none;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.js .curtain{display:block}
+.stage.first{min-height:250px;padding-top:56px}
+.drape{position:absolute;left:0;right:0;top:0;bottom:0;background-color:var(--coral);background-image:repeating-linear-gradient(90deg,transparent 0 20px,var(--charcoal) 20px 22px,transparent 22px 38px,var(--charcoal) 38px 40px,transparent 40px 66px,var(--charcoal) 66px 68px,transparent 68px 80px);transition:transform 1.7s cubic-bezier(.55,0,.2,1)}
+.drape::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:radial-gradient(circle at 50% 0,var(--coral) 17px,transparent 18px) 0 0/36px 18px repeat-x}
+.valance{position:absolute;left:0;right:0;top:0;height:26px;background:var(--charcoal)}
+.valance::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:radial-gradient(circle at 50% 0,var(--charcoal) 13px,transparent 14px) 0 0/28px 14px repeat-x}
+.curtain.open .drape{transform:translateY(-112%)}
+.js .shut .stage~p{visibility:hidden}
+</style>
+<section class="scene on" data-next="Next: Tokens" style="--a:1.4s" data-n="--a:2.5s">
+  <p class="eyebrow">Step 1 · The guess</p>
+  <h2>It starts with a guess</h2>
+  <div class="stage first"><p class="guess">Happy birthday to <span class="blank"><b>you</b></span></p><div class="curtain" id="curtain" aria-hidden="true"><div class="drape"></div><div class="valance"></div></div></div>
+  <p>You finished that line before the last word showed up. A large language model, the kind of AI behind a chatbot, does that one job again and again: it predicts what comes next.</p>
+  <p>The next steps show what happens between your text going in and that guess coming out.</p>
+</section>
+
+<!-- 2 -->
+<style>
+.toks{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.toks li{text-align:center}
+.toks span{display:block;border:2px solid var(--charcoal);background:var(--cream);font:700 22px/1 "Hanken Grotesk",Arial,sans-serif;padding:10px 8px;white-space:pre}
+.toks small{display:block;font-size:16px;margin-top:6px}
+@keyframes split{from{margin-right:-10px}to{margin-right:0}}
+.play .toks li{animation:split .7s var(--a) both}
+.play .toks small{animation:rise .4s both;animation-delay:calc(var(--b) + var(--i)*var(--g))}
+</style>
+<section class="scene" data-next="Next: Meaning" style="--a:.5s;--b:1.4s;--g:.22s" data-n="--a:4.1s;--b:10.7s;--g:.2s">
+  <p class="eyebrow">Step 2 · Tokens</p>
+  <h2>Text is cut into tokens</h2>
+  <div class="stage">
+    <ul class="toks" aria-label="The sentence Learning is unstoppable. cut into six tokens, each with an ID number">
+      <li style="--i:0"><span>Learning</span><small>9481</small></li>
+      <li style="--i:1"><span> is</span><small>318</small></li>
+      <li style="--i:2"><span> un</span><small>555</small></li>
+      <li style="--i:3"><span>stopp</span><small>27036</small></li>
+      <li style="--i:4"><span>able</span><small>540</small></li>
+      <li style="--i:5"><span>.</span><small>13</small></li>
+    </ul>
+    <p class="small">Example split and ID numbers, for illustration. Each AI system has its own token list.</p>
+  </div>
+  <p>The model never sees letters or words the way you do. Your text is cut into <strong>tokens</strong>. A token can be a whole word, a piece of a word, or a punctuation mark.</p>
+  <p>Each token has an ID number from a fixed list, usually tens of thousands of entries long. From here on, the model works only with numbers.</p>
+</section>
+
+<!-- 3 -->
+<style>
+.map text{font:500 16px "Hanken Grotesk",Arial,sans-serif;fill:var(--charcoal)}
+.map circle.d{fill:var(--charcoal)}
+.map .ring{fill:none;stroke:var(--charcoal);stroke-width:2;stroke-dasharray:6 6}
+.play .map g{animation:rise .5s both;animation-delay:calc(var(--a) + var(--i)*var(--g))}
+.play .map .ring{animation:fade .6s var(--b) both}
+</style>
+<section class="scene" data-next="Next: Weights" style="--a:.3s;--g:.7s;--b:2.6s" data-n="--a:6.6s;--g:1.3s;--b:11.7s">
+  <p class="eyebrow">Step 3 · Meaning</p>
+  <h2>Tokens land on a map</h2>
+  <div class="stage">
+    <svg class="map" viewBox="0 0 340 220" role="img" aria-label="A map of dots. Teacher, student and classroom sit close together. Mango, banana and rice sit close together. Monday and Friday sit close together.">
+      <g style="--i:0"><circle class="d" cx="40" cy="45" r="5"/><text x="52" y="50">teacher</text><circle class="d" cx="70" cy="80" r="5"/><text x="82" y="85">student</text><circle class="d" cx="30" cy="112" r="5"/><text x="42" y="117">classroom</text></g>
+      <g style="--i:1"><circle class="d" cx="228" cy="40" r="5"/><text x="240" y="45">mango</text><circle class="d" cx="250" cy="76" r="5"/><text x="262" y="81">banana</text><circle class="d" cx="218" cy="108" r="5"/><text x="230" y="113">rice</text></g>
+      <g style="--i:2"><circle class="d" cx="120" cy="172" r="5"/><text x="132" y="177">Monday</text><circle class="d" cx="150" cy="200" r="5"/><text x="162" y="205">Friday</text></g>
+      <ellipse class="ring" cx="78" cy="80" rx="74" ry="60"/>
+      <ellipse class="ring" cx="266" cy="74" rx="68" ry="58"/>
+      <ellipse class="ring" cx="160" cy="186" rx="62" ry="30"/>
+    </svg>
+    <p class="small">A flat sketch. The real map has hundreds or thousands of directions, not two.</p>
+  </div>
+  <p>Each token ID is swapped for a long list of numbers. Think of them as coordinates on a map. Tokens that show up in similar sentences end up close together.</p>
+  <p>Nobody gave the model a dictionary. It found these positions from patterns in a very large amount of text.</p>
+</section>
+
+<!-- 4 -->
+<style>
+.net line{stroke:var(--charcoal);stroke-linecap:butt}
+.net circle{fill:var(--cream);stroke:var(--charcoal);stroke-width:2}
+.net circle.out{fill:var(--charcoal)}
+.net text{font:700 16px "Hanken Grotesk",Arial,sans-serif;fill:var(--charcoal)}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.play .net line{stroke-dasharray:1;animation:draw 1.2s var(--a) both}
+.play .net line.b{animation-delay:var(--b)}
+.play .net circle.out{animation:fade .4s var(--c) both}
+</style>
+<section class="scene" data-next="Next: The odds" style="--a:0s;--b:1s;--c:1.9s" data-n="--a:4.2s;--b:8.4s;--c:15s">
+  <p class="eyebrow">Step 4 · Weights</p>
+  <h2>Weights decide what gets through</h2>
+  <div class="stage">
+    <svg class="net" id="net" viewBox="0 0 340 230" role="img" aria-label="Three columns of circles joined by lines. Some lines are thick and some are thin. Signals move from tokens on the left to a guess on the right.">
+      <text x="14" y="222">tokens in</text><text x="240" y="222">guess out</text>
+    </svg>
+    <p class="small">Thick line: strong signal. Thin line: weak signal.</p>
+  </div>
+  <p>A <strong>weight</strong> is one number. It sets how strongly a signal passes from one point in the model to the next. Today's large models have billions of them, arranged in layers.</p>
+  <p>As your tokens move through the layers, the weights also work out which earlier tokens matter most for the next guess. That part is called attention. In "Happy birthday to", the word "birthday" counts for a lot.</p>
+  <p>That is what a model is: a very large set of numbers. There are no stored sentences inside it and no list of facts to look up.</p>
+</section>
+
+<!-- 5 -->
+<style>
+.odds{display:grid;grid-template-columns:auto 1fr auto;gap:10px 12px;align-items:center;margin:0}
+.odds dt{font-weight:700;white-space:pre}
+.odds dd{margin:0}
+.odds .track{height:26px;border-left:2px solid var(--charcoal)}
+.odds .fill{display:block;height:100%;width:var(--w);min-width:3px;background:var(--charcoal);transform-origin:left}
+.odds .top{font-weight:700}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+.play .odds .fill{animation:grow .8s both;animation-delay:calc(var(--a) + var(--i)*var(--g))}
+</style>
+<section class="scene" data-next="Next: Training" style="--a:.3s;--g:.15s" data-n="--a:1.2s;--g:.5s">
+  <p class="eyebrow">Step 5 · The odds</p>
+  <h2>Out comes a list of odds</h2>
+  <div class="stage">
+    <p style="margin:0 0 14px"><strong>Happy birthday to ...</strong></p>
+    <dl class="odds">
+      <dt>you</dt><dd class="track"><span class="fill" style="--w:86%;--i:0"></span></dd><dd class="top">86%</dd>
+      <dt>the</dt><dd class="track"><span class="fill" style="--w:5%;--i:1"></span></dd><dd>5%</dd>
+      <dt>my</dt><dd class="track"><span class="fill" style="--w:3%;--i:2"></span></dd><dd>3%</dd>
+      <dt>all</dt><dd class="track"><span class="fill" style="--w:2%;--i:3"></span></dd><dd>2%</dd>
+      <dt>other</dt><dd class="track"><span class="fill" style="--w:4%;--i:4"></span></dd><dd>4%</dd>
+    </dl>
+    <p class="small">Example numbers, for illustration.</p>
+  </div>
+  <p>The model's output is a score for every token on its list. It picks one, usually a likely one, with a little chance mixed in. That bit of chance is why the same question can get different answers.</p>
+  <p>Then it adds the chosen token to the text and runs the whole process again for the next one. A long answer is built one token at a time.</p>
+</section>
+
+<!-- 6 -->
+<style>
+.train{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.train li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.train .lab{grid-column:1/-1;font-weight:500}
+.train .track{height:26px;border-left:2px solid var(--charcoal)}
+.train .fill{display:block;height:100%;width:var(--w);background:var(--charcoal);transform-origin:left}
+.play .train li{animation:rise .5s both;animation-delay:calc(var(--a) + var(--i)*var(--g))}
+.play .train .fill{animation:grow .8s both;animation-delay:calc(var(--a) + .3s + var(--i)*var(--g))}
+</style>
+<section class="scene" data-next="Next: What it means" style="--a:.2s;--g:1.1s" data-n="--a:4.1s;--g:4.1s">
+  <p class="eyebrow">Step 6 · Training</p>
+  <h2>Where the weights came from</h2>
+  <div class="stage">
+    <p style="margin:0 0 14px"><strong>Odds the model gives "you" after "Happy birthday to"</strong></p>
+    <ul class="train">
+      <li style="--i:0"><span class="lab">At the start, with random weights</span><span class="track"><span class="fill" style="--w:1%"></span></span><span>under 1%</span></li>
+      <li style="--i:1"><span class="lab">After some practice</span><span class="track"><span class="fill" style="--w:31%"></span></span><span>31%</span></li>
+      <li style="--i:2"><span class="lab">After a huge number of examples</span><span class="track"><span class="fill" style="--w:86%"></span></span><strong>86%</strong></li>
+    </ul>
+    <p class="small">Example numbers, for illustration.</p>
+  </div>
+  <p>Nobody typed the weights in. Training starts with random weights. The model is shown text written by people, with the next token hidden, and it guesses.</p>
+  <p>The guess is compared with the real token. Then every weight is nudged a tiny amount toward a better guess. Repeat that across an enormous amount of text and the weights settle into values that predict well.</p>
+</section>
+
+<!-- 7 -->
+<style>
+.finish{background:var(--coral);padding:28px 20px;margin:0 0 20px}
+.finish h2{color:var(--cream-light);font-size:clamp(44px,12vw,84px);line-height:.96;margin:0}
+.take{margin:0;padding:0;list-style:none;max-width:65ch}
+.take li{border-top:2px solid var(--charcoal);padding:12px 0}
+.play .finish h2{animation:rise .6s var(--a) both}
+</style>
+<section class="scene" data-next="Start over" style="--a:.2s" data-n="--a:2.4s">
+  <p class="eyebrow">Step 7 · What it means for you</p>
+  <div class="finish"><h2>Not magic. Math you can question.</h2></div>
+  <ul class="take">
+    <li><strong>It predicts likely text.</strong> Unless it is connected to a search or another tool, it is not looking anything up.</li>
+    <li><strong>Likely and true are different things.</strong> That is why a model can state a mistake with full confidence.</li>
+    <li><strong>The patterns came from people.</strong> The weights carry what human writing contains, including its gaps and its biases.</li>
+    <li><strong>The judgment stays with you.</strong> You bring the question, check the answer, and make the decision.</li>
+  </ul>
+</section>
+
+<div class="bar nav">
+  <button class="link" id="back" type="button" disabled>Back</button>
+  <span style="flex:1 1 auto"></span>
+  <button class="btn" id="next" type="button">Next: Tokens</button>
+</div>
+</div>
+
+</main>
+<style>
+footer.site-footer{max-width:1280px;margin:0 auto;padding:20px 20px 48px;font-size:16px}
+footer.site-footer::before{content:'';display:block;border-top:2px solid var(--charcoal);margin-bottom:18px}
+footer.site-footer p{margin:0;max-width:75ch}
+footer.site-footer p + p{margin-top:6px}
+footer.site-footer a{color:var(--charcoal)}
+@media (min-width:720px){footer.site-footer{padding:20px 56px 56px}}
+</style>
+<footer class="site-footer">
+  <p>Part of <a href="../../">Demystifying AI for All</a>. Created by <strong>Jeffery Heil</strong>, educator, ed-tech consultant, and speaker. © 2026 Jeffery Heil.</p>
+  <p>An independently developed, free resource to help anyone understand AI. Some of my activities also supplement the courses and training I lead for <a href="https://globallearningaccess.com/home" target="_blank" rel="noopener">Global Learning Access</a>.</p>
+  <p>Free to use and share with credit, for non-commercial purposes, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>. Logos and quoted sources belong to their owners.</p>
+</footer>
+<script>
+(function(){
+  // Draw the small network for step 4: line thickness stands for the weight.
+  var svg=document.getElementById('net'),NS='http://www.w3.org/2000/svg';
+  var cols=[[45,[40,100,160]],[170,[25,75,125,175]],[295,[40,100,160]]];
+  var widths=[1,5,2,7,1,3,6,1,2,4,1,8, 2,1,6,7,1,2,1,9,3,2,5,1],k=0;
+  function el(n,a){var e=document.createElementNS(NS,n);for(var p in a)e.setAttribute(p,a[p]);return e}
+  for(var c=0;c<2;c++)cols[c][1].forEach(function(y1){cols[c+1][1].forEach(function(y2){
+    var l=el('line',{x1:cols[c][0],y1:y1,x2:cols[c+1][0],y2:y2,'stroke-width':widths[k++%widths.length],pathLength:1});
+    if(c===1)l.setAttribute('class','b');svg.appendChild(l)})});
+  cols.forEach(function(col,c){col[1].forEach(function(y,i){
+    var a={cx:col[0],cy:y,r:12};if(c===2&&i===1)a['class']='out';svg.appendChild(el('circle',a))})});
+
+  var scenes=[].slice.call(document.querySelectorAll('.scene')),i=0;
+  var next=document.getElementById('next'),back=document.getElementById('back'),
+      count=document.getElementById('count'),replay=document.getElementById('replay');
+  document.documentElement.classList.add('js');
+  var mute=document.getElementById('mute'),curtain=document.getElementById('curtain'),opened=false,sound=true,clips=[],cur=null,started=false;
+  replay.hidden=true;scenes[0].classList.add('shut');
+  function openCurtain(){opened=true;curtain.classList.add('open');scenes[0].classList.remove('shut');replay.hidden=false;replay.textContent='Replay this step';next.textContent=scenes[0].getAttribute('data-next');play(scenes[0],true)}
+  function clip(n){if(!clips[n]){clips[n]=new Audio('step'+(n+1)+'.mp3');clips[n].preload='auto'}return clips[n]}
+  function stop(){if(cur){cur.pause();cur=null}}
+  function anim(s,narrated){
+    s.style.cssText=narrated?s.getAttribute('data-n'):s.getAttribute('data-s');
+    s.classList.remove('play');void s.offsetWidth;s.classList.add('play');
+  }
+  // gesture is true when a tap or key press led here: browsers only allow sound then.
+  function play(s,gesture){
+    stop();
+    if(!(sound&&gesture)){anim(s,false);return}
+    var a=clip(i);cur=a;
+    try{a.currentTime=0}catch(e){}
+    anim(s,true);
+    var p;try{p=a.play()}catch(e){anim(s,false);return}
+    if(p&&p.then)p.then(function(){started=true;replay.textContent='Replay this step';
+      if(i<scenes.length-1)clip(i+1)},function(){if(cur===a){cur=null;anim(s,false)}});
+  }
+  function show(n,gesture){
+    i=n;scenes.forEach(function(s,j){s.classList.toggle('on',j===i)});
+    count.textContent='Step '+(i+1)+' of '+scenes.length;
+    next.textContent=opened?scenes[i].getAttribute('data-next'):'Raise the curtain';
+    back.disabled=i===0;play(scenes[i],gesture);
+    if(gesture)document.getElementById('top').scrollIntoView({block:'start'});
+  }
+  scenes.forEach(function(s){s.setAttribute('data-s',s.getAttribute('style')||'')});
+  next.addEventListener('click',function(){if(!opened){openCurtain();return}show(i===scenes.length-1?0:i+1,true)});
+  back.addEventListener('click',function(){if(i>0)show(i-1,true)});
+  replay.addEventListener('click',function(){play(scenes[i],true)});
+  mute.addEventListener('click',function(){
+    sound=!sound;mute.textContent=sound?'Turn sound off':'Turn sound on';
+    if(!sound){stop();replay.textContent='Replay this step'}
+    else if(!started)replay.textContent='Play with narration';
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'&&!opened){openCurtain();return}
+    if(e.key==='ArrowRight'&&i<scenes.length-1)show(i+1,true);
+    if(e.key==='ArrowLeft'&&i>0)show(i-1,true);
+  });
+  show(0,false);
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bd52202e57cc448caf8023f1639ce27d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
