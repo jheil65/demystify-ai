@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why AI Makes Confident Mistakes | Demystifying AI for All</title>
+<meta name="description" content="A two-minute narrated animation on why AI makes confident mistakes, often called hallucinations: where they come from, where they cluster, and what to check. Free, no login.">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{--cream:#EFE3CC;--cream-light:#F7EEDD;--charcoal:#26262A;--coral:#E8452C;--red-text:#B5321E;--coral-light:#F0705A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--charcoal);font:400 17px/1.5 "Hanken Grotesk",Arial,sans-serif}
+.page{max-width:1280px;margin:0 auto;padding:32px 20px 40px}
+.col{max-width:760px}
+@media (min-width:720px){.page{padding:40px 56px}}
+h1,h2{font-family:"Zilla Slab",Georgia,serif;font-weight:700;text-wrap:balance;margin:0}
+.eyebrow{font:700 14px/1.3 "Hanken Grotesk",Arial,sans-serif;text-transform:uppercase;letter-spacing:.2em;color:var(--red-text);margin:0 0 10px}
+p{margin:0 0 14px;max-width:65ch}
+.note{border:2px dashed var(--charcoal);padding:10px 14px;font-size:16px;margin:16px 0 0;max-width:65ch}
+:focus-visible{outline:3px solid var(--charcoal);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.site-nav{padding:28px 56px 0}
+.site-nav-inner{max-width:1168px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;border-bottom:2px solid var(--charcoal);padding-bottom:12px}
+.wordmark{font-family:"Zilla Slab",Georgia,serif;font-weight:700;font-size:24px;text-decoration:none;padding:10px 0;color:var(--charcoal)}
+.site-nav-links{display:flex;flex-wrap:wrap;gap:0 28px}
+.site-nav-links a{font-weight:500;font-size:16px;text-decoration:none;padding:12px 0;color:var(--charcoal)}
+.site-nav a:hover{text-decoration:underline}
+.site-nav-links a[aria-current="page"]{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+@media (max-width:719px){.site-nav{padding:16px 20px 0}.site-nav-links{gap:0 20px}}
+</style>
+<nav class="site-nav" aria-label="Site">
+  <div class="site-nav-inner">
+    <a class="wordmark" href="../../">Demystifying AI</a>
+    <div class="site-nav-links">
+      <a href="../../learn.html">Learn AI</a>
+      <a href="../../toolbox/">AI Toolbox</a>
+      <a href="../../activities/">Activities</a>
+      <a href="../../playground/">AI Playground</a>
+      <a href="../../explainers/" aria-current="page">Explainers</a>
+      <a href="../../spark-intro/">SPARK AI Express</a>
+    </div>
+  </div>
+</nav>
+<main class="page">
+
+<style>
+h1{font-size:clamp(40px,9vw,64px);line-height:1}
+h1 .accent{color:var(--coral)}
+.lead{font-size:20px;margin:16px 0 0}
+.rule{border:0;border-top:2px solid var(--charcoal);margin:28px 0 20px}
+.intro-row{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-start;justify-content:space-between}
+.intro-text{flex:1 1 320px;max-width:760px}
+.host{margin:0;flex:0 0 auto}
+.host img{display:block;width:100%;max-width:200px;height:auto;border:2px solid var(--charcoal)}
+.host figcaption{font-size:16px;margin-top:10px;max-width:200px}
+@media (max-width:719px){.host{display:flex;gap:14px;align-items:center;flex:1 1 100%}.host img{width:96px;flex:none}.host figcaption{margin:0;max-width:none;flex:1;min-width:0}}
+</style>
+<header class="intro-row">
+  <div class="intro-text">
+  <p class="eyebrow">The Demystifier explains...</p>
+  <h1>Why AI Makes <span class="accent">Confident</span> Mistakes</h1>
+  <p class="lead">Seven short steps, narrated by Jeffery Heil, on why AI can say something false with total confidence, where it happens most, and what to check.</p>
+  </div>
+  <figure class="host">
+    <img src="../../jeff-avatar-duo-480.jpg" alt="Avatar of Jeffery Heil, the Demystifier" width="480" height="480">
+    <figcaption>Explained by the Demystifier, in Jeff's own voice.</figcaption>
+  </figure>
+</header>
+<hr class="rule">
+<div class="col">
+
+<style>
+.watch{margin:0 0 22px;background:var(--cream-light);border:2px solid var(--charcoal);padding:14px 16px}
+.watch summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center}
+.watch summary::-webkit-details-marker{display:none}
+.watch summary svg{grid-row:1/span 3;width:44px;height:44px}
+.watch .eyebrow{margin:0}
+.watch .w-title{font:700 22px/1.15 "Zilla Slab",Georgia,serif;text-decoration:underline;text-underline-offset:3px}
+.watch .w-sub{font-size:16px}
+.watch[open] summary{margin-bottom:4px}
+.watch video{display:block;width:100%;max-width:760px;aspect-ratio:16/9;margin:10px 0 0;border:2px solid var(--charcoal);background:var(--charcoal)}
+.watch video.tall{max-width:300px;aspect-ratio:9/16}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0 0 20px}
+.count{font-weight:700;margin:0;flex:1 1 auto}
+.btn{background:var(--charcoal);color:var(--cream);font:700 17px/1.2 "Hanken Grotesk",Arial,sans-serif;padding:15px 26px;border:0;border-radius:0;cursor:pointer}
+.link{background:none;border:0;padding:6px 0;font:500 16px/1.2 "Hanken Grotesk",Arial,sans-serif;color:var(--charcoal);text-decoration:underline;cursor:pointer}
+.link[disabled]{visibility:hidden}
+.bar.nav{position:sticky;bottom:0;background:var(--cream);border-top:2px solid var(--charcoal);padding:12px 0;margin:20px 0 0}
+.scene{margin:0 0 36px}
+.js .scene{display:none;margin:0}
+.js .scene.on{display:block}
+.scene h2{font-size:clamp(30px,6.5vw,40px);line-height:1.05;margin:0 0 14px}
+.stage{background:var(--cream-light);border:2px solid var(--charcoal);padding:22px 16px;margin:0 0 18px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;max-width:520px}
+.small{font-size:16px;margin:10px 0 0}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+<details class="watch" id="watch">
+  <summary>
+    <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" fill="none" stroke="#26262A" stroke-width="2"/><path d="M17 12 L33 22 L17 32 Z" fill="#26262A"/></svg>
+    <span class="eyebrow">Prefer to watch?</span>
+    <span class="w-title">Play the 2-minute video</span>
+    <span class="w-sub">The same explainer with captions and music. About 6 MB of data.</span>
+  </summary>
+  <video id="vid" controls playsinline preload="none"></video>
+</details>
+<div class="bar" id="top">
+  <p class="count" id="count" aria-live="polite">Step 1 of 7</p>
+  <button class="link" id="replay" type="button">Play with narration</button>
+  <button class="link" id="mute" type="button">Turn sound off</button>
+</div>
+
+<!-- 1 -->
+<style>
+.scene{--a:1.4s;--b:1.4s;--c:1.9s;--g:.22s}
+.stage{position:relative}
+.stage.first{min-height:250px;padding-top:56px}
+.curtain{display:none;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.js .curtain{display:block}
+.drape{position:absolute;left:0;right:0;top:0;bottom:0;background-color:var(--coral);background-image:repeating-linear-gradient(90deg,transparent 0 20px,var(--charcoal) 20px 22px,transparent 22px 38px,var(--charcoal) 38px 40px,transparent 40px 66px,var(--charcoal) 66px 68px,transparent 68px 80px);transition:transform 1.7s cubic-bezier(.55,0,.2,1)}
+.drape::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:radial-gradient(circle at 50% 0,var(--coral) 17px,transparent 18px) 0 0/36px 18px repeat-x}
+.valance{position:absolute;left:0;right:0;top:0;height:26px;background:var(--charcoal)}
+.valance::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:radial-gradient(circle at 50% 0,var(--charcoal) 13px,transparent 14px) 0 0/28px 14px repeat-x}
+.curtain.open .drape{transform:translateY(-112%)}
+.js .shut .stage~p{visibility:hidden}
+.lbl{display:block;font:700 13px/1.3 "Hanken Grotesk",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red-text);margin:0 0 4px}
+.pbox{border:2px solid var(--charcoal);background:var(--cream);padding:10px 14px;margin:0 0 12px;font-weight:700;font-size:19px}
+.rbox{border:2px dashed var(--charcoal);padding:10px 14px;margin:0 0 12px;line-height:1.7}
+.hl{background:var(--charcoal);color:var(--cream);padding:1px .3em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+@keyframes mark{from{background:transparent;color:var(--charcoal)}to{background:var(--charcoal);color:var(--cream)}}
+.fake{border:3px solid var(--red-text);padding:8px 12px;margin:0;font-weight:700}
+.play .rbox{animation:rise .5s var(--a) both}
+.play .hl{animation:mark .35s both;animation-delay:calc(var(--b) + var(--i)*var(--g))}
+.play .fake{animation:rise .5s var(--c) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+</style>
+<section class="scene on" data-next="Next: The same move" style="--a:1.6s;--b:2.2s;--g:.35s;--c:4s" data-n="--a:3.4s;--b:4.9s;--g:1.03s;--c:11.9s">
+  <p class="eyebrow">Step 1 · The sure answer</p>
+  <h2>It sounds right. It is not real.</h2>
+  <div class="stage first">
+    <div class="pbox"><span class="lbl">You type</span>Find me a study that shows homework improves grades.</div>
+    <div class="rbox"><span class="lbl">AI replies</span>A <span class="hl" style="--i:2">2016</span> study by <span class="hl" style="--i:0">Dr. Laura Benton</span> in the <span class="hl" style="--i:1">Journal of Learning Outcomes</span> found a <span class="hl" style="--i:3">23%</span> gain in grades.</div>
+    <p class="fake">This study does not exist. Every highlighted detail is made up.</p>
+    <div class="curtain" id="curtain" aria-hidden="true"><div class="drape"></div><div class="valance"></div></div>
+  </div>
+  <p>It reads like a real citation. The author, the journal, the year, and the number are all invented, and nothing in the reply warns you.</p>
+  <p>The next steps show why this happens, where it happens most, and what to check.</p>
+</section>
+
+<!-- 2 -->
+<style>
+.toks{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.toks li{border:2px solid var(--charcoal);background:var(--cream);font:700 20px/1 "Hanken Grotesk",Arial,sans-serif;padding:10px 8px;white-space:pre}
+.toks .given{background:var(--charcoal);color:var(--cream)}
+.odds{display:grid;grid-template-columns:auto 1fr 3.2em;gap:10px 12px;align-items:center;margin:8px 0 0}
+.odds dt{font-weight:700}
+.odds dd{margin:0}
+.odds .track{height:26px;border-left:2px solid var(--charcoal)}
+.odds .fill{display:block;height:100%;width:var(--w);min-width:3px;background:var(--charcoal);transform-origin:left}
+.ask{font-weight:700;margin:16px 0 0}
+.play .toks .given{animation:rise .4s var(--a) both}
+.play .ask,.play .s2 .odds{animation:fade .4s var(--b) both}
+.play .s2 .odds .fill{animation:grow .7s both;animation-delay:calc(var(--b) + .2s + var(--i)*var(--g))}
+.play .toks .pick{animation:rise .4s var(--c) both}
+.play .picked{animation:fade .4s var(--c) both}
+.picked{margin:14px 0 0;font-weight:700}
+</style>
+<section class="scene" data-next="Next: Right and wrong" style="--a:.2s;--b:1s;--g:.15s;--c:2.4s" data-n="--a:.4s;--b:10.2s;--g:.15s;--c:12.4s">
+  <p class="eyebrow">Step 2 · The same move</p>
+  <h2>A confident mistake is not a glitch</h2>
+  <div class="stage s2">
+    <ul class="toks" aria-label="The reply so far, as tokens, ending with a last name the AI picked">
+      <li class="given">A</li><li class="given"> 2016</li><li class="given"> study</li><li class="given"> by</li><li class="given"> Dr.</li><li class="given"> Laura</li><li class="pick"> Benton</li>
+    </ul>
+    <p class="ask">Which last name comes next?</p>
+    <dl class="odds">
+      <dt>Benton</dt><dd class="track"><span class="fill" style="--w:31%;--i:0"></span></dd><dd><strong>31%</strong></dd>
+      <dt>Carter</dt><dd class="track"><span class="fill" style="--w:27%;--i:1"></span></dd><dd>27%</dd>
+      <dt>Nguyen</dt><dd class="track"><span class="fill" style="--w:22%;--i:2"></span></dd><dd>22%</dd>
+      <dt>Reyes</dt><dd class="track"><span class="fill" style="--w:20%;--i:3"></span></dd><dd>20%</dd>
+    </dl>
+    <p class="picked">Picked because it fits. Nothing was looked up.</p>
+    <p class="small">Example numbers, for illustration.</p>
+  </div>
+  <p>People call this a hallucination. It comes from the same process as every other answer: the AI predicts what comes next.</p>
+  <p>It is not looking anything up. It is writing what a good answer would sound like, and several names would fit about equally well.</p>
+</section>
+
+<!-- 3 -->
+<style>
+.pair{display:grid;gap:18px}
+.pair .toks{gap:6px}
+.pair .toks li{font-size:18px;padding:8px 6px}
+.tag{display:inline-block;margin:10px 0 0;padding:6px 12px;font-weight:700}
+.tag.yes{background:var(--charcoal);color:var(--cream)}
+.tag.no{border:3px solid var(--red-text)}
+.play .pair .toks li{animation:rise .3s both;animation-delay:calc(var(--b) + var(--i)*var(--g))}
+.play .tag{animation:fade .5s var(--c) both}
+</style>
+<section class="scene" data-next="Next: The gaps" style="--b:.4s;--g:.2s;--c:2.6s" data-n="--b:5.9s;--g:.4s;--c:10.2s">
+  <p class="eyebrow">Step 3 · Right and wrong</p>
+  <h2>Right and wrong come out the same way</h2>
+  <div class="stage">
+    <div class="pair">
+      <div>
+        <ul class="toks" aria-label="A true sentence, built one token at a time"><li style="--i:0">Water</li><li style="--i:1"> boils</li><li style="--i:2"> at</li><li style="--i:3"> 100</li><li style="--i:4"> °C</li><li style="--i:5"> at</li><li style="--i:6"> sea</li><li style="--i:7"> level.</li></ul>
+        <span class="tag yes">True</span>
+      </div>
+      <div>
+        <ul class="toks" aria-label="A made-up sentence, built one token at a time in the same way"><li style="--i:0">A</li><li style="--i:1"> 2016</li><li style="--i:2"> study</li><li style="--i:3"> found</li><li style="--i:4"> a</li><li style="--i:5"> 23%</li><li style="--i:6"> gain</li><li style="--i:7"> in grades.</li></ul>
+        <span class="tag no">Made up</span>
+      </div>
+    </div>
+  </div>
+  <p>When the AI is right, it is doing exactly the same thing: adding one likely token after another.</p>
+  <p>Nothing in that process reliably marks one sentence as true and the other as invented. That check has to come from outside.</p>
+</section>
+
+<!-- 4 -->
+<style>
+.gaps{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.gaps li{display:grid;grid-template-columns:8.2em 1fr;gap:10px;align-items:center;border:2px solid var(--charcoal);background:var(--cream);padding:8px 10px}
+.gaps strong{font-weight:700}
+.gaps .fillin{border-bottom:3px solid var(--charcoal);min-height:1.5em}
+.play .gaps li{animation:rise .4s both;animation-delay:calc(var(--b) + var(--o)*var(--k))}
+.play .gaps .fillin i{animation:fade .4s both;animation-delay:calc(var(--c) + var(--i)*.15s)}
+.gaps i{font-style:normal}
+</style>
+<section class="scene" data-next="Next: The tone" style="--b:.4s;--k:.2;--c:2.2s" data-n="--b:3.46s;--k:1;--c:9.7s">
+  <p class="eyebrow">Step 4 · The gaps</p>
+  <h2>Mistakes cluster where the patterns are thin</h2>
+  <div class="stage">
+    <ul class="gaps">
+      <li style="--o:0s"><strong>Names</strong><span class="fillin"><i style="--i:0">Dr. Laura Benton</i></span></li>
+      <li style="--o:.66s"><strong>Exact numbers</strong><span class="fillin"><i style="--i:1">a 23% gain</i></span></li>
+      <li style="--o:1.69s"><strong>Quotes</strong><span class="fillin"><i style="--i:2">"Homework builds habits."</i></span></li>
+      <li style="--o:3.35s"><strong>Sources</strong><span class="fillin"><i style="--i:3">Journal of Learning Outcomes</i></span></li>
+      <li style="--o:4.63s"><strong>Recent events</strong><span class="fillin"><i style="--i:4">a report out last week</i></span></li>
+    </ul>
+    <p class="small">Made-up examples of how a gap gets filled.</p>
+  </div>
+  <p>The risk is highest for details that showed up rarely in what the AI learned from, or not at all: names, exact numbers, quotes, sources, and recent events.</p>
+  <p>When there is a gap, the AI does not leave it empty. It fills the gap with something that fits the pattern.</p>
+</section>
+
+<!-- 5 -->
+<style>
+.tone{display:grid;gap:18px}
+.tone p.sent{font-weight:700;margin:0 0 2px;max-width:none}
+.tone .odds{grid-template-columns:7em 1fr 3em;margin:6px 0 0}
+.play .tone .sure{animation:grow .7s var(--a) both}
+.play .tone .truth,.play .tone .tv{animation:fade .5s var(--b) both}
+.play .tone .truth{animation:grow .7s var(--b) both}
+</style>
+<section class="scene" data-next="Next: What helps" style="--a:.3s;--b:1.6s" data-n="--a:.5s;--b:7.6s">
+  <p class="eyebrow">Step 5 · The tone</p>
+  <h2>The tone tells you nothing</h2>
+  <div class="stage">
+    <div class="tone">
+      <div>
+        <p class="sent">Water boils at 100 °C at sea level.</p>
+        <dl class="odds"><dt>Sounds sure</dt><dd class="track"><span class="fill sure" style="--w:96%"></span></dd><dd>Very</dd>
+        <dt>Is true</dt><dd class="track"><span class="fill truth" style="--w:96%"></span></dd><dd class="tv"><strong>Yes</strong></dd></dl>
+      </div>
+      <div>
+        <p class="sent">A 2016 study found a 23% gain in grades.</p>
+        <dl class="odds"><dt>Sounds sure</dt><dd class="track"><span class="fill sure" style="--w:96%"></span></dd><dd>Very</dd>
+        <dt>Is true</dt><dd class="track"><span class="fill truth" style="--w:0%"></span></dd><dd class="tv"><strong>No</strong></dd></dl>
+      </div>
+    </div>
+  </div>
+  <p>AI writes in the confident voice of the writing it learned from. It uses that voice whether the content is solid or invented.</p>
+  <p>A smooth, certain answer is not evidence. The tone tells you nothing about the truth.</p>
+</section>
+
+<!-- 6 -->
+<style>
+.win{border:4px solid var(--charcoal);background:var(--cream);margin:0 0 14px}
+.win-bar{display:block;background:var(--charcoal);color:var(--cream);font:700 13px/1 "Hanken Grotesk",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:8px 12px}
+.win-in{padding:12px;display:grid;gap:8px}
+.win-in .q{font-weight:700}
+.docc{border:2px solid var(--charcoal);background:var(--cream-light);padding:8px 10px}
+.docc strong{display:block}
+.risk{grid-template-columns:1fr;gap:6px;margin:0}
+.risk .fill{width:var(--w1)}
+@keyframes shift{from{width:var(--w0)}to{width:var(--w1)}}
+@keyframes out{from{opacity:1}to{opacity:0}}
+.lvl{position:relative;min-height:1.5em}
+.lvl i{font-style:normal;font-weight:700}
+.lvl .p0{position:absolute;left:0;top:0;opacity:0}
+.verdict{font-weight:700;margin:10px 0 0}
+.play .docc{animation:rise .6s var(--a) both}
+.play .risk .fill{animation:shift 1.3s var(--b) both}
+.play .lvl .p0{animation:out .3s var(--b) both}
+.play .lvl .p1{animation:fade .3s var(--b) both}
+.play .verdict{animation:fade .5s var(--c) both}
+</style>
+<section class="scene" data-next="Next: What it means" style="--a:.5s;--b:1.6s;--c:2.8s" data-n="--a:2.6s;--b:6.1s;--c:8.6s">
+  <p class="eyebrow">Step 6 · What helps</p>
+  <h2>Tools lower the odds. They do not remove them.</h2>
+  <div class="stage">
+    <div class="win"><span class="win-bar">Context window</span>
+      <div class="win-in"><span class="q">Find me a study that shows homework improves grades.</span>
+      <div class="docc"><strong>A real source</strong>Search results, or a document you attach</div></div>
+    </div>
+    <dl class="odds risk" aria-label="The odds of a made-up detail are high without a real source and lower with one, but not zero">
+      <dt>Odds of a made-up detail</dt><dd class="track"><span class="fill" style="--w0:80%;--w1:18%"></span></dd><dd class="lvl"><i class="p0">High</i><i class="p1">Lower</i></dd>
+    </dl>
+    <p class="verdict">Lower is not zero.</p>
+  </div>
+  <p>An AI that can search the web, or read a document you give it, has something real in its window to work from.</p>
+  <p>That lowers the odds of a made-up detail. It does not remove them, so the checking still belongs to you.</p>
+</section>
+
+<!-- 7 -->
+<style>
+.finish{background:var(--coral);padding:28px 20px;margin:0 0 20px}
+.finish h2{color:var(--cream-light);font-size:clamp(44px,12vw,84px);line-height:.96;margin:0}
+.take{margin:0;padding:0;list-style:none;max-width:65ch}
+.take li{border-top:2px solid var(--charcoal);padding:12px 0}
+.tryit{margin:8px 0 0;border-top:2px solid var(--charcoal);padding-top:14px}
+.tryit a{color:var(--charcoal);font-weight:700}
+.play .finish h2{animation:rise .6s var(--a) both}
+</style>
+<section class="scene" data-next="Start over" style="--a:.2s" data-n="--a:2.3s">
+  <p class="eyebrow">Step 7 · What it means for you</p>
+  <div class="finish"><h2>Sounding right is not being right.</h2></div>
+  <ul class="take">
+    <li><strong>Check the details that are easy to invent.</strong> Names, numbers, quotes, and sources.</li>
+    <li><strong>Ask where it came from, then go look.</strong> A source you cannot find is a source you cannot use.</li>
+    <li><strong>Trust what you know.</strong> Your knowledge of the subject is the best detector there is.</li>
+    <li><strong>Expect it to happen again.</strong> A confident mistake comes from the normal process, not a breakdown.</li>
+  </ul>
+  <p class="tryit site-only">Then try it yourself. <a href="../../playground/confident-mistake.html">The Confident Mistake</a> is a short game about spotting these.</p>
+</section>
+
+<div class="bar nav">
+  <button class="link" id="back" type="button" disabled>Back</button>
+  <span style="flex:1 1 auto"></span>
+  <button class="btn" id="next" type="button">Next: The same move</button>
+</div>
+</div>
+
+</main>
+<style>
+footer.site-footer{max-width:1280px;margin:0 auto;padding:20px 20px 48px;font-size:16px}
+footer.site-footer::before{content:'';display:block;border-top:2px solid var(--charcoal);margin-bottom:18px}
+footer.site-footer p{margin:0;max-width:75ch}
+footer.site-footer p + p{margin-top:6px}
+footer.site-footer a{color:var(--charcoal)}
+@media (min-width:720px){footer.site-footer{padding:20px 56px 56px}}
+</style>
+<footer class="site-footer">
+  <p>Part of <a href="../../">Demystifying AI for All</a>. Created by <strong>Jeffery Heil</strong>, educator, ed-tech consultant, and speaker. © 2026 Jeffery Heil.</p>
+  <p>An independently developed, free resource to help anyone understand AI. Some of my activities also supplement the courses and training I lead for <a href="https://globallearningaccess.com/home" target="_blank" rel="noopener">Global Learning Access</a>.</p>
+  <p>Free to use and share with credit, for non-commercial purposes, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>. Logos and quoted sources belong to their owners.</p>
+</footer>
+<script>
+(function(){
+  var scenes=[].slice.call(document.querySelectorAll('.scene')),i=0;
+  var next=document.getElementById('next'),back=document.getElementById('back'),
+      count=document.getElementById('count'),replay=document.getElementById('replay');
+  document.documentElement.classList.add('js');
+  var mute=document.getElementById('mute'),curtain=document.getElementById('curtain'),opened=false,sound=true,clips=[],cur=null,started=false;
+  replay.hidden=true;scenes[0].classList.add('shut');
+  function openCurtain(){opened=true;curtain.classList.add('open');scenes[0].classList.remove('shut');replay.hidden=false;replay.textContent='Replay this step';next.textContent=scenes[0].getAttribute('data-next');play(scenes[0],true)}
+  function clip(n){if(!clips[n]){clips[n]=new Audio('step'+(n+1)+'.mp3');clips[n].preload='auto'}return clips[n]}
+  function stop(){if(cur){cur.pause();cur=null}}
+  var watch=document.getElementById('watch'),vid=document.getElementById('vid');
+  if(watch&&vid){
+    watch.addEventListener('toggle',function(){
+      if(watch.open&&!vid.getAttribute('src')){var t=window.innerWidth<600?'tall':'wide';vid.className=t;vid.poster='poster-'+t+'.jpg';vid.src='video-'+t+'.mp4'}
+      if(!watch.open)vid.pause();
+    });
+    vid.addEventListener('play',function(){stop()});
+  }
+
+  function anim(s,narrated){
+    s.style.cssText=narrated?s.getAttribute('data-n'):s.getAttribute('data-s');
+    s.classList.remove('play');void s.offsetWidth;s.classList.add('play');
+  }
+  // gesture is true when a tap or key press led here: browsers only allow sound then.
+  function play(s,gesture){
+    stop();if(gesture&&vid&&!vid.paused)vid.pause();
+    if(!(sound&&gesture)){anim(s,false);return}
+    var a=clip(i);cur=a;
+    try{a.currentTime=0}catch(e){}
+    anim(s,true);
+    var p;try{p=a.play()}catch(e){anim(s,false);return}
+    if(p&&p.then)p.then(function(){started=true;replay.textContent='Replay this step';
+      if(i<scenes.length-1)clip(i+1)},function(){if(cur===a){cur=null;anim(s,false)}});
+  }
+  function show(n,gesture){
+    i=n;scenes.forEach(function(s,j){s.classList.toggle('on',j===i)});
+    count.textContent='Step '+(i+1)+' of '+scenes.length;
+    next.textContent=opened?scenes[i].getAttribute('data-next'):'Raise the curtain';
+    back.disabled=i===0;play(scenes[i],gesture);
+    if(gesture)document.getElementById('top').scrollIntoView({block:'start'});
+  }
+  scenes.forEach(function(s){s.setAttribute('data-s',s.getAttribute('style')||'')});
+  next.addEventListener('click',function(){if(!opened){openCurtain();return}show(i===scenes.length-1?0:i+1,true)});
+  back.addEventListener('click',function(){if(i>0)show(i-1,true)});
+  replay.addEventListener('click',function(){play(scenes[i],true)});
+  mute.addEventListener('click',function(){
+    sound=!sound;mute.textContent=sound?'Turn sound off':'Turn sound on';
+    if(!sound){stop();replay.textContent='Replay this step'}
+    else if(!started)replay.textContent='Play with narration';
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'&&!opened){openCurtain();return}
+    if(e.key==='ArrowRight'&&i<scenes.length-1)show(i+1,true);
+    if(e.key==='ArrowLeft'&&i>0)show(i-1,true);
+  });
+  show(0,false);
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bd52202e57cc448caf8023f1639ce27d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
