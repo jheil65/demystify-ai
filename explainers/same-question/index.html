@@ -445,7 +445,7 @@ footer.site-footer a{color:var(--charcoal)}
     if(e.key==='ArrowRight'&&i<scenes.length-1)show(i+1,true);
     if(e.key==='ArrowLeft'&&i>0)show(i-1,true);
   });
-  if(location.hash==='#end'){opened=true;curtain.classList.add('open');scenes[0].classList.remove('shut');replay.hidden=false;replay.textContent='Replay this step';show(scenes.length-1,false);try{history.replaceState(null,'',location.pathname)}catch(e){}}
+  if(location.hash==='#end'){opened=true;curtain.classList.add('open');scenes[0].classList.remove('shut');replay.hidden=false;replay.textContent='Replay this step';show(scenes.length-1,false);try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(function(){document.getElementById('top').scrollIntoView({block:'start'})},60)}
   else show(0,false);
 })();
 </script>
