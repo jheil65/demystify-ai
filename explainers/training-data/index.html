@@ -301,7 +301,7 @@ a.btn[hidden],a.link[hidden],#gap[hidden]{display:none}
     <li><strong>You know the people in your room.</strong> No dataset does.</li>
   </ul>
   <p class="tryit site-only">Then try the idea yourself. <a href="../../playground/whos-missing.html">Who's Missing?</a> is a short game about finding the people the numbers leave out.</p>
-  <p class="deeper site-only">Go deeper in the Glossary: <a href="../../learn.html#glossary:training-data">Training Data</a>, <a href="../../learn.html#glossary:bias-ai">Bias (AI)</a>, <a href="../../learn.html#glossary:algorithmic-bias">Algorithmic Bias</a>, <a href="../../learn.html#glossary:digital-divide">Digital Divide</a>, <a href="../../learn.html#glossary:equity-in-ai">Equity in AI</a>.</p>
+  <p class="deeper site-only">Go deeper in the Glossary: <a href="../../learn.html#glossary:training-data:training-data">Training Data</a>, <a href="../../learn.html#glossary:bias-ai:training-data">Bias (AI)</a>, <a href="../../learn.html#glossary:algorithmic-bias:training-data">Algorithmic Bias</a>, <a href="../../learn.html#glossary:digital-divide:training-data">Digital Divide</a>, <a href="../../learn.html#glossary:equity-in-ai:training-data">Equity in AI</a>.</p>
   <p class="srcs site-only">Sources: <a href="https://w3techs.com/technologies/history_overview/content_language" target="_blank" rel="noopener">W3Techs, content languages of websites</a> (2026). <a href="https://www.itu.int/en/mediacentre/Pages/PR-2026-11-03-Facts-and-Figures.aspx" target="_blank" rel="noopener">ITU, Facts and Figures 2026</a>. <a href="https://www.ethnologue.com/insights/how-many-languages/" target="_blank" rel="noopener">Ethnologue, how many languages</a> (2026).</p>
 </section>
 
@@ -387,7 +387,8 @@ footer.site-footer a{color:var(--charcoal)}
     if(e.key==='ArrowRight'&&i<scenes.length-1)show(i+1,true);
     if(e.key==='ArrowLeft'&&i>0)show(i-1,true);
   });
-  show(0,false);
+  if(location.hash==='#end'){opened=true;curtain.classList.add('open');scenes[0].classList.remove('shut');replay.hidden=false;replay.textContent='Replay this step';show(scenes.length-1,false);try{history.replaceState(null,'',location.pathname)}catch(e){}}
+  else show(0,false);
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bd52202e57cc448caf8023f1639ce27d"}'></script><!-- End Cloudflare Web Analytics -->

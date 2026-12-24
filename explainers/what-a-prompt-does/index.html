@@ -312,7 +312,7 @@ a.btn[hidden],a.link[hidden],#gap[hidden]{display:none}
     <li><strong>Your context is your expertise.</strong> Only you know your people, your purpose, and what good looks like.</li>
     <li><strong>Check the window, then check the answer.</strong> Good context improves the odds. It does not make the answer true.</li>
   </ul>
-  <p class="deeper site-only">Go deeper in the Glossary: <a href="../../learn.html#glossary:prompt">Prompt</a>, <a href="../../learn.html#glossary:context-window">Context Window</a>, <a href="../../learn.html#glossary:prompt-engineering">Prompt Engineering</a>.</p>
+  <p class="deeper site-only">Go deeper in the Glossary: <a href="../../learn.html#glossary:prompt:what-a-prompt-does">Prompt</a>, <a href="../../learn.html#glossary:context-window:what-a-prompt-does">Context Window</a>, <a href="../../learn.html#glossary:prompt-engineering:what-a-prompt-does">Prompt Engineering</a>.</p>
 </section>
 
 <div class="bar nav">
@@ -397,7 +397,8 @@ footer.site-footer a{color:var(--charcoal)}
     if(e.key==='ArrowRight'&&i<scenes.length-1)show(i+1,true);
     if(e.key==='ArrowLeft'&&i>0)show(i-1,true);
   });
-  show(0,false);
+  if(location.hash==='#end'){opened=true;curtain.classList.add('open');scenes[0].classList.remove('shut');replay.hidden=false;replay.textContent='Replay this step';show(scenes.length-1,false);try{history.replaceState(null,'',location.pathname)}catch(e){}}
+  else show(0,false);
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bd52202e57cc448caf8023f1639ce27d"}'></script><!-- End Cloudflare Web Analytics -->

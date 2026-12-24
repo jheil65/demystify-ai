@@ -345,7 +345,7 @@ a.btn[hidden],a.link[hidden],#gap[hidden]{display:none}
     <li><strong>Expect it to happen again.</strong> A confident mistake comes from the normal process, not a breakdown.</li>
   </ul>
   <p class="tryit site-only">Then try it yourself. <a href="../../playground/confident-mistake.html">The Confident Mistake</a> is a short game about spotting these.</p>
-  <p class="deeper site-only">Go deeper in the Glossary: <a href="../../learn.html#glossary:hallucination">Hallucination</a>, <a href="../../learn.html#glossary:retrieval-augmented-generation-rag">Retrieval-Augmented Generation (RAG)</a>, <a href="../../learn.html#glossary:knowledge-cutoff">Knowledge Cutoff</a>, <a href="../../learn.html#glossary:automation-bias">Automation Bias</a>.</p>
+  <p class="deeper site-only">Go deeper in the Glossary: <a href="../../learn.html#glossary:hallucination:confident-mistakes">Hallucination</a>, <a href="../../learn.html#glossary:retrieval-augmented-generation-rag:confident-mistakes">Retrieval-Augmented Generation (RAG)</a>, <a href="../../learn.html#glossary:knowledge-cutoff:confident-mistakes">Knowledge Cutoff</a>, <a href="../../learn.html#glossary:automation-bias:confident-mistakes">Automation Bias</a>.</p>
 </section>
 
 <div class="bar nav">
@@ -430,7 +430,8 @@ footer.site-footer a{color:var(--charcoal)}
     if(e.key==='ArrowRight'&&i<scenes.length-1)show(i+1,true);
     if(e.key==='ArrowLeft'&&i>0)show(i-1,true);
   });
-  show(0,false);
+  if(location.hash==='#end'){opened=true;curtain.classList.add('open');scenes[0].classList.remove('shut');replay.hidden=false;replay.textContent='Replay this step';show(scenes.length-1,false);try{history.replaceState(null,'',location.pathname)}catch(e){}}
+  else show(0,false);
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bd52202e57cc448caf8023f1639ce27d"}'></script><!-- End Cloudflare Web Analytics -->
