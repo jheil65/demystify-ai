@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why the Same Question Gets Different Answers | Demystifying AI for All</title>
+<meta name="description" content="A two-minute narrated animation on why AI can give two different answers to the same question, and three ways to prompt once you know that. Free, no login.">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{--cream:#EFE3CC;--cream-light:#F7EEDD;--charcoal:#26262A;--coral:#E8452C;--red-text:#B5321E;--coral-light:#F0705A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--charcoal);font:400 17px/1.5 "Hanken Grotesk",Arial,sans-serif}
+.page{max-width:1280px;margin:0 auto;padding:32px 20px 40px}
+.col{max-width:760px}
+@media (min-width:720px){.page{padding:40px 56px}}
+h1,h2{font-family:"Zilla Slab",Georgia,serif;font-weight:700;text-wrap:balance;margin:0}
+.eyebrow{font:700 14px/1.3 "Hanken Grotesk",Arial,sans-serif;text-transform:uppercase;letter-spacing:.2em;color:var(--red-text);margin:0 0 10px}
+p{margin:0 0 14px;max-width:65ch}
+.note{border:2px dashed var(--charcoal);padding:10px 14px;font-size:16px;margin:16px 0 0;max-width:65ch}
+:focus-visible{outline:3px solid var(--charcoal);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.site-nav{padding:28px 56px 0}
+.site-nav-inner{max-width:1168px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;border-bottom:2px solid var(--charcoal);padding-bottom:12px}
+.wordmark{font-family:"Zilla Slab",Georgia,serif;font-weight:700;font-size:24px;text-decoration:none;padding:10px 0;color:var(--charcoal)}
+.site-nav-links{display:flex;flex-wrap:wrap;gap:0 28px}
+.site-nav-links a{font-weight:500;font-size:16px;text-decoration:none;padding:12px 0;color:var(--charcoal)}
+.site-nav a:hover{text-decoration:underline}
+.site-nav-links a[aria-current="page"]{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+@media (max-width:719px){.site-nav{padding:16px 20px 0}.site-nav-links{gap:0 20px}}
+</style>
+<nav class="site-nav" aria-label="Site">
+  <div class="site-nav-inner">
+    <a class="wordmark" href="../../">Demystifying AI</a>
+    <div class="site-nav-links">
+      <a href="../../learn.html">Learn AI</a>
+      <a href="../../toolbox/">AI Toolbox</a>
+      <a href="../../activities/">Activities</a>
+      <a href="../../playground/">AI Playground</a>
+      <a href="../../explainers/" aria-current="page">Explainers</a>
+      <a href="../../spark-intro/">SPARK AI Express</a>
+    </div>
+  </div>
+</nav>
+<main class="page">
+
+<style>
+h1{font-size:clamp(40px,9vw,64px);line-height:1}
+h1 .accent{color:var(--coral)}
+.lead{font-size:20px;margin:16px 0 0}
+.rule{border:0;border-top:2px solid var(--charcoal);margin:28px 0 20px}
+.intro-row{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-start;justify-content:space-between}
+.intro-text{flex:1 1 320px;max-width:760px}
+.host{margin:0;flex:0 0 auto}
+.host img{display:block;width:100%;max-width:200px;height:auto;border:2px solid var(--charcoal)}
+.host figcaption{font-size:16px;margin-top:10px;max-width:200px}
+@media (max-width:719px){.host{display:flex;gap:14px;align-items:center;flex:1 1 100%}.host img{width:96px;flex:none}.host figcaption{margin:0;max-width:none;flex:1;min-width:0}}
+</style>
+<header class="intro-row">
+  <div class="intro-text">
+  <p class="eyebrow">The Demystifier explains...</p>
+  <h1>Why the <span class="accent">Same</span> Question Gets Different Answers</h1>
+  <p class="lead">Seven short steps, narrated by Jeffery Heil, on why AI can answer the same question two different ways, and how to prompt once you know that.</p>
+  </div>
+  <figure class="host">
+    <img src="../../jeff-avatar-duo-480.jpg" alt="Avatar of Jeffery Heil, the Demystifier" width="480" height="480">
+    <figcaption>Explained by the Demystifier, in Jeff's own voice.</figcaption>
+  </figure>
+</header>
+<hr class="rule">
+<div class="col">
+
+<style>
+.watch{margin:0 0 22px;background:var(--cream-light);border:2px solid var(--charcoal);padding:14px 16px}
+.watch summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center}
+.watch summary::-webkit-details-marker{display:none}
+.watch summary svg{grid-row:1/span 3;width:44px;height:44px}
+.watch .eyebrow{margin:0}
+.watch .w-title{font:700 22px/1.15 "Zilla Slab",Georgia,serif;text-decoration:underline;text-underline-offset:3px}
+.watch .w-sub{font-size:16px}
+.watch[open] summary{margin-bottom:4px}
+.watch video{display:block;width:100%;max-width:760px;aspect-ratio:16/9;margin:10px 0 0;border:2px solid var(--charcoal);background:var(--charcoal)}
+.watch video.tall{max-width:300px;aspect-ratio:9/16}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0 0 20px}
+.count{font-weight:700;margin:0;flex:1 1 auto}
+.btn{background:var(--charcoal);color:var(--cream);font:700 17px/1.2 "Hanken Grotesk",Arial,sans-serif;padding:15px 26px;border:0;border-radius:0;cursor:pointer}
+.link{background:none;border:0;padding:6px 0;font:500 16px/1.2 "Hanken Grotesk",Arial,sans-serif;color:var(--charcoal);text-decoration:underline;cursor:pointer}
+.link[disabled]{visibility:hidden}
+a.btn{display:inline-block;text-decoration:none}
+a.btn[hidden],a.link[hidden],#gap[hidden]{display:none}
+.bar.nav{position:sticky;bottom:0;background:var(--cream);border-top:2px solid var(--charcoal);padding:12px 0;margin:20px 0 0}
+.scene{margin:0 0 36px}
+.js .scene{display:none;margin:0}
+.js .scene.on{display:block}
+.scene h2{font-size:clamp(30px,6.5vw,40px);line-height:1.05;margin:0 0 14px}
+.stage{background:var(--cream-light);border:2px solid var(--charcoal);padding:22px 16px;margin:0 0 18px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;max-width:520px}
+.small{font-size:16px;margin:10px 0 0}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+<details class="watch" id="watch">
+  <summary>
+    <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" fill="none" stroke="#26262A" stroke-width="2"/><path d="M17 12 L33 22 L17 32 Z" fill="#26262A"/></svg>
+    <span class="eyebrow">Prefer to watch?</span>
+    <span class="w-title">Play the 2-minute video</span>
+    <span class="w-sub">The same explainer with captions and music. About 6 MB of data.</span>
+  </summary>
+  <video id="vid" controls playsinline preload="none"></video>
+</details>
+<div class="bar" id="top">
+  <p class="count" id="count" aria-live="polite">Step 1 of 7</p>
+  <button class="link" id="replay" type="button">Play with narration</button>
+  <button class="link" id="mute" type="button">Turn sound off</button>
+</div>
+
+<!-- 1 -->
+<style>
+.scene{--a:1.4s;--b:1.4s;--c:1.9s;--d:2.4s;--e:2.9s;--g:.22s;--k:1}
+.stage{position:relative}
+.stage.first{min-height:250px;padding-top:56px}
+.stage,.stage.first{min-height:400px;display:flex;flex-direction:column;justify-content:center}
+@media (min-width:720px){.stage,.stage.first{min-height:360px}}
+.curtain{display:none;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.js .curtain{display:block}
+.drape{position:absolute;left:0;right:0;top:0;bottom:0;background-color:var(--coral);background-image:repeating-linear-gradient(90deg,transparent 0 20px,var(--charcoal) 20px 22px,transparent 22px 38px,var(--charcoal) 38px 40px,transparent 40px 66px,var(--charcoal) 66px 68px,transparent 68px 80px);transition:transform 1.7s cubic-bezier(.55,0,.2,1)}
+.drape::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:radial-gradient(circle at 50% 0,var(--coral) 17px,transparent 18px) 0 0/36px 18px repeat-x}
+.valance{position:absolute;left:0;right:0;top:0;height:26px;background:var(--charcoal)}
+.valance::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:radial-gradient(circle at 50% 0,var(--charcoal) 13px,transparent 14px) 0 0/28px 14px repeat-x}
+.curtain.open .drape{transform:translateY(-112%)}
+.js .shut .stage~p{visibility:hidden}
+.lbl{display:block;font:700 13px/1.3 "Hanken Grotesk",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red-text);margin:0 0 4px}
+.pbox{border:2px solid var(--charcoal);background:var(--cream);padding:10px 14px;margin:0 0 12px;font-weight:700;font-size:19px}
+.rbox{border:2px dashed var(--charcoal);padding:10px 14px;margin:0 0 12px}
+.verdict{font-weight:700;margin:12px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+.two .rbox{margin:0;font-weight:700;font-size:18px}
+.add{background:var(--charcoal);color:var(--cream);padding:0 .25em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+.play .s1 .pbox{animation:rise .4s var(--a) both}
+.play .s1 .t1{animation:rise .5s var(--b) both}
+.play .s1 .t2{animation:rise .5s var(--c) both}
+.play .s1 .verdict{animation:rise .5s var(--d) both}
+</style>
+<section class="scene on" data-next="Next: The dice" style="--a:1.7s;--b:2.4s;--c:3.4s;--d:4.4s" data-n="--a:.2s;--b:1.6s;--c:6.1s;--d:9.7s">
+  <p class="eyebrow">Step 1 · Ask it twice</p>
+  <h2>Same question. Different answer.</h2>
+  <div class="stage first s1">
+    <div class="pbox"><span class="lbl">You type</span>Suggest a name for our study group.</div>
+    <div class="two">
+      <div class="rbox t1"><span class="lbl">First try</span>The Night Owls</div>
+      <div class="rbox t2"><span class="lbl">Second try</span>Brain Trust</div>
+    </div>
+    <p class="verdict">Not a glitch. It was built that way.</p>
+    <p class="small">Example prompt and replies, for illustration.</p>
+    <div class="curtain" id="curtain" aria-hidden="true"><div class="drape"></div><div class="valance"></div></div>
+  </div>
+  <p>Ask an AI the same question twice and you will often get two different answers.</p>
+  <p>That is not a glitch, and you did nothing wrong. The tool was built to work that way. The next steps show why, and how to use it.</p>
+</section>
+
+<!-- 2 -->
+<style>
+.fill-line{font:700 clamp(22px,5.6vw,28px)/1.2 "Zilla Slab",Georgia,serif;margin:0 0 14px}
+.fill-line .gap{display:inline-block;width:3em;border-bottom:3px solid var(--charcoal)}
+.od{position:relative;margin:0 0 10px}
+.od .row{display:grid;grid-template-columns:54px 1fr 40px 56px;align-items:center;gap:8px;height:40px;padding:0 8px}
+.od .w{font-weight:700}
+.od .tr i{display:block;height:16px;background:var(--charcoal);width:var(--w);transform-origin:left}
+.od .pc{font-weight:700;text-align:right;font-size:16px}
+.od .tg{font:700 12px/1 "Hanken Grotesk",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red-text);white-space:nowrap}
+.pick{position:absolute;left:0;right:0;top:0;height:40px;border:3px solid var(--red-text);box-sizing:border-box;transform:translateY(40px);pointer-events:none}
+@keyframes hid{from{opacity:0}to{opacity:0}}
+@keyframes roll1{0%{transform:translateY(80px)}25%{transform:translateY(0)}50%{transform:translateY(120px)}75%{transform:translateY(40px)}100%{transform:translateY(0)}}
+@keyframes roll2{0%{transform:translateY(0)}25%{transform:translateY(120px)}50%{transform:translateY(0)}75%{transform:translateY(80px)}100%{transform:translateY(40px)}}
+.play .od .row{animation:fade .4s both;animation-delay:calc(var(--a) + var(--i)*.15s)}
+.play .od .tr i{animation:grow .7s var(--b) both}
+.play .pick{animation:hid var(--c) linear,roll1 1.1s step-end var(--c) forwards,roll2 1.1s step-end var(--d) forwards}
+.play .od .g1{animation:fade .3s calc(var(--c) + 1.1s) both}
+.play .od .g2{animation:fade .3s calc(var(--d) + 1.1s) both}
+</style>
+<section class="scene" data-next="Next: The path" style="--a:.3s;--b:.9s;--c:1.9s;--d:3.5s" data-n="--a:4.4s;--b:7.5s;--c:12.2s;--d:14.5s">
+  <p class="eyebrow">Step 2 · The dice</p>
+  <h2>Each word is a roll of weighted dice</h2>
+  <div class="stage s2">
+    <p class="fill-line">Our group is called The <span class="gap"></span></p>
+    <div class="od" role="img" aria-label="Example odds for the next word: Night 34 percent, Brain 27 percent, Study 21 percent, Idea 18 percent. The first roll lands on Night. The second roll lands on Brain.">
+      <div class="row" style="--i:0"><span class="w">Night</span><span class="tr"><i style="--w:96%"></i></span><span class="pc">34%</span><span class="tg g1">Roll 1</span></div>
+      <div class="row" style="--i:1"><span class="w">Brain</span><span class="tr"><i style="--w:76%"></i></span><span class="pc">27%</span><span class="tg g2">Roll 2</span></div>
+      <div class="row" style="--i:2"><span class="w">Study</span><span class="tr"><i style="--w:59%"></i></span><span class="pc">21%</span><span class="tg"></span></div>
+      <div class="row" style="--i:3"><span class="w">Idea</span><span class="tr"><i style="--w:51%"></i></span><span class="pc">18%</span><span class="tg"></span></div>
+      <div class="pick" aria-hidden="true"></div>
+    </div>
+    <p class="small">Example odds, for illustration.</p>
+  </div>
+  <p>An AI writes one word at a time. For each next word it has a list of likely choices, and each choice has its own odds.</p>
+  <p>It does not always take the most likely one. It picks at random, with the likelier words coming up more often. Think of weighted dice.</p>
+</section>
+
+<!-- 3 -->
+<style>
+.s3 svg{max-width:440px}
+.s3 text{font-family:"Hanken Grotesk",Arial,sans-serif;fill:#26262A}
+.s3 .rt{fill:none;stroke:#26262A;stroke-width:4;stroke-dasharray:1;stroke-dashoffset:0}
+.s3 .thin{fill:none;stroke:#26262A;stroke-width:2;stroke-dasharray:4 5}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.play .s3 .base{animation:fade .5s var(--a) both}
+.play .s3 .ra1{animation:draw .9s var(--a) both}
+.play .s3 .la1{animation:fade .4s calc(var(--a) + .7s) both}
+.play .s3 .ra2{animation:draw .9s var(--b) both}
+.play .s3 .la2{animation:fade .4s calc(var(--b) + .8s) both}
+.play .s3 .same{animation:fade .5s var(--c) both}
+.play .s3 .rb1{animation:draw .9s var(--d) both}
+.play .s3 .lb1{animation:fade .4s calc(var(--d) + .7s) both}
+.play .s3 .rb2{animation:draw .9s var(--e) both}
+.play .s3 .lb2{animation:fade .4s calc(var(--e) + .8s) both}
+</style>
+<section class="scene" data-next="Next: Why" style="--a:.3s;--b:1s;--c:1.8s;--d:2.4s;--e:3.1s" data-n="--a:.3s;--b:2.3s;--c:5s;--d:8.4s;--e:10.2s">
+  <p class="eyebrow">Step 3 · The path</p>
+  <h2>One different word changes everything after it</h2>
+  <div class="stage s3">
+    <svg viewBox="0 0 386 262" role="img" aria-label="One starting point labeled Same question. The path forks at the first word. One route goes through Night and ends at The Night Owls. The other goes through Brain and ends at Brain Trust.">
+      <g class="base">
+        <path class="thin" d="M170 70 L260 110"/><path class="thin" d="M170 190 L260 150"/>
+        <text x="272" y="115" font-size="13">Night Shift</text><text x="272" y="155" font-size="13">Brain Bank</text>
+        <circle cx="260" cy="110" r="4" fill="#F7EEDD" stroke="#26262A" stroke-width="2"/><circle cx="260" cy="150" r="4" fill="#F7EEDD" stroke="#26262A" stroke-width="2"/>
+      </g>
+      <path class="rt ra1" pathLength="1" d="M74 130 L170 70"/>
+      <path class="rt ra2" pathLength="1" d="M170 70 L260 30"/>
+      <path class="rt rb1" pathLength="1" d="M74 130 L170 190"/>
+      <path class="rt rb2" pathLength="1" d="M170 190 L260 230"/>
+      <g class="la1"><circle cx="170" cy="70" r="6" fill="#F7EEDD" stroke="#26262A" stroke-width="3"/><text x="170" y="54" font-size="14" font-weight="700" text-anchor="middle">Night</text></g>
+      <g class="la2"><circle cx="260" cy="30" r="6" fill="#26262A"/><text x="272" y="35" font-size="15" font-weight="700">The Night Owls</text></g>
+      <g class="lb1"><circle cx="170" cy="190" r="6" fill="#F7EEDD" stroke="#26262A" stroke-width="3"/><text x="170" y="216" font-size="14" font-weight="700" text-anchor="middle">Brain</text></g>
+      <g class="lb2"><circle cx="260" cy="230" r="6" fill="#26262A"/><text x="272" y="235" font-size="15" font-weight="700">Brain Trust</text></g>
+      <circle cx="74" cy="130" r="8" fill="#26262A"/>
+      <g class="same"><text x="4" y="127" font-size="13" font-weight="700">Same</text><text x="4" y="142" font-size="13" font-weight="700">question</text></g>
+    </svg>
+    <p class="small">Example words, for illustration.</p>
+  </div>
+  <p>Each word the AI picks becomes part of what it reads before it picks the next one. So one different word early on can send the whole answer down a different path.</p>
+  <p>Same question, same starting point, different route. That is why two tries can end in very different places.</p>
+</section>
+
+<!-- 4 -->
+<style>
+.rep{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.rep li{border:2px dashed var(--charcoal);padding:6px 10px;font-weight:700}
+.rep.flat li{font-weight:400}
+.s4 .two{margin:0 0 14px;align-items:start}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.tags span{font-weight:700;padding:8px 12px;border:3px solid var(--charcoal)}
+.tags .ok{background:var(--charcoal);color:var(--cream)}
+.tags .risk{border-color:var(--red-text)}
+.play .s4 .c1 .lbl{animation:fade .4s var(--a) both}
+.play .s4 .c1 li{animation:rise .4s both;animation-delay:calc(var(--a) + var(--i)*var(--g))}
+.play .s4 .c2 .lbl{animation:fade .4s var(--b) both}
+.play .s4 .c2 li{animation:rise .4s both;animation-delay:calc(var(--b) + var(--i)*var(--g))}
+.play .s4 .ok{animation:rise .4s var(--c) both}
+.play .s4 .risk{animation:rise .4s var(--d) both}
+</style>
+<section class="scene" data-next="Next: Tip 1" style="--a:.3s;--b:1.2s;--c:2.4s;--d:2.9s;--g:.2s" data-n="--a:2.6s;--b:7.8s;--c:12.1s;--d:14.8s;--g:.8s">
+  <p class="eyebrow">Step 4 · On purpose</p>
+  <h2>A little chance is there on purpose</h2>
+  <div class="stage s4">
+    <div class="two">
+      <div class="c1"><span class="lbl">No chance</span>
+        <ul class="rep flat"><li style="--i:0">Study Group</li><li style="--i:1">Study Group</li><li style="--i:2">Study Group</li></ul></div>
+      <div class="c2"><span class="lbl">Some chance</span>
+        <ul class="rep"><li style="--i:0">The Night Owls</li><li style="--i:1">Brain Trust</li><li style="--i:2">Quiz Wizards</li></ul></div>
+    </div>
+    <p class="tags"><span class="ok">Good for ideas</span><span class="risk">Careful with facts</span></p>
+    <p class="small">Example replies to the same question asked three times.</p>
+  </div>
+  <p>The chance is there on purpose. If an AI always took the most likely word, its writing would come out flat and would tend to repeat itself.</p>
+  <p>A little chance gives fresh wording and new ideas. That helps when you are brainstorming. It is a risk when you need a fact, because a fact should not change from one try to the next.</p>
+</section>
+
+<!-- 5 -->
+<style>
+.five{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:5px;counter-reset:n}
+.five li{counter-increment:n;border:2px solid var(--charcoal);background:var(--cream);padding:4px 10px;font-weight:700}
+.five li::before{content:counter(n) ". "}
+.five .pk{background:var(--charcoal);color:var(--cream)}
+.s5 .pbox:last-of-type{margin-bottom:0}
+@keyframes unpick{from{background:var(--cream);color:var(--charcoal)}}
+.play .s5 .p1{animation:rise .4s var(--a) both}
+.play .five li{animation:rise .4s both;animation-delay:calc(var(--b) + var(--o)*var(--k))}
+.play .five .pk{animation:rise .4s calc(var(--b) + var(--o)*var(--k)) both,unpick .4s var(--c) both}
+.play .s5 .p2{animation:rise .5s var(--d) both}
+</style>
+<section class="scene" data-next="Next: Tip 2" style="--a:.3s;--b:.9s;--k:.2;--c:2.4s;--d:3.1s" data-n="--a:2.1s;--b:3.5s;--k:1;--c:10.3s;--d:11.6s">
+  <p class="eyebrow">Step 5 · Tip 1</p>
+  <h2>Tip 1: Ask for more than one</h2>
+  <div class="stage s5">
+    <div class="pbox p1"><span class="lbl">You type</span>Give me five names for our study group.</div>
+    <ol class="five"><li style="--o:0s">The Night Owls</li><li style="--o:2s">Brain Trust</li><li class="pk" style="--o:3.9s">Quiz Wizards</li><li style="--o:4.4s">The Think Tank</li><li style="--o:4.9s">Page Turners</li></ol>
+    <div class="pbox p2"><span class="lbl">Then you type</span>More like number 3. It is playful. Make them shorter.</div>
+    <p class="small">Example prompts and replies, for illustration.</p>
+  </div>
+  <p>When you want ideas, the chance works for you. Do not stop at the first answer. Ask again, or ask for five options at once.</p>
+  <p>Then say which one you like and why, and ask for more like it. You are steering. The AI is supplying choices.</p>
+</section>
+
+<!-- 6 -->
+<style>
+.shp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px;align-items:start}
+.shp i{display:block;box-sizing:content-box;border:2px solid var(--charcoal);padding:6px;background:var(--cream) repeating-linear-gradient(180deg,transparent 0 6px,var(--charcoal) 6px 8px) content-box}
+.shp .h1{height:48px}
+.shp .h2{height:18px}
+.shp .h3{height:32px;background:var(--cream) repeating-linear-gradient(180deg,transparent 0 4px,var(--charcoal) 4px 12px,transparent 12px 16px) content-box}
+.shp .hb{height:28px}
+.s6 .pbox{font-size:18px;line-height:1.55}
+.s6 .shp:last-of-type{margin-bottom:10px}
+.play .s6 .q1{animation:rise .4s var(--a) both}
+.play .s6 .sa i{animation:rise .4s both;animation-delay:calc(var(--a) + 1.2s*var(--k) + var(--i)*.3s)}
+.play .s6 .q2{animation:rise .4s var(--b) both}
+.play .s6 .add{animation:fade .5s both;animation-delay:calc(var(--b) + var(--o)*var(--k))}
+.play .s6 .sb i{animation:rise .4s both;animation-delay:calc(var(--c) + var(--i)*.3s)}
+</style>
+<section class="scene" data-next="Next: What it means" style="--a:.3s;--b:1.5s;--k:.25;--c:2.8s" data-n="--a:.3s;--b:4.8s;--k:1;--c:11.1s">
+  <p class="eyebrow">Step 6 · Tip 2</p>
+  <h2>Tip 2: Pin it down</h2>
+  <div class="stage s6">
+    <div class="q1"><span class="lbl">Loose prompt, three tries</span>
+    <div class="pbox">Write a welcome note.</div></div>
+    <div class="shp sa" role="img" aria-label="Three replies of very different lengths and shapes."><i class="h1" style="--i:0"></i><i class="h2" style="--i:1"></i><i class="h3" style="--i:2"></i></div>
+    <div class="q2"><span class="lbl">Pinned down, three tries</span>
+    <div class="pbox">Write a welcome note. <span class="add" style="--o:.3s">Three bullet points.</span> <span class="add" style="--o:1.6s">Under 40 words.</span> <span class="add" style="--o:3s">Match this example.</span></div></div>
+    <div class="shp sb" role="img" aria-label="Three replies that all have the same short shape."><i class="hb" style="--i:0"></i><i class="hb" style="--i:1"></i><i class="hb" style="--i:2"></i></div>
+    <p class="small">Example prompts. Each sketch stands for one reply.</p>
+  </div>
+  <p>When you need the same kind of answer every time, give the AI less room to wander. Name the format. Set the length. Show it one example of what good looks like.</p>
+  <p>The more you pin down, the less the dice decide. The answers will still vary a little, but they will land much closer together.</p>
+</section>
+
+<!-- 7 -->
+<style>
+.finish{background:var(--coral);padding:28px 20px;margin:0 0 20px}
+.finish h2{color:var(--cream-light);font-size:clamp(44px,12vw,84px);line-height:.96;margin:0}
+.take{margin:0;padding:0;list-style:none;max-width:65ch}
+.take li{border-top:2px solid var(--charcoal);padding:12px 0}
+.tryit{margin:8px 0 0;border-top:2px solid var(--charcoal);padding-top:14px}
+.tryit a,.srcs a{color:var(--charcoal);font-weight:700}
+.play .finish h2{animation:rise .6s var(--a) both}
+</style>
+<section class="scene" data-next="Start over" style="--a:.2s" data-n="--a:2s">
+  <p class="eyebrow">Step 7 · What it means for you</p>
+  <div class="finish"><h2>Same question. Different answer. On purpose.</h2></div>
+  <ul class="take">
+    <li><strong>A different answer is not a broken AI.</strong> Chance is part of how it writes.</li>
+    <li><strong>For ideas, ask again.</strong> Ask for several options, and save the one you love. You may not get it twice.</li>
+    <li><strong>For consistency, pin it down.</strong> Name the format, set the length, and show an example.</li>
+    <li><strong>For facts, check.</strong> Two tries that disagree are a warning, and two that match can still be wrong.</li>
+  </ul>
+  <p class="tryit site-only">Then try the idea yourself. Ask an AI tool the same question twice and compare. Or use the <a href="../../activities/llm-comparison-lab.html">LLM Comparison Lab</a> to run one task of your own on more than one tool.</p>
+</section>
+
+<div class="bar nav">
+  <button class="link" id="back" type="button" disabled>Back</button>
+  <span style="flex:1 1 auto" id="gap"></span>
+  <button class="btn" id="next" type="button">Next: The dice</button>
+  <span style="flex:1 1 auto"></span>
+  <a class="btn" id="onward" href="../../explainers/" hidden>See all explainers</a>
+</div>
+</div>
+
+</main>
+<style>
+footer.site-footer{max-width:1280px;margin:0 auto;padding:20px 20px 48px;font-size:16px}
+footer.site-footer::before{content:'';display:block;border-top:2px solid var(--charcoal);margin-bottom:18px}
+footer.site-footer p{margin:0;max-width:75ch}
+footer.site-footer p + p{margin-top:6px}
+footer.site-footer a{color:var(--charcoal)}
+@media (min-width:720px){footer.site-footer{padding:20px 56px 56px}}
+</style>
+<footer class="site-footer">
+  <p>Part of <a href="../../">Demystifying AI for All</a>. Created by <strong>Jeffery Heil</strong>, educator, ed-tech consultant, and speaker. © 2026 Jeffery Heil.</p>
+  <p>An independently developed, free resource to help anyone understand AI. Some of my activities also supplement the courses and training I lead for <a href="https://globallearningaccess.com/home" target="_blank" rel="noopener">Global Learning Access</a>.</p>
+  <p>Free to use and share with credit, for non-commercial purposes, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>. Logos and quoted sources belong to their owners.</p>
+</footer>
+<script>
+(function(){
+  var scenes=[].slice.call(document.querySelectorAll('.scene')),i=0;
+  var next=document.getElementById('next'),back=document.getElementById('back'),
+      count=document.getElementById('count'),replay=document.getElementById('replay');
+  document.documentElement.classList.add('js');
+  var mute=document.getElementById('mute'),curtain=document.getElementById('curtain'),opened=false,sound=true,clips=[],cur=null,started=false;
+  replay.hidden=true;scenes[0].classList.add('shut');
+  function openCurtain(){opened=true;curtain.classList.add('open');scenes[0].classList.remove('shut');replay.hidden=false;replay.textContent='Replay this step';next.textContent=scenes[0].getAttribute('data-next');play(scenes[0],true)}
+  function clip(n){if(!clips[n]){clips[n]=new Audio('step'+(n+1)+'.mp3');clips[n].preload='auto'}return clips[n]}
+  function stop(){if(cur){cur.pause();cur=null}}
+  var watch=document.getElementById('watch'),vid=document.getElementById('vid');
+  if(watch&&vid){
+    watch.addEventListener('toggle',function(){
+      if(watch.open&&!vid.getAttribute('src')){var t=window.innerWidth<600?'tall':'wide';vid.className=t;vid.poster='poster-'+t+'.jpg';vid.src='video-'+t+'.mp4'}
+      if(!watch.open)vid.pause();
+    });
+    vid.addEventListener('play',function(){stop()});
+  }
+
+  function anim(s,narrated){
+    s.style.cssText=narrated?s.getAttribute('data-n'):s.getAttribute('data-s');
+    s.classList.remove('play');void s.offsetWidth;s.classList.add('play');
+  }
+  // gesture is true when a tap or key press led here: browsers only allow sound then.
+  function play(s,gesture){
+    stop();if(gesture&&vid&&!vid.paused)vid.pause();
+    if(!(sound&&gesture)){anim(s,false);return}
+    var a=clip(i);cur=a;
+    try{a.currentTime=0}catch(e){}
+    anim(s,true);
+    var p;try{p=a.play()}catch(e){anim(s,false);return}
+    if(p&&p.then)p.then(function(){started=true;replay.textContent='Replay this step';
+      if(i<scenes.length-1)clip(i+1)},function(){if(cur===a){cur=null;anim(s,false)}});
+  }
+  function show(n,gesture){
+    i=n;scenes.forEach(function(s,j){s.classList.toggle('on',j===i)});
+    count.textContent='Step '+(i+1)+' of '+scenes.length;
+    next.textContent=opened?scenes[i].getAttribute('data-next'):'Raise the curtain';
+    var last=opened&&i===scenes.length-1,on=document.getElementById('onward'),al=document.getElementById('all');
+    next.className=last?'link':'btn';on.hidden=!last;if(al)al.hidden=!last;document.getElementById('gap').hidden=last;
+    back.disabled=i===0;play(scenes[i],gesture);
+    if(gesture)document.getElementById('top').scrollIntoView({block:'start'});
+  }
+  scenes.forEach(function(s){s.setAttribute('data-s',s.getAttribute('style')||'')});
+  next.addEventListener('click',function(){if(!opened){openCurtain();return}show(i===scenes.length-1?0:i+1,true)});
+  back.addEventListener('click',function(){if(i>0)show(i-1,true)});
+  replay.addEventListener('click',function(){play(scenes[i],true)});
+  mute.addEventListener('click',function(){
+    sound=!sound;mute.textContent=sound?'Turn sound off':'Turn sound on';
+    if(!sound){stop();replay.textContent='Replay this step'}
+    else if(!started)replay.textContent='Play with narration';
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'&&!opened){openCurtain();return}
+    if(e.key==='ArrowRight'&&i<scenes.length-1)show(i+1,true);
+    if(e.key==='ArrowLeft'&&i>0)show(i-1,true);
+  });
+  show(0,false);
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bd52202e57cc448caf8023f1639ce27d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
