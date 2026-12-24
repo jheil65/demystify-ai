@@ -86,6 +86,10 @@ h1 .accent{color:var(--coral)}
 .watch[open] summary{margin-bottom:4px}
 .watch video{display:block;width:100%;max-width:760px;aspect-ratio:16/9;margin:10px 0 0;border:2px solid var(--charcoal);background:var(--charcoal)}
 .watch video.tall{max-width:300px;aspect-ratio:9/16}
+.after{border-top:2px solid var(--charcoal);margin:16px 0 0;padding:14px 0 2px;max-width:65ch;scroll-margin-bottom:96px}
+.after p{margin:0 0 10px}
+.after a{color:var(--charcoal);font-weight:700}
+.after .eyebrow{margin:0 0 8px}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0 0 20px}
 .count{font-weight:700;margin:0;flex:1 1 auto}
 .btn{background:var(--charcoal);color:var(--cream);font:700 17px/1.2 "Hanken Grotesk",Arial,sans-serif;padding:15px 26px;border:0;border-radius:0;cursor:pointer}
@@ -112,6 +116,7 @@ a.btn[hidden],a.link[hidden],#gap[hidden]{display:none}
     <span class="w-sub">The same explainer with captions and music. About 6 MB of data.</span>
   </summary>
   <video id="vid" controls playsinline preload="none"></video>
+  <div class="after" id="after" hidden></div>
 </details>
 <div class="bar" id="top">
   <p class="count" id="count" aria-live="polite">Step 1 of 7</p>
@@ -347,6 +352,20 @@ footer.site-footer a{color:var(--charcoal)}
       if(!watch.open)vid.pause();
     });
     vid.addEventListener('play',function(){stop()});
+    var after=document.getElementById('after');
+    var showAfter=function(){
+      if(!after.firstChild){
+        var last=scenes[scenes.length-1],h='<p class="eyebrow">After you watch</p>';
+        ['.tryit','.deeper'].forEach(function(q){var e=last.querySelector(q);if(e)h+='<p>'+e.innerHTML+'</p>'});
+        var on=document.getElementById('onward'),al=document.getElementById('all');
+        h+='<p><a href="'+on.getAttribute('href')+'">'+on.textContent+'</a>'+(al?' &nbsp;·&nbsp; <a href="'+al.getAttribute('href')+'">'+al.textContent+'</a>':'')+'</p>';
+        after.innerHTML=h;
+        [].forEach.call(after.querySelectorAll('a[href*="#glossary:"]'),function(x){x.setAttribute('href',x.getAttribute('href')+'.v')});
+      }
+      after.hidden=false;
+    };
+    vid.addEventListener('ended',function(){showAfter();if(!document.fullscreenElement)after.scrollIntoView({block:'nearest'})});
+    if(location.hash==='#watched'){watch.open=true;showAfter();try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(function(){watch.scrollIntoView({block:'start'})},80)}
   }
 
   function anim(s,narrated){
