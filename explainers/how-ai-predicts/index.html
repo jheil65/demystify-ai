@@ -91,6 +91,8 @@ h1 .accent{color:var(--coral)}
 .btn{background:var(--charcoal);color:var(--cream);font:700 17px/1.2 "Hanken Grotesk",Arial,sans-serif;padding:15px 26px;border:0;border-radius:0;cursor:pointer}
 .link{background:none;border:0;padding:6px 0;font:500 16px/1.2 "Hanken Grotesk",Arial,sans-serif;color:var(--charcoal);text-decoration:underline;cursor:pointer}
 .link[disabled]{visibility:hidden}
+a.btn{display:inline-block;text-decoration:none}
+a.btn[hidden],a.link[hidden],#gap[hidden]{display:none}
 .bar.nav{position:sticky;bottom:0;background:var(--cream);border-top:2px solid var(--charcoal);padding:12px 0;margin:20px 0 0}
 .scene{margin:0 0 36px}
 .js .scene{display:none;margin:0}
@@ -302,8 +304,11 @@ h1 .accent{color:var(--coral)}
 
 <div class="bar nav">
   <button class="link" id="back" type="button" disabled>Back</button>
-  <span style="flex:1 1 auto"></span>
+  <span style="flex:1 1 auto" id="gap"></span>
   <button class="btn" id="next" type="button">Next: Tokens</button>
+  <a class="link" id="all" href="../" hidden>All explainers</a>
+  <span style="flex:1 1 auto"></span>
+  <a class="btn" id="onward" href="../what-a-prompt-does/" hidden>Next explainer: What a Prompt Really Does</a>
 </div>
 </div>
 
@@ -371,6 +376,8 @@ footer.site-footer a{color:var(--charcoal)}
     i=n;scenes.forEach(function(s,j){s.classList.toggle('on',j===i)});
     count.textContent='Step '+(i+1)+' of '+scenes.length;
     next.textContent=opened?scenes[i].getAttribute('data-next'):'Raise the curtain';
+    var last=opened&&i===scenes.length-1,on=document.getElementById('onward'),al=document.getElementById('all');
+    next.className=last?'link':'btn';on.hidden=!last;if(al)al.hidden=!last;document.getElementById('gap').hidden=last;
     back.disabled=i===0;play(scenes[i],gesture);
     if(gesture)document.getElementById('top').scrollIntoView({block:'start'});
   }
