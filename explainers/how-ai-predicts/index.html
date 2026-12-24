@@ -129,6 +129,9 @@ h1 .accent{color:var(--coral)}
 .curtain{display:none;position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .js .curtain{display:block}
 .stage.first{min-height:250px;padding-top:56px}
+.stage,.stage.first{min-height:400px}
+.stage:not(.first){display:flex;flex-direction:column;justify-content:center}
+@media (min-width:720px){.stage,.stage.first{min-height:360px}}
 .drape{position:absolute;left:0;right:0;top:0;bottom:0;background-color:var(--coral);background-image:repeating-linear-gradient(90deg,transparent 0 20px,var(--charcoal) 20px 22px,transparent 22px 38px,var(--charcoal) 38px 40px,transparent 40px 66px,var(--charcoal) 66px 68px,transparent 68px 80px);transition:transform 1.7s cubic-bezier(.55,0,.2,1)}
 .drape::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:radial-gradient(circle at 50% 0,var(--coral) 17px,transparent 18px) 0 0/36px 18px repeat-x}
 .valance{position:absolute;left:0;right:0;top:0;height:26px;background:var(--charcoal)}
