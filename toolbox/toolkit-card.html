@@ -338,6 +338,7 @@ details.more summary{cursor:pointer;font-weight:700}
 .fb{padding:11px 13px;font-weight:700;border:2px solid var(--charcoal);background:var(--cream-light)}
 .fb.no{border-style:dashed}
 .ideas{display:grid;gap:10px;margin:12px 0}
+.tabnote{margin:8px 0 14px}
 @media (max-width:600px){.screen{grid-template-columns:1fr}.counters{grid-template-columns:1fr}}
 </style>
 </head>
@@ -394,7 +395,7 @@ details.more summary{cursor:pointer;font-weight:700}
     <span class="kicker">How this works</span>
     <h2 id="h-how">Explore, bring something back, share it</h2>
     <div class="big-ideas">
-      <div class="idea"><span class="ico">1️⃣</span><div><b>Explore.</b>Each souvenir has a button that opens part of the site in a new tab. Try things there. Going in order works best the first time.</div></div>
+      <div class="idea"><span class="ico">1️⃣</span><div><b>Explore.</b>Each souvenir has a button that opens part of the site in a new tab. Try things there, then close that tab or switch back to this one. Going in order works best the first time.</div></div>
       <div class="idea"><span class="ico">2️⃣</span><div><b>Come back and fill in the boxes.</b>Short answers in your own words are perfect. There are no wrong answers.</div></div>
       <div class="idea"><span class="ico">3️⃣</span><div><b>Copy your toolkit and post it in OpenLearning.</b>The button at the bottom puts everything together for you.</div></div>
     </div>
@@ -408,6 +409,7 @@ details.more summary{cursor:pointer;font-weight:700}
     <h2 id="h-power">My new power <span class="packed">✓ packed</span></h2>
     <p class="lead">Start here. The AI Toolbox shows six things AI tools can do beyond chatting. Pick one power you have <b>never used before</b>. Try the practice version in the Toolbox, then try it for real in your own AI tool. If your account does not have that button, use the free-account tip on the same page.</p>
     <a class="go" href="./#powers" target="_blank" rel="noopener">Open the AI Toolbox ↗</a>
+    <p class="hint tabnote">Opens in a new tab. When you finish there, close that tab or switch back to this one. Your answers will be waiting.</p>
     <div class="field"><label id="l-power">Which power did you try? Tap one.</label>
       <div class="choices" role="group" aria-labelledby="l-power" data-choice="power">
         <button type="button" class="ch">📎 Read my document</button>
@@ -432,6 +434,7 @@ details.more summary{cursor:pointer;font-weight:700}
     <h2 id="h-tool">My tools <span class="packed">✓ packed</span></h2>
     <p class="lead">You have probably tried a few AI tools by now. Look at "Meet the five" to compare what each one offers, then decide your plan for ENGAGE.</p>
     <a class="go" href="./#five" target="_blank" rel="noopener">Open "Meet the five" ↗</a>
+    <p class="hint tabnote">Opens in a new tab. When you finish there, close that tab or switch back to this one. Your answers will be waiting.</p>
     <div class="field"><label id="l-plan">In ENGAGE, I plan to (tap one):</label>
       <div class="choices" role="group" aria-labelledby="l-plan" data-choice="plan">
         <button type="button" class="ch">Stick with one tool</button>
@@ -453,6 +456,7 @@ details.more summary{cursor:pointer;font-weight:700}
     <p class="lead">Now that you have seen what AI tools can do, teach one how <b>you</b> work. Build one skill for a task you do every week. A skill is a short set of directions that tells AI how you like that task done.</p>
     <div class="why"><b>Why you need it:</b> you will use this skill in Module 3, and it could become a major part of your capstone project.</div>
     <a class="go" href="skill-builder.html" target="_blank" rel="noopener">Open the Skill Builder ↗</a>
+    <p class="hint tabnote">Opens in a new tab. When you finish there, close that tab or switch back to this one. Your answers will be waiting.</p>
     <div class="field"><label for="skillTask">What weekly task is your skill for?</label>
       <input id="skillTask" data-k="skillTask" type="text" maxlength="200" autocomplete="off"></div>
     <div class="field"><label for="skillText">Paste your finished skill here</label>
@@ -467,6 +471,7 @@ details.more summary{cursor:pointer;font-weight:700}
     <h2 id="h-portable">My Portable AI <span class="packed">✓ packed</span></h2>
     <p class="lead">Portable AI templates do the job of paid features in any free account. They are worth knowing even if you have a paid plan, because someone you work with does not. On the Learn AI page, tap the <b>Portable AI</b> tab, pick one template, and try it in your AI tool.</p>
     <a class="go" href="../learn.html#portable" target="_blank" rel="noopener">Open the Learn AI page ↗</a>
+    <p class="hint tabnote">Opens in a new tab. When you finish there, close that tab or switch back to this one. Your answers will be waiting.</p>
     <div class="field"><label id="l-tpl">Which template did you try? Tap one.</label>
       <div class="choices" role="group" aria-labelledby="l-tpl" data-choice="tpl">
         <button type="button" class="ch">🧑‍🍳 Build Your Own Assistant</button>
@@ -489,7 +494,9 @@ details.more summary{cursor:pointer;font-weight:700}
     <h2 id="h-surprise">My surprise <span class="packed">✓ packed</span></h2>
     <p class="lead">Spend five minutes anywhere else on the site. Play a Playground game, open a podcast or video, read an article, or visit "Where did my custom bot go?" Follow whatever catches your eye.</p>
     <a class="go" href="../" target="_blank" rel="noopener">Explore the site ↗</a>
+    <p class="hint tabnote">Opens in a new tab. When you finish there, close that tab or switch back to this one. Your answers will be waiting.</p>
     <a class="go" href="../playground/" target="_blank" rel="noopener" style="background:var(--pink)">AI Playground ↗</a>
+    <p class="hint tabnote">Opens in a new tab. When you finish there, close that tab or switch back to this one. Your answers will be waiting.</p>
     <div class="field"><label for="surWhat">What did you explore, and what surprised you or changed how you think about AI?</label>
       <textarea id="surWhat" data-k="surWhat"></textarea></div>
     <div class="field"><label for="surUse">How might you use it in your own work, or with the people you teach or serve?</label>

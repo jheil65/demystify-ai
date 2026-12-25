@@ -280,6 +280,9 @@ footer.site-footer p + p{margin-top:6px}
     datax:    {title:'Where AI Learned What It Knows', where:'Explainer, narrated', mins:'About 3 minutes', link:{url:'../explainers/training-data/'},
                before:'Trust also depends on who the AI learned from. Watch for who is in its training text and who is not. Turn your sound on and raise the curtain.',
                after:'Who in your community would a typical answer leave out?'},
+    samex:    {title:'Why the Same Question Gets Different Answers', where:'Explainer, narrated', mins:'About 3 minutes', link:{url:'../explainers/same-question/'},
+               before:'You have built a stronger prompt. Now see why the same prompt can still give you a different answer each time, and how to use that. Turn your sound on and raise the curtain.',
+               after:'When will you ask again for more ideas, and when will you pin the answer down?'},
     aiorhuman:{title:'AI or Human?', where:'AI Playground game', mins:'About 5 minutes', link:{pg:'ai-or-human.html'},
                before:'Look for the clues that a message came from a machine. Trust your ear. You know more than you think.',
                after:'Which clue gave the AI away most often?'},
@@ -340,7 +343,7 @@ footer.site-footer p + p{margin-top:6px}
   var TRAILS = {
     see:    {name:'See what AI really is', tiers:[['finish'],['predict','aiorhuman','llmbox'],['tries','wouldyou']],
              says:'You are about to see behind the curtain. I will go first at every stop, then you try.'},
-    better: {name:'Get better results from AI', tiers:[['audiences'],['promptx','prompt'],['lab','skill','portable']],
+    better: {name:'Get better results from AI', tiers:[['audiences'],['promptx','prompt'],['samex','lab','skill','portable']],
              says:'You already have the habit. Now we sharpen it. Try each stop your way first, then compare.'},
     trust:  {name:'Know when to trust it', tiers:[['mistake'],['mistakex','evaluator'],['datax','missing','hitl','haih']],
              says:'AI sounds sure even when it is wrong. At every stop, your job is to catch what it missed.'},
