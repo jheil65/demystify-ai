@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pack Your Toolkit · Demystifying AI for All</title>
+<meta name="description" content="Go past the chat box. Explore Demystifying AI for All and bring back five souvenirs, each one something you made or decided about your own AI use. No login. Your answers stay on your device.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{
+  /* demystify-site-style tokens */
+  --cream:#EFE3CC;--cream-light:#F7EEDD;--charcoal:#26262A;--coral:#E8452C;--red-text:#B5321E;--coral-light:#F0705A;
+  --display:'Zilla Slab',Georgia,serif;--body:'Hanken Grotesk',Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);background:var(--cream);color:var(--charcoal);font-size:16px;line-height:1.5;min-height:100vh}
+a{color:var(--charcoal)}
+button{font-family:var(--body)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--charcoal);outline-offset:3px}
+.cta a:focus-visible,.yourjob a:focus-visible{outline-color:var(--cream)}
+.wrap{max-width:800px;margin:0 auto;padding:0 20px}
+.hidden{display:none!important}
+
+/* site nav */
+.site-nav{padding:28px 56px 0}
+.site-nav-inner{max-width:1168px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;border-bottom:2px solid var(--charcoal);padding-bottom:12px}
+.wordmark{font-family:var(--display);font-weight:700;font-size:24px;text-decoration:none;padding:10px 0}
+.site-nav-links{display:flex;flex-wrap:wrap;gap:0 28px}
+.site-nav-links a{font-weight:500;font-size:16px;text-decoration:none;padding:12px 0}
+.site-nav a:hover{text-decoration:underline}
+.site-nav-links a[aria-current="page"]{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+
+/* page header */
+.intro{padding:36px 0 32px}
+.tag{display:block;font-weight:700;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--red-text);margin-bottom:14px}
+.intro h1{font-family:var(--display);font-weight:700;font-size:clamp(2.5rem,7vw,4rem);line-height:1;letter-spacing:-.01em;text-wrap:balance;margin-bottom:18px}
+.intro h1 span{color:var(--coral)}
+.intro p{font-size:clamp(1.0625rem,2.2vw,1.25rem);max-width:34em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{border:2px solid var(--charcoal);padding:5px 12px;font-size:16px;font-weight:500}
+.setnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.setnav a{font-weight:700;font-size:16px;border:2px solid var(--charcoal);background:var(--cream-light);padding:9px 14px;text-decoration:none}
+.setnav a:hover{text-decoration:underline}
+.setnav a[aria-current="page"]{background:var(--charcoal);color:var(--cream)}
+
+/* cards */
+.card{background:var(--cream-light);border:2px solid var(--charcoal);padding:28px;margin:0 0 24px;scroll-margin-top:12px}
+.kicker{display:block;font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--red-text);margin-bottom:8px}
+.card h2{font-family:var(--display);font-weight:700;font-size:clamp(1.75rem,4.5vw,2.25rem);line-height:1.1;margin:0 0 10px;text-wrap:balance}
+.card h3{font-family:var(--display);font-weight:700;font-size:1.375rem;line-height:1.15;margin:0 0 8px}
+.card h4{font-weight:700;font-size:16px}
+.lead{margin-bottom:16px}
+.small{font-size:16px}
+
+.btn{font-family:var(--body);font-weight:700;font-size:17px;border:2px solid var(--charcoal);border-radius:0;padding:13px 24px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{text-decoration:underline}
+.btn-main,.btn-alt{background:var(--charcoal);color:var(--cream)}
+.btn-soft{background:var(--cream-light);color:var(--charcoal)}
+.btn[disabled]{opacity:.5;cursor:default;text-decoration:none}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+
+/* power picker */
+.needs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.need{position:relative;text-align:left;font-family:var(--body);background:var(--cream);border:2px solid var(--charcoal);border-radius:0;padding:14px;cursor:pointer;color:var(--charcoal);display:block}
+.need:hover b{text-decoration:underline}
+.need .e{display:none}
+.need b{display:block;font-family:var(--display);font-weight:700;font-size:20px;line-height:1.15}
+.need span.s{display:block;font-size:16px;margin-top:4px;line-height:1.35}
+.need[aria-pressed="true"]{background:var(--charcoal);color:var(--cream)}
+.need.done{padding-bottom:40px}
+.need.done::after{content:'\2713  tried';position:absolute;bottom:10px;left:14px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.meter{display:flex;align-items:center;gap:12px;margin:16px 0 0;font-weight:700;font-size:16px}
+.meter .track{flex:1;height:12px;background:var(--cream);border:2px solid var(--charcoal);overflow:hidden}
+.meter .fill{display:block;height:100%;width:0;background:var(--charcoal);transition:width .4s}
+.alldone{margin-top:16px;background:var(--cream);border:2px solid var(--charcoal);padding:16px 18px}
+
+/* power panel */
+.plain{background:var(--cream);padding:14px 16px;margin-bottom:16px}
+.try{border:2px dashed var(--charcoal);padding:18px;margin-bottom:16px}
+.try > .lab{font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--red-text);margin-bottom:10px;display:block}
+.sim-note{font-size:16px;margin-top:12px}
+.lesson{margin-top:14px;background:var(--cream);border:2px solid var(--charcoal);padding:14px 16px}
+.caution{margin-top:14px;background:var(--cream);border:2px solid var(--coral);padding:14px 16px}
+.yourjob{background:var(--charcoal);color:var(--cream);padding:16px 18px;margin-bottom:14px}
+.yourjob a{color:var(--cream)}
+.freetip{background:var(--cream);border:2px dashed var(--charcoal);padding:14px 16px;margin-bottom:14px}
+.freetip code{display:block;background:var(--cream-light);border:2px solid var(--charcoal);padding:10px 12px;margin-top:10px;font-family:var(--mono);font-size:15px;white-space:pre-wrap}
+.names{display:grid;gap:6px;margin-top:10px}
+.nrow{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:start;background:var(--cream);padding:10px 12px;font-size:16px}
+.badge{display:inline-block;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--charcoal);padding:1px 7px;margin-left:4px;vertical-align:middle;white-space:nowrap}
+.b-free{background:var(--charcoal);color:var(--cream)}
+.b-paid{background:var(--cream-light);color:var(--charcoal)}
+.b-check{background:var(--cream-light);color:var(--charcoal);border-style:dashed}
+.b-no{background:none;color:var(--charcoal);border-color:transparent;text-decoration:line-through}
+
+/* shared sim bits */
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.o,.pick,.m{font-family:var(--body);font-weight:700;font-size:16px;padding:11px 14px;border-radius:0;border:2px solid var(--charcoal);background:var(--cream-light);color:var(--charcoal);cursor:pointer;text-align:left}
+.o:hover,.pick:hover,.m:hover{text-decoration:underline}
+.o[aria-pressed="true"],.o.on,.pick[aria-pressed="true"]{background:var(--charcoal);color:var(--cream)}
+.o[disabled]{opacity:.5;cursor:default;text-decoration:none}
+.bubble{padding:12px 14px;margin:8px 0;max-width:92%}
+.bubble.me{background:var(--charcoal);color:var(--cream);margin-left:auto}
+.bubble.ai{background:var(--cream);border:2px solid var(--charcoal)}
+.bubble small{display:block;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.doc{background:var(--cream);border:2px solid var(--charcoal);padding:14px;font-size:16px;margin-bottom:10px}
+.doc h4{margin-bottom:6px}
+.doc span.hit{background:var(--coral-light);padding:0 2px}
+.scene{height:150px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:54px;border:2px solid var(--charcoal);position:relative;overflow:hidden;background:var(--cream)}
+.scene .words{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-weight:700;font-size:16px}
+.scene.photo{background:var(--cream-light)}
+.scene.cartoon{background:var(--coral);border-width:4px}
+.scene.paint{background-color:var(--cream);background-image:radial-gradient(#26262A 16%,transparent 18%);background-size:12px 12px}
+.scene.paint .words{background:var(--cream)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.two > div{background:var(--cream);padding:12px 14px;font-size:16px}
+.two h4{margin-bottom:4px}
+.two ul{padding-left:18px}
+.grp{font-weight:700;font-size:16px;margin-top:10px}
+.prompt,.think{background:var(--charcoal);color:var(--cream);padding:12px 14px;font-family:var(--mono);font-size:15px;margin:10px 0 0;white-space:pre-wrap}
+.think{margin:8px 0;white-space:normal}
+.think div{margin:3px 0}
+.think .fix{color:var(--coral-light)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.preview{border:2px solid var(--charcoal);padding:14px;background:var(--cream);min-height:170px}
+.preview .ptitle{font-family:var(--display);font-weight:700;transition:font-size .2s}
+.preview .pq{background:var(--cream-light);padding:8px 10px;margin-top:8px;font-size:16px}
+.preview .pbtn{display:inline-block;margin-top:10px;padding:6px 16px;color:#fff;font-weight:700;font-size:15px}
+.preview .ptimer{float:right;font-weight:700;font-size:14px;background:var(--charcoal);color:var(--cream);padding:2px 10px}
+.log{display:grid;gap:6px;margin-top:10px}
+.log div{background:var(--cream);border:2px solid var(--charcoal);padding:10px 12px;font-size:16px}
+.log div.flag{border-color:var(--coral)}
+
+/* meet the five */
+.picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:16px}
+.pick{text-align:center;padding:12px 8px}
+.who{font-size:16px;margin-bottom:10px}
+.facts{display:grid;gap:8px;margin:12px 0}
+.fact{background:var(--cream);padding:12px 14px;font-size:16px}
+.fact .ico,.idea .ico{display:none}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px;font-size:15px}
+
+/* match game */
+.progress{display:flex;gap:6px;margin-bottom:16px}
+.progress span{flex:1;height:8px;background:var(--cream);border:2px solid var(--charcoal)}
+.progress span.done{background:var(--charcoal)}
+.progress span.now{background:var(--coral);border-color:var(--coral)}
+.q{font-family:var(--display);font-weight:700;font-size:1.375rem;line-height:1.25;background:var(--cream);padding:16px 18px;margin-bottom:14px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.m{padding:12px 12px}
+.m[disabled]{cursor:default;text-decoration:none}
+.m.right{background:var(--charcoal);color:var(--cream)}
+.m.picked{border-color:var(--coral);background:var(--cream)}
+
+.big-ideas{display:grid;gap:0;margin:16px 0}
+.idea{border-top:2px solid var(--charcoal);padding:14px 0}
+.idea b{display:block;font-family:var(--display);font-weight:700;font-size:1.25rem;line-height:1.2;margin-bottom:4px}
+.talk{background:var(--cream);border:2px solid var(--charcoal);padding:18px;margin-top:8px}
+.cta{background:var(--charcoal);color:var(--cream);padding:22px;margin-top:18px}
+.cta p{margin-bottom:14px}
+.cta .btn{border-color:var(--cream)}
+.cta .btn-main{background:var(--cream);color:var(--charcoal)}
+.cta .btn-soft{background:none;color:var(--cream)}
+.sources{font-size:16px;margin:0 0 36px}
+.sources summary{cursor:pointer;font-weight:700;padding:6px 0}
+.sources ul{padding-left:20px;margin-top:8px}
+.sources li{margin-bottom:6px}
+.sources p{margin-top:8px}
+.checked{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.06em;border:2px solid var(--charcoal);padding:2px 8px;margin-left:6px}
+footer{max-width:800px;margin:0 auto;padding:20px 20px 40px;font-size:16px}
+footer::before{content:'';display:block;border-top:2px solid var(--charcoal);margin-bottom:18px}
+footer a{color:var(--charcoal)}
+@media (max-width:600px){
+  .site-nav{padding:16px 20px 0}
+  .site-nav-links{gap:0 20px}
+  .intro{padding:26px 0 26px}
+  .card{padding:20px 18px}
+  .split,.two{grid-template-columns:1fr}
+  .nrow{grid-template-columns:84px 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---- shared across the Toolbox family ---- */
+:root{
+  /* older color names still referenced by inline styles; all map to the palette */
+  --navy:var(--charcoal);--ink:var(--charcoal);--pink:var(--charcoal);--purple:var(--charcoal);--teal:var(--charcoal);
+  --blue:var(--charcoal);--green:var(--charcoal);--orange:var(--coral);--yellow:var(--cream);--light:var(--cream);
+  --white:var(--cream-light);--border:var(--charcoal);--muted:var(--charcoal);--brand:var(--charcoal);--brand2:var(--charcoal);
+  --line:var(--charcoal);--soft:var(--cream);--head:var(--body);
+}
+h1,h2,h3,.hd{font-family:var(--display)}
+.hd{font-weight:700}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.steps a{font-weight:700;font-size:16px;border:2px solid var(--charcoal);background:var(--cream-light);padding:8px 12px;text-decoration:none}
+.steps a:hover{text-decoration:underline}
+.ask{font-weight:700;margin:16px 0 10px}
+.seg{display:inline-flex;border:2px solid var(--charcoal);margin:16px 0 12px}
+.seg button{font-weight:700;font-size:16px;border:none;background:var(--cream-light);padding:10px 22px;cursor:pointer;color:var(--charcoal)}
+.seg button[aria-pressed="true"]{background:var(--charcoal);color:var(--cream)}
+.nametag{border:2px solid var(--charcoal)}
+.nametag .top{background:var(--charcoal);color:var(--cream);text-align:center;padding:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:13px}
+.nametag.then .top{background:var(--cream);color:var(--charcoal);border-bottom:2px solid var(--charcoal)}
+.nametag .body{padding:20px;text-align:center;background:var(--cream-light)}
+.nametag .name{font-family:var(--display);font-weight:700;font-size:clamp(1.75rem,6vw,2.5rem);line-height:1.1}
+.nametag.then .name{text-decoration:line-through;text-decoration-color:var(--coral);text-decoration-thickness:3px}
+.nametag.then .name.kept{text-decoration:none}
+.nametag .what{margin-top:10px;text-align:left}
+.task{background:var(--cream);border:2px dashed var(--charcoal);padding:12px 14px;margin-bottom:8px}
+.counters{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.counter{background:var(--cream);padding:12px 10px;text-align:center}
+.counter .n{font-family:var(--display);font-weight:700;font-size:1.875rem;line-height:1}
+.counter .l{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:6px}
+.walk{display:grid;gap:8px}
+.wstep{background:var(--cream);border:2px solid var(--charcoal);padding:13px 14px}
+.wstep .ico{display:none}
+.wstep b{display:block}
+.wstep.you{background:var(--charcoal);color:var(--cream)}
+.wstep small{display:inline-block;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.opt,.ch,.pl,.qo{font-family:var(--body);font-weight:700;font-size:16px;padding:12px 14px;border-radius:0;border:2px solid var(--charcoal);background:var(--cream-light);color:var(--charcoal);cursor:pointer;text-align:left}
+.opt:hover,.ch:hover,.pl:hover,.qo:hover{text-decoration:underline}
+.opt[disabled]{cursor:default;text-decoration:none}
+.opt.right,.qo.right,.ch[aria-pressed="true"],.pl[aria-pressed="true"]{background:var(--charcoal);color:var(--cream)}
+.opt.picked{border-color:var(--coral);background:var(--cream)}
+.tablewrap{overflow-x:auto;border:2px solid var(--charcoal);margin-top:16px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:16px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--charcoal);vertical-align:top}
+thead th{background:var(--charcoal);color:var(--cream);font-weight:700;font-size:14px;letter-spacing:.04em}
+tbody th{font-weight:700;background:var(--cream)}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:none}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;margin-bottom:4px}
+.field .hint{font-size:15px;margin-bottom:6px}
+.field input,.field textarea{width:100%;font-family:var(--body);font-size:16px;color:var(--charcoal);border:2px solid var(--charcoal);border-radius:0;padding:11px 13px;background:var(--cream)}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:3px solid var(--charcoal);outline-offset:2px}
+.out{margin-top:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font-weight:700;font-size:15px;border:2px solid var(--charcoal);border-bottom:none;background:var(--cream-light);color:var(--charcoal);border-radius:0;padding:9px 14px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--charcoal);color:var(--cream)}
+pre{background:var(--charcoal);color:var(--cream);border-radius:0;padding:16px;font-family:var(--mono);font-size:15px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.where,.note{font-size:16px;margin-top:8px}
+
+/* ---- Pack Your Toolkit ---- */
+.sv{position:relative}
+.sv .num{display:none}
+.sv .packed{display:none;font-family:var(--body);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border:2px solid var(--charcoal);padding:2px 8px;margin-left:8px;vertical-align:middle}
+.sv.done .packed{display:inline-block}
+.go{display:inline-block;margin:2px 0 16px;font-weight:700;font-size:16px;background:var(--charcoal);color:var(--cream);text-decoration:none;padding:11px 18px}
+.go:hover{text-decoration:underline}
+.why,.plainbox{background:var(--cream);border:2px solid var(--charcoal);padding:13px 16px;margin-bottom:16px}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.choices.needs{display:flex;outline:3px dashed var(--coral);outline-offset:6px}
+.bar{position:sticky;top:0;z-index:5;background:var(--charcoal);color:var(--cream);padding:10px 0}
+.bar .wrap{display:flex;align-items:center;gap:12px;font-weight:700;font-size:16px}
+.bar .track{flex:1;height:10px;background:rgba(239,227,204,.25);overflow:hidden}
+.bar .fill{display:block;height:100%;width:0;background:var(--cream);transition:width .4s}
+.bar a{color:var(--cream);white-space:nowrap}
+.privacy{background:var(--charcoal);color:var(--cream);padding:13px 16px;margin-bottom:16px}
+.need-note{background:var(--cream);border:2px solid var(--coral);padding:10px 14px;font-weight:700;margin-top:6px}
+.todo{margin:0 0 14px 20px}
+.todo li{margin-bottom:4px}
+.todo a{font-weight:700}
+.map{display:grid;gap:8px;margin-top:10px}
+.stop{display:block;background:var(--cream);border:2px solid var(--charcoal);padding:12px 14px;text-decoration:none;color:var(--charcoal)}
+.stop:hover b{text-decoration:underline}
+.stop .e{display:none}
+.stop b{display:block;font-family:var(--display);font-weight:700;font-size:1.25rem;line-height:1.2;margin-bottom:2px}
+.stop em{font-style:normal;font-weight:700}
+
+/* ---- Gemini Notebook Field Guide ---- */
+.tipbox{background:var(--cream);border:2px dashed var(--charcoal);padding:13px 16px}
+.job{background:var(--charcoal);color:var(--cream);padding:14px 16px}
+.pick3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:16px}
+.pk,.pr{text-align:left;font-family:var(--body);font-size:16px;background:var(--cream);border:2px solid var(--charcoal);border-radius:0;padding:13px 14px;cursor:pointer;color:var(--charcoal)}
+.pk:hover b,.pr:hover u{text-decoration:underline}
+.pk small,.pr small{display:block;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--red-text);margin-bottom:4px}
+.pk b{display:block;font-family:var(--display);font-weight:700;font-size:20px;line-height:1.15;margin:2px 0}
+.pk span{display:block;line-height:1.35}
+.pk[aria-pressed="true"]{background:var(--charcoal);color:var(--cream)}
+.pk[aria-pressed="true"] small{color:var(--coral-light)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.asked{background:var(--charcoal);color:var(--cream);padding:16px 18px;margin-bottom:16px}
+.asked small{display:block;font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--coral-light);margin-bottom:4px}
+.asked p{font-family:var(--display);font-weight:700;font-size:1.375rem;line-height:1.25}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+.side{padding:16px;border:2px solid var(--charcoal);background:var(--cream)}
+.side.gen{border-style:dashed}
+.side .who{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center;margin-bottom:10px}
+.tagp{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--charcoal);padding:3px 10px}
+.nb .tagp{background:var(--charcoal);color:var(--cream)}
+.side .meta{font-weight:700;font-size:14px}
+.ans{background:var(--cream-light);padding:13px 14px;border:2px solid var(--charcoal)}
+.cite{font-family:var(--body);font-weight:700;font-size:13px;background:var(--charcoal);color:var(--cream);border:2px solid var(--charcoal);border-radius:0;padding:1px 8px;margin:0 2px;cursor:pointer;vertical-align:baseline}
+.cite:hover,.cite[aria-pressed="true"]{background:var(--cream-light);color:var(--charcoal)}
+.risk{margin-top:10px;background:var(--cream);border:2px solid var(--coral);padding:11px 14px}
+.risk b{display:block}
+.proof{margin-top:10px;background:var(--cream);border:2px solid var(--charcoal);padding:12px 14px}
+.proof .src{font-weight:700;display:block;margin-bottom:6px}
+.proof .quote{background:var(--cream-light);padding:10px 12px;font-style:italic;border:2px solid var(--charcoal)}
+details.more{background:var(--cream);border:2px solid var(--charcoal);padding:14px 16px;margin-top:16px}
+details.more summary{cursor:pointer;font-weight:700}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}
+.cmp div{background:var(--cream-light);border:2px solid var(--charcoal);padding:12px}
+.cmp b{display:block;font-family:var(--display);font-weight:700;font-size:1.25rem;line-height:1.2}
+.cmp em{font-style:normal;display:inline-block;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--charcoal);padding:1px 7px;margin-bottom:6px}
+.cmp .free em{background:var(--charcoal);color:var(--cream)}
+.screen{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px;background:var(--charcoal);padding:10px;margin-bottom:16px}
+.pane{font-family:var(--body);text-align:left;background:var(--cream-light);border:4px solid var(--cream-light);border-radius:0;padding:12px 10px;cursor:pointer;color:var(--charcoal);min-height:118px}
+.pane small{display:block;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.pane b{display:block;font-family:var(--display);font-weight:700;font-size:18px;line-height:1.15;margin:4px 0}
+.pane span{display:none}
+.pane[aria-pressed="true"]{border-color:var(--coral);background:var(--cream)}
+.pinfo{background:var(--cream);padding:16px 18px}
+.pinfo ul{list-style:none;display:grid;gap:8px;margin-top:10px}
+.pinfo li{background:var(--cream-light);border:2px solid var(--charcoal);padding:11px 13px}
+.grid6{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-bottom:16px}
+.fmt{background:var(--cream);padding:13px 14px}
+.fmt b{display:block;font-family:var(--display);font-weight:700;font-size:1.25rem;line-height:1.2;margin-bottom:2px}
+.bundle{background:var(--cream);border:2px solid var(--charcoal);padding:16px;margin-bottom:16px}
+.bundle .out{background:var(--cream-light);padding:14px;margin-top:12px;border:2px solid var(--charcoal)}
+.bundle ol{padding-left:22px;margin:8px 0;display:grid;gap:5px}
+.result{padding:16px;margin-top:12px;border:2px solid var(--charcoal);background:var(--cream)}
+.result.good{border-width:4px}
+.prompts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px}
+.pr i{display:block}
+.pr u{display:inline-block;margin-top:8px;font-weight:700;text-decoration:underline}
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.qc{background:var(--cream);padding:16px}
+.qc p{font-family:var(--display);font-weight:700;font-size:1.25rem;margin:4px 0 12px;line-height:1.25}
+.qo{display:block;width:100%;font-weight:500;margin-bottom:8px}
+.qo.tried{border-style:dashed;background:var(--cream)}
+.fb{padding:11px 13px;font-weight:700;border:2px solid var(--charcoal);background:var(--cream-light)}
+.fb.no{border-style:dashed}
+.ideas{display:grid;gap:10px;margin:12px 0}
+@media (max-width:600px){.screen{grid-template-columns:1fr}.counters{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Site">
+  <div class="site-nav-inner">
+    <a class="wordmark" href="../" target="_blank" rel="noopener">Demystifying AI</a>
+    <div class="site-nav-links">
+      <a href="./" target="_blank" rel="noopener">The AI Toolbox ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header class="intro"><div class="wrap">
+  <span class="tag">Go deeper · Start here</span>
+  <h1>Pack your <span>toolkit</span>. </h1>
+  <p>Ready to go past the chat box? Take a walk through Demystifying AI for All and bring back five souvenirs. Each one is something you made or decided about how you will use AI in your own work.</p>
+  <div class="chips">
+    <span class="chip">About 30 to 40 minutes</span>
+    <span class="chip">Start with the tour</span>
+    <span class="chip">Take breaks. Your answers wait for you.</span>
+    <span class="chip">No login</span>
+  </div>
+</div></header>
+
+<div class="bar" aria-live="polite"><div class="wrap">
+  <span id="barText">0 of 5 packed</span>
+  <span class="track"><span class="fill" id="barFill"></span></span>
+  <a href="#finish">Finish ↓</a>
+</div></div>
+
+<main class="wrap" style="padding-top:34px">
+
+  <section class="card" id="tour" style="--c:var(--teal)" aria-labelledby="h-tour">
+    <span class="kicker">Before you pack · a two-minute tour</span>
+    <h2 id="h-tour">First time here? Welcome.</h2>
+    <p class="lead">Demystifying AI for All is free and independently developed. If this is your first visit, that is completely fine. There is no login, and you can come back any time.</p>
+
+    <div class="plainbox"><b>The big idea: there is more under the hood.</b> Most of us start by using AI as a chat box: type a question, read the answer. The same tools can also read your documents, make pictures, build small apps, research a question with sources, tutor you, and slow down to think. We call these <b>powers</b>. Each AI tool gives them a different name, but the jobs are the same. This activity makes sure you have tried the powers yourself, on more than one tool if you can.</div>
+
+    <h3>What is on the site</h3>
+    <div class="map">
+      <a class="stop" href="./" target="_blank" rel="noopener"><span class="e" aria-hidden="true"></span><span><b>The AI Toolbox ↗</b>Try six powers hands-on, then compare five tools: Gemini, ChatGPT, Copilot, Claude, and DeepSeek. <em>You will spend the most time here.</em></span></a>
+      <a class="stop" href="skill-builder.html" target="_blank" rel="noopener"><span class="e" aria-hidden="true"></span><span><b>Skill Builder ↗</b>Write your directions once so AI does a task your way every time.</span></a>
+      <a class="stop" href="../learn.html#prompts" target="_blank" rel="noopener"><span class="e" aria-hidden="true"></span><span><b>Prompt library and Portable AI ↗</b>The Learn AI page. Ready-to-copy prompts sorted by purpose, plus Portable AI templates that work in any free account.</span></a>
+      <a class="stop" href="../playground/" target="_blank" rel="noopener"><span class="e" aria-hidden="true"></span><span><b>AI Playground ↗</b>Short games that show how AI works on the inside.</span></a>
+      <a class="stop" href="../learn.html#ailiteracy" target="_blank" rel="noopener"><span class="e" aria-hidden="true"></span><span><b>Keep learning ↗</b>On the Learn AI page: AI Literacy, a Glossary, Podcasts and YouTube, and Human-Centered AI.</span></a>
+    </div>
+    <p class="note">You do not need to visit all of these now. The five souvenirs below walk you through them one at a time, starting with the Toolbox.</p>
+  </section>
+
+  <section class="card" style="--c:var(--navy)" aria-labelledby="h-how">
+    <span class="kicker">How this works</span>
+    <h2 id="h-how">Explore, bring something back, share it</h2>
+    <div class="big-ideas">
+      <div class="idea"><span class="ico">1️⃣</span><div><b>Explore.</b>Each souvenir has a button that opens part of the site in a new tab. Try things there. Going in order works best the first time.</div></div>
+      <div class="idea"><span class="ico">2️⃣</span><div><b>Come back and fill in the boxes.</b>Short answers in your own words are perfect. There are no wrong answers.</div></div>
+      <div class="idea"><span class="ico">3️⃣</span><div><b>Copy your toolkit and keep it.</b>The button at the bottom puts everything together for you.</div></div>
+    </div>
+    <p class="note">Your answers are kept on this device only, so you can close the page and return later. Nothing is sent to us.</p>
+  </section>
+
+  <!-- 1 -->
+  <section class="card sv" id="sv-power" style="--c:var(--pink)" aria-labelledby="h-power">
+    <span class="num" aria-hidden="true"></span>
+    <span class="kicker">Souvenir 1 of 5</span>
+    <h2 id="h-power">My new power <span class="packed">✓ packed</span></h2>
+    <p class="lead">Start here. The AI Toolbox shows six things AI tools can do beyond chatting. Pick one power you have <b>never used before</b>. Try the practice version in the Toolbox, then try it for real in your own AI tool. If your account does not have that button, use the free-account tip on the same page.</p>
+    <a class="go" href="./#powers" target="_blank" rel="noopener">Open the AI Toolbox ↗</a>
+    <div class="field"><label id="l-power">Which power did you try? Tap one.</label>
+      <div class="choices" role="group" aria-labelledby="l-power" data-choice="power">
+        <button type="button" class="ch">📎 Read my document</button>
+        <button type="button" class="ch">🎨 Make a picture</button>
+        <button type="button" class="ch">🧱 Build something with me</button>
+        <button type="button" class="ch">🔎 Research a big question</button>
+        <button type="button" class="ch">🎓 Help me learn it</button>
+        <button type="button" class="ch">🧠 Think harder</button>
+      </div></div>
+    <div class="field"><label for="powerReal">What happened when you tried it for real?</label>
+      <p class="hint">What did you ask for, and what did you get?</p>
+      <textarea id="powerReal" data-k="powerReal"></textarea></div>
+    <div class="field"><label for="powerJob">What was your job as the human?</label>
+      <p class="hint">What did you have to check, decide, or fix yourself?</p>
+      <textarea id="powerJob" data-k="powerJob"></textarea></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="card sv" id="sv-tool" style="--c:var(--purple)" aria-labelledby="h-tool">
+    <span class="num" aria-hidden="true"></span>
+    <span class="kicker">Souvenir 2 of 5</span>
+    <h2 id="h-tool">My tools <span class="packed">✓ packed</span></h2>
+    <p class="lead">You have probably tried a few AI tools by now. Look at "Meet the five" to compare what each one offers, then decide your plan.</p>
+    <a class="go" href="./#five" target="_blank" rel="noopener">Open "Meet the five" ↗</a>
+    <div class="field"><label id="l-plan">From here on, I plan to (tap one):</label>
+      <div class="choices" role="group" aria-labelledby="l-plan" data-choice="plan">
+        <button type="button" class="ch">Stick with one tool</button>
+        <button type="button" class="ch">Use more than one</button>
+        <button type="button" class="ch">I am still deciding</button>
+      </div></div>
+    <div class="field"><label for="toolWhich">Which tool or tools?</label>
+      <input id="toolWhich" data-k="toolWhich" type="text" maxlength="200" autocomplete="off"></div>
+    <div class="field"><label for="toolWhy">Why is that the right plan for you?</label>
+      <p class="hint">Think about what you can access, what your workplace allows, and what each tool does well.</p>
+      <textarea id="toolWhy" data-k="toolWhy"></textarea></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="card sv" id="sv-skill" style="--c:var(--green)" aria-labelledby="h-skill">
+    <span class="num" aria-hidden="true"></span>
+    <span class="kicker">Souvenir 3 of 5</span>
+    <h2 id="h-skill">My skill <span class="packed">✓ packed</span></h2>
+    <p class="lead">Now that you have seen what AI tools can do, teach one how <b>you</b> work. Build one skill for a task you do every week. A skill is a short set of directions that tells AI how you like that task done.</p>
+    <div class="why"><b>Why you need it:</b> you will use this skill in Module 3, and it could become a major part of your capstone project.</div>
+    <a class="go" href="skill-builder.html" target="_blank" rel="noopener">Open the Skill Builder ↗</a>
+    <div class="field"><label for="skillTask">What weekly task is your skill for?</label>
+      <input id="skillTask" data-k="skillTask" type="text" maxlength="200" autocomplete="off"></div>
+    <div class="field"><label for="skillText">Paste your finished skill here</label>
+      <p class="hint">In the Skill Builder, tap Copy. Then come back and paste.</p>
+      <textarea id="skillText" data-k="skillText" style="min-height:140px"></textarea></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="card sv" id="sv-portable" style="--c:var(--blue)" aria-labelledby="h-portable">
+    <span class="num" aria-hidden="true"></span>
+    <span class="kicker">Souvenir 4 of 5</span>
+    <h2 id="h-portable">My Portable AI <span class="packed">✓ packed</span></h2>
+    <p class="lead">Portable AI templates do the job of paid features in any free account. They are worth knowing even if you have a paid plan, because someone you work with does not. On the Learn AI page, tap the <b>Portable AI</b> tab, pick one template, and try it in your AI tool.</p>
+    <a class="go" href="../learn.html#portable" target="_blank" rel="noopener">Open the Learn AI page ↗</a>
+    <div class="field"><label id="l-tpl">Which template did you try? Tap one.</label>
+      <div class="choices" role="group" aria-labelledby="l-tpl" data-choice="tpl">
+        <button type="button" class="ch">🧑‍🍳 Build Your Own Assistant</button>
+        <button type="button" class="ch">📚 Knowledge Pack</button>
+        <button type="button" class="ch">🧾 AI Operating Procedure</button>
+        <button type="button" class="ch">🚀 Project Starter</button>
+      </div></div>
+    <div class="field"><label for="portUse">What did you use it for, and how did it go?</label>
+      <p class="hint">Two or three sentences in your own words is plenty. No need to paste the AI's full answer.</p>
+      <textarea id="portUse" data-k="portUse"></textarea></div>
+    <div class="field"><label for="portShare">Who could you share it with, and why would it help them?</label>
+      <p class="hint">Describe the person by role, not by name. Example: a co-teacher who only has a free account.</p>
+      <textarea id="portShare" data-k="portShare"></textarea></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="card sv" id="sv-surprise" style="--c:var(--orange)" aria-labelledby="h-surprise">
+    <span class="num" aria-hidden="true"></span>
+    <span class="kicker">Souvenir 5 of 5</span>
+    <h2 id="h-surprise">My surprise <span class="packed">✓ packed</span></h2>
+    <p class="lead">Spend five minutes anywhere else on the site. Play a Playground game, open a podcast or video, read an article, or visit "Where did my custom bot go?" Follow whatever catches your eye.</p>
+    <a class="go" href="../" target="_blank" rel="noopener">Explore the site ↗</a>
+    <a class="go" href="../playground/" target="_blank" rel="noopener" style="background:var(--pink)">AI Playground ↗</a>
+    <div class="field"><label for="surWhat">What did you explore, and what surprised you or changed how you think about AI?</label>
+      <textarea id="surWhat" data-k="surWhat"></textarea></div>
+    <div class="field"><label for="surUse">How might you use it in your own work, or with the people you teach or serve?</label>
+      <textarea id="surUse" data-k="surUse"></textarea></div>
+  </section>
+
+  <!-- FINISH -->
+  <section class="card" id="finish" style="--c:var(--yellow)" aria-labelledby="h-finish">
+    <span class="kicker">Last step</span>
+    <h2 id="h-finish">Share your toolkit</h2>
+    <p class="lead" id="finishMsg"></p>
+    <ul class="todo hidden" id="todoList"></ul>
+    <div class="why hidden" id="longNote"><b>One of your answers is quite long.</b> If you plan to share your toolkit, two or three sentences in your own words works better than a full AI reply. You can trim it in the box above.</div>
+    <div class="privacy"><b>Before you share:</b> take out names and private details about students, clients, or coworkers.</div>
+    <pre id="outBox" tabindex="0" style="max-height:300px"></pre>
+    <div class="actions">
+      <button type="button" class="btn btn-main" id="copyBtn">Copy my toolkit</button>
+      <button type="button" class="btn btn-soft" id="dlBtn">Download as a file</button>
+    </div>
+    <div class="big-ideas" style="margin-top:18px">
+      <div class="idea"><span class="ico"></span><div><b>Keep it where you will see it.</b>Paste it into your notes, or email it to yourself.</div></div>
+      <div class="idea"><span class="ico"></span><div><b>Share it with one person.</b>Tell a coworker or friend which power surprised you, and ask what they would try.</div></div>
+    </div>
+    <div class="actions"><button type="button" class="btn btn-soft" id="clearBtn">Clear my answers from this device</button></div>
+  </section>
+</main>
+
+<footer>Part of <a href="../">Demystifying AI for All</a> · Created by <strong>Jeffery Heil</strong>, © 2026 Jeffery Heil · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a></footer>
+
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  var KEY="daia-toolkit-public-v1";
+  var data={};
+  try{ data=JSON.parse(localStorage.getItem(KEY)||"{}")||{}; }catch(e){ data={}; }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(e){} }
+
+  /* text boxes */
+  var fields=document.querySelectorAll("[data-k]");
+  Array.prototype.forEach.call(fields,function(f){
+    if(data[f.dataset.k]) f.value=data[f.dataset.k];
+    f.addEventListener("input",function(){ data[f.dataset.k]=f.value; save(); render(); });
+  });
+  /* choice buttons */
+  var groups=document.querySelectorAll("[data-choice]");
+  Array.prototype.forEach.call(groups,function(g){
+    var k=g.dataset.choice;
+    Array.prototype.forEach.call(g.children,function(b){
+      b.setAttribute("aria-pressed", data[k]===b.textContent ? "true":"false");
+      b.addEventListener("click",function(){
+        data[k] = data[k]===b.textContent ? "" : b.textContent; save();
+        Array.prototype.forEach.call(g.children,function(x){ x.setAttribute("aria-pressed", data[k]===x.textContent ? "true":"false"); });
+        render();
+      });
+    });
+  });
+
+  function v(k){ return (data[k]||"").trim(); }
+  /* A souvenir counts as packed when all of its parts have something in them. */
+  var SOUV=[
+    ["sv-power",["power","powerReal","powerJob"]],
+    ["sv-tool",["plan","toolWhich","toolWhy"]],
+    ["sv-skill",["skillTask","skillText"]],
+    ["sv-portable",["tpl","portUse","portShare"]],
+    ["sv-surprise",["surWhat","surUse"]]
+  ];
+  function ans(k){ return v(k)||"(not answered yet)"; }
+  function buildText(){
+    return [
+      "🎒 MY AI TOOLKIT","",
+      "⚡ 1. MY NEW POWER",
+      "The power I tried: "+ans("power"),
+      "What happened when I tried it for real: "+ans("powerReal"),
+      "My job as the human: "+ans("powerJob"),"",
+      "🧰 2. MY TOOLS",
+      "My plan: "+ans("plan"),
+      "Which tool or tools: "+ans("toolWhich"),
+      "Why: "+ans("toolWhy"),"",
+      "🧩 3. MY SKILL",
+      "The weekly task it is for: "+ans("skillTask"),
+      "My skill:", ans("skillText"),"",
+      "🧳 4. MY PORTABLE AI",
+      "The template I tried: "+ans("tpl"),
+      "What I used it for and how it went: "+ans("portUse"),
+      "Who I could share it with and why: "+ans("portShare"),"",
+      "✨ 5. MY SURPRISE",
+      "What I explored and what surprised me: "+ans("surWhat"),
+      "How I might use it: "+ans("surUse")
+    ].join("\n");
+  }
+  /* Plain-words names for each part, used in the "Still needed" notes. */
+  var LABEL={skillTask:"the weekly task", skillText:"your pasted skill",
+    power:"tap the power you tried", powerReal:"what happened when you tried it", powerJob:"your job as the human",
+    plan:"tap your plan", toolWhich:"which tool or tools", toolWhy:"why that plan fits you",
+    tpl:"tap the template you tried", portUse:"what you used it for", portShare:"who you could share it with",
+    surWhat:"what you explored", surUse:"how you might use it"};
+  var NAME={"sv-skill":"My skill","sv-power":"My new power","sv-tool":"My tools","sv-portable":"My Portable AI","sv-surprise":"My surprise"};
+  function noteFor(card){
+    var n=card.querySelector(".need-note");
+    if(!n){ n=document.createElement("p"); n.className="need-note"; card.appendChild(n); }
+    return n;
+  }
+  function render(){
+    var n=0, todo=[];
+    SOUV.forEach(function(s){
+      var card=$(s[0]);
+      var missing=s[1].filter(function(k){return !v(k);});
+      var ok=missing.length===0, started=missing.length<s[1].length;
+      card.classList.toggle("done",ok); if(ok) n++;
+      var note=noteFor(card);
+      note.textContent = (!ok && started) ? "Almost packed. Still needed: "+missing.map(function(k){return LABEL[k];}).join(", ")+"." : "";
+      note.classList.toggle("hidden", ok || !started);
+      /* outline an untapped choice row once the rest of the card has answers */
+      Array.prototype.forEach.call(card.querySelectorAll("[data-choice]"),function(g){
+        g.classList.toggle("needs", !ok && started && !v(g.dataset.choice));
+      });
+      if(!ok) todo.push([s[0], started ? missing.map(function(k){return LABEL[k];}).join(", ") : "not started yet"]);
+    });
+    $("barText").textContent=n+" of 5 packed";
+    $("barFill").style.width=(n/5*100)+"%";
+    $("finishMsg").textContent = n===5
+      ? "All five souvenirs are packed. Nice work. Copy your toolkit and keep it."
+      : (n===0 ? "Your toolkit will appear here as you fill in the boxes above."
+               : "You have packed "+n+" of 5. Here is what is left:");
+    var list=$("todoList"); list.textContent="";
+    if(n>0 && n<5){
+      todo.forEach(function(t){
+        var li=document.createElement("li"), a=document.createElement("a");
+        a.href="#"+t[0]; a.textContent=NAME[t[0]];
+        li.appendChild(a); li.appendChild(document.createTextNode(": "+t[1]));
+        list.appendChild(li);
+      });
+    }
+    list.classList.toggle("hidden", !(n>0 && n<5));
+    /* gentle nudge when an answer is very long */
+    var long=false;
+    Array.prototype.forEach.call(fields,function(f){ if(f.dataset.k!=="skillText" && f.value.length>700) long=true; });
+    $("longNote").classList.toggle("hidden", !long);
+    $("outBox").textContent=buildText();
+  }
+  $("copyBtn").addEventListener("click",function(){
+    var text=buildText(), btn=$("copyBtn");
+    function ok(){ btn.textContent="Copied ✓ Paste it where you keep notes"; setTimeout(function(){btn.textContent="Copy my toolkit";},2600); }
+    function fallback(){
+      var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); ok(); }catch(e){ btn.textContent="Select the text above and copy it"; }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(ok,fallback); } else { fallback(); }
+  });
+  $("dlBtn").addEventListener("click",function(){
+    var blob=new Blob([buildText()],{type:"text/plain"});
+    var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="my-ai-toolkit.txt";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+  });
+  $("clearBtn").addEventListener("click",function(){
+    if(!window.confirm("Clear all your answers from this device? This cannot be undone.")) return;
+    data={}; try{ localStorage.removeItem(KEY); }catch(e){}
+    Array.prototype.forEach.call(fields,function(f){f.value="";});
+    Array.prototype.forEach.call(document.querySelectorAll(".ch"),function(b){b.setAttribute("aria-pressed","false");});
+    render();
+  });
+  render();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bd52202e57cc448caf8023f1639ce27d"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+/* Back to the Demystifier: shows only for visitors who came from a stop on the guided path */
+(function(){try{
+  var d=JSON.parse(sessionStorage.getItem('demystifier-return')||'null');if(!d||!d.id)return;
+  var P='../',b=document.createElement('div'),sp=document.createElement('div'),a=document.createElement('a'),x=document.createElement('button'),st=document.createElement('style'),moved=[];
+  b.id='dmBack';sp.id='dmSp';
+  b.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:9999;background:#26262A;padding:12px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between;font:700 16px/1.2 "Hanken Grotesk",Arial,sans-serif');
+  a.href=P+'demystifier/#stop-'+encodeURIComponent(d.id);a.textContent='Back to the Demystifier';a.setAttribute('style','color:#F7EEDD;font-weight:700;text-decoration:underline');
+  x.type='button';x.textContent='Hide';x.setAttribute('style','background:none;border:0;padding:0;color:#F7EEDD;font:500 16px/1.2 "Hanken Grotesk",Arial,sans-serif;text-decoration:underline;cursor:pointer');
+  st.textContent='@media print{#dmBack,#dmSp{display:none!important}}';
+  b.appendChild(a);b.appendChild(x);document.head.appendChild(st);
+  document.body.insertBefore(sp,document.body.firstChild);document.body.insertBefore(b,sp);
+  var h=b.offsetHeight;sp.style.height=h+'px';document.documentElement.style.scrollPaddingTop=h+'px';
+  [].forEach.call(document.body.querySelectorAll('*'),function(e){
+    if(e===b)return;var c=getComputedStyle(e);
+    if((c.position==='sticky'||c.position==='fixed')&&c.top==='0px'){moved.push(e);e.style.top=h+'px'}
+  });
+  x.addEventListener('click',function(){
+    try{sessionStorage.removeItem('demystifier-return')}catch(e){}
+    moved.forEach(function(e){e.style.top=''});document.documentElement.style.scrollPaddingTop='';
+    b.parentNode.removeChild(b);sp.parentNode.removeChild(sp);
+  });
+}catch(e){}})();
+</script>
+</body>
+</html>
