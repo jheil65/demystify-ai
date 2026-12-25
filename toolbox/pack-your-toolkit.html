@@ -338,6 +338,8 @@ details.more summary{cursor:pointer;font-weight:700}
 .fb.no{border-style:dashed}
 .ideas{display:grid;gap:10px;margin:12px 0}
 .tabnote{margin:8px 0 14px}
+.tabbox{border:2px dashed var(--charcoal);padding:14px 16px;margin:14px 0}
+.tabbox b{display:block;margin-bottom:4px}
 @media (max-width:600px){.screen{grid-template-columns:1fr}.counters{grid-template-columns:1fr}}
 </style>
 </head>
@@ -380,11 +382,13 @@ details.more summary{cursor:pointer;font-weight:700}
     <div class="plainbox"><b>The big idea: there is more under the hood.</b> Most of us start by using AI as a chat box: type a question, read the answer. The same tools can also read your documents, make pictures, build small apps, research a question with sources, tutor you, and slow down to think. We call these <b>powers</b>. Each AI tool gives them a different name, but the jobs are the same. This activity makes sure you have tried the powers yourself, on more than one tool if you can.</div>
 
     <h3>What is on the site</h3>
+    <p class="hint tabnote">Each of these opens in a new tab, so this page stays open behind it.</p>
     <div class="map">
       <a class="stop" href="./" target="_blank" rel="noopener"><span class="e" aria-hidden="true"></span><span><b>The AI Toolbox ↗</b>Try six powers hands-on, then compare five tools: Gemini, ChatGPT, Copilot, Claude, and DeepSeek. <em>You will spend the most time here.</em></span></a>
       <a class="stop" href="skill-builder.html" target="_blank" rel="noopener"><span class="e" aria-hidden="true"></span><span><b>Skill Builder ↗</b>Write your directions once so AI does a task your way every time.</span></a>
       <a class="stop" href="../learn.html#prompts" target="_blank" rel="noopener"><span class="e" aria-hidden="true"></span><span><b>Prompt library and Portable AI ↗</b>The Learn AI page. Ready-to-copy prompts sorted by purpose, plus Portable AI templates that work in any free account.</span></a>
       <a class="stop" href="../playground/" target="_blank" rel="noopener"><span class="e" aria-hidden="true"></span><span><b>AI Playground ↗</b>Short games that show how AI works on the inside.</span></a>
+      <a class="stop" href="../explainers/" target="_blank" rel="noopener"><span class="e" aria-hidden="true"></span><span><b>Explainers ↗</b>Two-minute narrated animations on how AI works. Tap through the steps or watch the video.</span></a>
       <a class="stop" href="../learn.html#ailiteracy" target="_blank" rel="noopener"><span class="e" aria-hidden="true"></span><span><b>Keep learning ↗</b>On the Learn AI page: AI Literacy, a Glossary, Podcasts and YouTube, and Human-Centered AI.</span></a>
     </div>
     <p class="note">You do not need to visit all of these now. The five souvenirs below walk you through them one at a time, starting with the Toolbox.</p>
@@ -398,6 +402,7 @@ details.more summary{cursor:pointer;font-weight:700}
       <div class="idea"><span class="ico">2️⃣</span><div><b>Come back and fill in the boxes.</b>Short answers in your own words are perfect. There are no wrong answers.</div></div>
       <div class="idea"><span class="ico">3️⃣</span><div><b>Copy your toolkit and keep it.</b>The button at the bottom puts everything together for you.</div></div>
     </div>
+    <div class="tabbox"><b>You will open a new tab for each souvenir.</b> Tap the Open button, explore there, then come back to this tab to fill in your boxes. To come back, close the new tab or switch to this one. This page stays open the whole time.</div>
     <p class="note">Your answers are kept on this device only, so you can close the page and return later. Nothing is sent to us.</p>
   </section>
 
@@ -477,6 +482,8 @@ details.more summary{cursor:pointer;font-weight:700}
         <button type="button" class="ch">📚 Knowledge Pack</button>
         <button type="button" class="ch">🧾 AI Operating Procedure</button>
         <button type="button" class="ch">🚀 Project Starter</button>
+        <button type="button" class="ch">🔁 H-AI-H Engine</button>
+        <button type="button" class="ch">🪞 Idea Mirror</button>
       </div></div>
     <div class="field"><label for="portUse">What did you use it for, and how did it go?</label>
       <p class="hint">Two or three sentences in your own words is plenty. No need to paste the AI's full answer.</p>
