@@ -97,6 +97,7 @@ button{font-family:inherit;color:inherit}
 .check{display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer}
 .check input{width:22px;height:22px;accent-color:var(--charcoal)}
 .stop.visited{border-style:dashed}
+.stop.here{outline:4px solid var(--charcoal);outline-offset:4px}
 
 /* finish panel */
 .finish{background:var(--coral);color:var(--cream);padding:36px 32px;margin-top:32px}
@@ -432,13 +433,13 @@ footer.site-footer p + p{margin-top:6px}
     var t = TRAILS[state.goal], ids = currentIds();
     $('saysLine').textContent = WHO[state.who] + ' ' + t.says;
     $('h-trail').textContent = 'Your path: ' + t.name;
-    $('trailLead').textContent = 'You have ' + TIME[state.time] + ', so here ' + (ids.length === 1 ? 'is 1 stop' : 'are ' + ids.length + ' stops') + ', in order. Each one opens in a new tab. Come back to this tab when you finish it.';
+    $('trailLead').textContent = 'You have ' + TIME[state.time] + ', so here ' + (ids.length === 1 ? 'is 1 stop' : 'are ' + ids.length + ' stops') + ', in order. When you finish one, tap Back to the Demystifier at the top of that page. Your path is saved here.';
     Array.prototype.forEach.call(document.querySelectorAll('.edition button'), function(b){ b.setAttribute('aria-pressed', b.dataset.ed === state.ed ? 'true' : 'false'); });
 
     var ol = $('stops'); ol.innerHTML = '';
     ids.forEach(function(id, i){
       var s = STOPS[id];
-      var li = document.createElement('li'); li.className = 'stop' + (state.visited[id] ? ' visited' : '');
+      var li = document.createElement('li'); li.className = 'stop' + (state.visited[id] ? ' visited' : ''); li.id = 'stop-' + id;
       var num = document.createElement('div'); num.className = 'stop-num'; num.setAttribute('aria-hidden','true'); num.textContent = i + 1;
       var body = document.createElement('div'); body.className = 'stop-body';
 
@@ -446,8 +447,9 @@ footer.site-footer p + p{margin-top:6px}
       var meta = document.createElement('p'); meta.className = 'stop-meta'; meta.textContent = s.where + ' · ' + s.mins;
       var before = document.createElement('p'); before.className = 'stop-part';
       var bl = document.createElement('b'); bl.textContent = 'Before you go'; before.appendChild(bl); before.appendChild(document.createTextNode(s.before));
-      var a = document.createElement('a'); a.className = 'stop-open'; a.href = hrefFor(s); a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open ' + s.title;
-      var after = document.createElement('p'); after.className = 'stop-part';
+      var a = document.createElement('a'); a.className = 'stop-open'; a.href = hrefFor(s); a.textContent = 'Open ' + s.title;
+      a.addEventListener('click', function(){ try { sessionStorage.setItem('demystifier-return', JSON.stringify({id:id})); } catch (e) {} });
+      var after = document.createElement('p'); after.className = 'stop-part'; after.id = 'after-' + id;
       var al = document.createElement('b'); al.textContent = 'When you come back'; after.appendChild(al); after.appendChild(document.createTextNode(s.after));
       var ta = document.createElement('textarea'); ta.setAttribute('aria-label', 'Your note for ' + s.title + ' (optional)'); ta.placeholder = 'A few words is plenty. This is optional.'; ta.value = state.notes[id] || '';
       ta.addEventListener('input', function(){ state.notes[id] = ta.value; save(); });
@@ -504,9 +506,19 @@ footer.site-footer p + p{margin-top:6px}
 
   /* ---------- returning visitor ---------- */
   paintChoices();
+  try { sessionStorage.removeItem('demystifier-return'); } catch (e) {}
   if (state.shown && state.who && state.goal && state.time) {
     $('trick').hidden = true; show($('questions')); renderTrail();
+    var back = /^#stop-/.test(location.hash) ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    if (back) {
+      back.classList.add('here');
+      var wb = document.getElementById('after-' + back.id.slice(5));
+      setTimeout(function(){ (wb || back).scrollIntoView({block:'center'}); }, 60);
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    }
   }
+  /* a page restored from the back button keeps its old state: clear the return flag there too */
+  window.addEventListener('pageshow', function(){ try { sessionStorage.removeItem('demystifier-return'); } catch (e) {} });
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bd52202e57cc448caf8023f1639ce27d"}'></script><!-- End Cloudflare Web Analytics -->
