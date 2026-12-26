@@ -24,7 +24,7 @@ Your homepage has one button that links here ("🎮 Try the AI Playground"). Not
 - No logins, no grades, and nothing a learner types is saved or sent anywhere.
 - About 5 minutes, phone-first, works on limited data.
 - Filipino and Southeast Asian examples, playful but respectful.
-- Ends with one "Talk about it with your group" question and a soft link to Global Learning Access.
+- Ends with one "Share what you have found" question and a soft link to Global Learning Access.
 - Honest: games simulate how AI behaves. They are not live AI, and they say so.
 
 ## How to make a small text change yourself
