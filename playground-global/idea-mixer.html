@@ -273,6 +273,36 @@ footer.site-footer strong{color:var(--charcoal)}
         kid:"Let students host the meeting and show their work. Parents come to see their child, not to hear a report.",
         coach:"Make it \"game day\": 20 minutes of updates, then a parents vs. teachers volleyball match.",
         karaoke:"Open with a 10-minute karaoke icebreaker and snacks, and keep the serious part to 20 minutes."
+      }},
+    { ico:"📋", title:"Forms come back to our office with missing information",
+      goal:"get complete forms the first time at our office",
+      plain:["Send a reminder memo","Add more instructions to the form","Hold a briefing on how to fill it out"],
+      mix:{
+        bus:"Put a route map at the top of the form with the three \"stops\" people skip most. No one moves on until each stop is ticked.",
+        grand:"Add one warm line at the top, the way a grandparent would say it: \"Honey, I need these three things before I can help you.\"",
+        kid:"Color the three boxes people always miss bright yellow, and put a small check box beside each one.",
+        coach:"Run a pre-game checklist at the counter. The staff member calls out the three items, and the person answers \"check\" before handing the form over.",
+        karaoke:"Post a sample form on the wall with the missed parts highlighted like lyrics on a karaoke screen, so people can follow along line by line."
+      }},
+    { ico:"🕒", title:"Students stop paying attention in the last period of the day",
+      goal:"keep students engaged in the last period of the day",
+      plain:["Remind students to pay attention","Give a pop quiz","Change the seating chart"],
+      mix:{
+        bus:"Run the lesson like a route with four short stops. At each stop, students get off, do one quick task, and get back on.",
+        grand:"Open with a two-minute story from real life that carries the lesson inside it, the way a grandparent teaches without calling it a lesson.",
+        kid:"Ask the students to design the last ten minutes. A 10-year-old would vote for a game, so let the review be one.",
+        coach:"Treat it as the fourth quarter. Call a one-minute timeout to stand and stretch, then set one clear play for the final stretch.",
+        karaoke:"Let students \"request\" the next review question from a list on the board, and score the answers the way karaoke scores a song."
+      }},
+    { ico:"🎧", title:"New agents at our call center freeze when a customer gets upset",
+      goal:"help new agents at our call center stay calm when a customer gets upset",
+      plain:["Give them a longer script","Hold more product training","Have a supervisor listen in"],
+      mix:{
+        bus:"Teach the driver's skill of staying calm with a full bus. Take one breath, say the destination back (\"So you need this fixed today\"), then drive.",
+        grand:"Start the way a grandparent does. Listen all the way through first, then say one kind sentence before any fixing.",
+        kid:"Give each agent a three-word card a 10-year-old could remember: Listen. Repeat. Help.",
+        coach:"Practice hard calls in pairs like drills, five minutes before each shift, and review one call together like game film.",
+        karaoke:"A karaoke host keeps the room happy when a song goes wrong. Practice two friendly recovery lines until they come out without thinking."
       }}
   ];
 
@@ -318,7 +348,7 @@ footer.site-footer strong{color:var(--charcoal)}
       '<h2 class="round-title">Spin a problem</h2>'+
       '<p class="reel-label">The problem</p>'+
       '<div class="reel" id="preel"><span class="ico">❓</span><span class="txt">Tap Spin to get a problem</span></div>'+
-      '<div class="actions" style="margin-top:12px"><button class="btn btn-spin" type="button" id="spinP">🎰 Spin</button></div>'+
+      '<div class="actions" style="margin-top:12px"><button class="btn btn-spin" type="button" id="spinP">Spin</button></div>'+
       '<div id="write" style="display:none">'+
         '<p class="ask">Before any AI: what is your possible solution? Write one quick solution.</p>'+
         '<label for="mine" class="hint" style="display:block;margin:0 0 6px">Not sure where to start? Think of one person this problem affects. What would make them say yes? Any solution counts, even a silly one.</label>'+
@@ -332,7 +362,7 @@ footer.site-footer strong{color:var(--charcoal)}
       var choices=PROBLEMS.map(function(_,i){return i;}).filter(function(i){return i!==state.p;});
       var pick=choices[Math.floor(Math.random()*choices.length)];
       spin(reel,probItems(),{ico:PROBLEMS[pick].ico,label:PROBLEMS[pick].title},function(){
-        state.p=pick; spinBtn.disabled=false; spinBtn.textContent="🎰 Spin again";
+        state.p=pick; spinBtn.disabled=false; spinBtn.textContent="Spin again";
         document.getElementById("write").style.display="block";
       });
     });
@@ -377,7 +407,7 @@ footer.site-footer strong{color:var(--charcoal)}
       '<p>Same problem: <b>'+esc(P.title)+'</b>. Now we ask for ideas from someone you would never expect.</p>'+
       '<p class="reel-label" style="margin-top:12px">The twist</p>'+
       '<div class="reel lens" id="lreel"><span class="ico">🎡</span><span class="txt">Tap Spin to get a point of view</span></div>'+
-      '<div class="actions" style="margin-top:12px"><button class="btn btn-spin" type="button" id="spinL">🎰 Spin</button></div>'+
+      '<div class="actions" style="margin-top:12px"><button class="btn btn-spin" type="button" id="spinL">Spin</button></div>'+
       '<div id="out"></div>'+
       '<div class="basket" id="basket" style="display:none"><h3>🧺 Your idea basket</h3><ul id="blist"></ul></div>'+
       '<div class="box" id="fb"><h3>See what happened?</h3><p>Adding "from the point of view of..." pushed the ideas somewhere new and more local. You can use the same trick with any AI tool, and with your own brain too.</p></div>'+
@@ -399,7 +429,7 @@ footer.site-footer strong{color:var(--charcoal)}
         });
         drawBasket();
         var leftNow=LENSES.length-state.lensesUsed.length;
-        btn.disabled=leftNow===0; btn.textContent=leftNow?"🎰 Spin again ("+leftNow+" left)":"All spun!";
+        btn.disabled=leftNow===0; btn.textContent=leftNow?"Spin again ("+leftNow+" left)":"All spun!";
         if(state.basket.length===2){ document.getElementById("fb").classList.add("show"); }
         if(state.basket.length>=2 && !document.getElementById("next")){
           document.getElementById("nw").innerHTML='<div class="actions"><button class="btn btn-main" type="button" id="next">Pick a favorite →</button></div>'; wire("next",go);
