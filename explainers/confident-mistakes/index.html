@@ -458,12 +458,14 @@ footer.site-footer a{color:var(--charcoal)}
 /* Back to the Demystifier: shows only for visitors who came from a stop on the guided path */
 (function(){try{
   var d=JSON.parse(sessionStorage.getItem('demystifier-return')||'null');if(!d||!d.id)return;
-  var P='../../',b=document.createElement('div'),sp=document.createElement('div'),a=document.createElement('a'),x=document.createElement('button'),st=document.createElement('style'),moved=[];
+  var P='../../',b=document.createElement('div'),sp=document.createElement('div'),t=document.createElement('span'),a=document.createElement('a'),x=document.createElement('button'),st=document.createElement('style'),moved=[];
   b.id='dmBack';sp.id='dmSp';
-  b.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:9999;background:#26262A;padding:12px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between;font:700 16px/1.2 "Hanken Grotesk",Arial,sans-serif');
-  a.href=P+'demystifier/#stop-'+encodeURIComponent(d.id);a.textContent='Back to the Demystifier';a.setAttribute('style','color:#F7EEDD;font-weight:700;text-decoration:underline');
+  b.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:9999;background:#26262A;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;font:500 16px/1.2 "Hanken Grotesk",Arial,sans-serif;color:#F7EEDD');
+  t.textContent='Finished here?';
+  a.href=P+'demystifier/#stop-'+encodeURIComponent(d.id);a.textContent='Back to the Demystifier';a.setAttribute('style','background:#F7EEDD;color:#26262A;font-weight:700;text-decoration:none;padding:9px 16px;display:inline-block');
   x.type='button';x.textContent='Hide';x.setAttribute('style','background:none;border:0;padding:0;color:#F7EEDD;font:500 16px/1.2 "Hanken Grotesk",Arial,sans-serif;text-decoration:underline;cursor:pointer');
-  st.textContent='@media print{#dmBack,#dmSp{display:none!important}}';
+  st.textContent='@media print{#dmBack,#dmSp{display:none!important}}#dmBack a:focus-visible,#dmBack button:focus-visible{outline:3px solid #F0705A;outline-offset:2px}';
+  if(window.innerWidth>=560)b.appendChild(t);
   b.appendChild(a);b.appendChild(x);document.head.appendChild(st);
   document.body.insertBefore(sp,document.body.firstChild);document.body.insertBefore(b,sp);
   var h=b.offsetHeight;sp.style.height=h+'px';document.documentElement.style.scrollPaddingTop=h+'px';
