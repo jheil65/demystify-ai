@@ -707,7 +707,7 @@ details.more summary{cursor:pointer;font-weight:700}
   b.id='dmBack';sp.id='dmSp';
   b.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:9999;background:#26262A;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;font:500 16px/1.2 "Hanken Grotesk",Arial,sans-serif;color:#F7EEDD');
   t.textContent='Finished here?';
-  a.href=P+'demystifier/#stop-'+encodeURIComponent(d.id);a.textContent='Back to the Demystifier';a.setAttribute('style','background:#F7EEDD;color:#26262A;font-weight:700;text-decoration:none;padding:9px 16px;display:inline-block');
+  a.href=P+'demystifier/#stop-'+encodeURIComponent(d.id);a.setAttribute('style','background:#F7EEDD;color:#26262A;font-weight:700;text-decoration:none;padding:5px 16px 5px 5px;display:inline-flex;align-items:center;gap:10px');var im=document.createElement('img');im.src=P+'jeff-avatar-duo-96.jpg';im.alt='';im.width=34;im.height=34;im.setAttribute('style','display:block;width:34px;height:34px;border:2px solid #26262A');a.appendChild(im);a.appendChild(document.createTextNode('Back to the Demystifier'));
   x.type='button';x.textContent='Hide';x.setAttribute('style','background:none;border:0;padding:0;color:#F7EEDD;font:500 16px/1.2 "Hanken Grotesk",Arial,sans-serif;text-decoration:underline;cursor:pointer');
   st.textContent='@media print{#dmBack,#dmSp{display:none!important}}#dmBack a:focus-visible,#dmBack button:focus-visible{outline:3px solid #F0705A;outline-offset:2px}';
   if(window.innerWidth>=560)b.appendChild(t);
