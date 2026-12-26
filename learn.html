@@ -258,6 +258,16 @@ button.skill-chip[aria-expanded="true"] { background:var(--charcoal); color:var(
   .framework-row { grid-template-columns:1fr; gap:10px; padding:16px 18px; }
 }
 
+.since-card { background:var(--cream-light); border:2px dashed var(--charcoal); padding:26px 30px; margin:-24px 0 48px; }
+.since-card .def-label { font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.2em; color:var(--red-text); margin-bottom:8px; }
+.since-card h3 { font-family:'Zilla Slab',Georgia,serif; font-weight:700; font-size:28px; line-height:1.1; margin:0 0 12px; }
+.since-card ul { margin:0 0 12px; padding-left:1.2em; max-width:44em; }
+.since-card li { margin:0 0 10px; }
+.since-card p { margin:0 0 10px; max-width:44em; }
+.since-card p:last-child { margin-bottom:0; }
+.since-card a { color:var(--charcoal); font-weight:700; white-space:nowrap; }
+#human-centered-lens { margin-top:0; }
+@media (max-width:600px){ .since-card { padding:20px 18px; } .since-card a { white-space:normal; } }
 .definition-card.mine { background:var(--cream-light); color:var(--charcoal); border:4px solid var(--charcoal); }
 .definition-card.mine .def-label { color:var(--red-text); }
 
@@ -625,6 +635,17 @@ function renderAILiteracy() {
       <div class="def-source">Long &amp; Magerko, 2020 · Georgia Institute of Technology · <a href="https://dl.acm.org/doi/10.1145/3313831.3376727" target="_blank">Read the paper →</a></div>
     </div>
 
+    <!-- SINCE 2020 -->
+    <div class="since-card" id="since-2020">
+      <div class="def-label">Since 2020</div>
+      <h3>What this definition leaves out</h3>
+      <ul>
+        <li><strong>It was written before chatbots like ChatGPT.</strong> It does not cover writing a prompt, catching a confident mistake, or checking an answer before you use it. <a href="https://arxiv.org/abs/2503.00079" target="_blank">Read a 2025 review →</a></li>
+        <li><strong>It describes what one person should know.</strong> Newer writers, many drawing on Paulo Freire, ask bigger questions: who builds AI, who benefits, and who gets a say. <a href="https://doi.org/10.1609/aies.v9i3.43263" target="_blank">Read one critique →</a></li>
+      </ul>
+      <p>The 17 competencies below are still the most widely used map of AI literacy. Treat them as a starting point, then keep asking those bigger questions.</p>
+    </div>
+
     <!-- LONG & MAGERKO 5 QUESTIONS -->
     <div class="section-header" style="margin-top:36px">
       <div class="section-icon si-ailiteracy"></div>
@@ -702,20 +723,34 @@ function renderAILiteracy() {
         <div class="fw-link"><a href="https://er.educause.edu/articles/2024/6/a-framework-for-ai-literacy" target="_blank">Read →</a></div>
       </div>
       <div class="framework-row">
-        <div class="fw-org">OECD / European Commission<span>Global K-12 · 2025</span></div>
-        <div class="fw-domains"><span class="fw-domain">Engage with AI</span><span class="fw-domain">Create with AI</span><span class="fw-domain">Manage AI</span><span class="fw-domain">Design AI</span></div>
+        <div class="fw-org">OECD / European Commission<span>Global K-12 · 2026</span></div>
+        <div class="fw-domains"><span class="fw-domain">Engage with AI</span><span class="fw-domain">Create with AI</span><span class="fw-domain">Manage AI</span><span class="fw-domain">Shape AI</span></div>
         <div class="fw-link"><a href="https://ailiteracyframework.org" target="_blank">Read →</a></div>
       </div>
       <div class="framework-row">
-        <div class="fw-org">UNESCO<span>Teachers · 2025</span></div>
-        <div class="fw-domains"><span class="fw-domain">Human-centered values</span><span class="fw-domain">AI competency for teachers</span><span class="fw-domain">Pedagogical integration</span></div>
-        <div class="fw-link"><a href="https://www.unesco.org/en/digital-education/artificial-intelligence" target="_blank">Read →</a></div>
+        <div class="fw-org">UNESCO<span>Students · 2024</span></div>
+        <div class="fw-domains"><span class="fw-domain">Human-centred mindset</span><span class="fw-domain">Ethics of AI</span><span class="fw-domain">AI techniques and applications</span><span class="fw-domain">AI system design</span></div>
+        <div class="fw-link"><a href="https://doi.org/10.54675/JKJB9835" target="_blank">Read →</a></div>
+      </div>
+      <div class="framework-row">
+        <div class="fw-org">European Union AI Act<span>Workplaces · In law since 2025</span></div>
+        <div class="fw-domains"><span class="fw-domain">Skills, knowledge, and understanding</span><span class="fw-domain">Informed use of AI systems</span><span class="fw-domain">Awareness of opportunities, risks, and harm</span></div>
+        <div class="fw-link"><a href="https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers" target="_blank">Read →</a></div>
       </div>
       <div class="framework-row">
         <div class="fw-org">USC Research Guide<span>Comprehensive · 2024</span></div>
         <div class="fw-domains"><span class="fw-domain">Technical</span><span class="fw-domain">Ethical</span><span class="fw-domain">Critical</span><span class="fw-domain">Societal</span></div>
         <div class="fw-link"><a href="https://libguides.usc.edu/c.php?g=1457247&p=10905199" target="_blank">Read →</a></div>
       </div>
+    </div>
+
+    <!-- HUMAN-CENTERED LENS -->
+    <div class="since-card" id="human-centered-lens">
+      <div class="def-label">A human-centered lens</div>
+      <h3>UNESCO starts with people, then the technology</h3>
+      <p>UNESCO's 2024 framework for students lists a human-centred mindset first and the ethics of AI second. Techniques and system design come after. It pictures students as co-creators of AI and responsible citizens, with their own agency, and not only as users.</p>
+      <p>Digital Promise makes a similar choice. Its framework puts human judgment and justice at the center, and it describes AI literacy as what people need to "safely and ethically participate" in a digital world.</p>
+      <p><a href="https://doi.org/10.54675/JKJB9835" target="_blank">Read the UNESCO framework →</a> · <a href="https://digitalpromise.org/2024/06/18/ai-literacy-a-framework-to-understand-evaluate-and-use-emerging-technology/" target="_blank">Read Digital Promise →</a></p>
     </div>
 
     <!-- JEFFERY'S OWN LENS -->
@@ -740,9 +775,9 @@ function renderAILiteracy() {
       </div>
       <div class="resource-card">
         <div class="r-icon"></div>
-        <div class="r-type">Global Framework · 2025</div>
+        <div class="r-type">Global Framework · 2026</div>
         <div class="r-name">OECD/EU AI Literacy Framework</div>
-        <div class="r-desc">The most internationally authoritative framework for K-12. Defines global standards across four domains. Directly relevant for Filipino educators.</div>
+        <div class="r-desc">The most internationally authoritative framework for K-12. The final version came out in 2026, with four domains and 19 competences. Directly relevant for Filipino educators.</div>
         <a href="https://ailiteracyframework.org" target="_blank">Visit →</a>
       </div>
       <div class="resource-card">
