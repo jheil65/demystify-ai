@@ -54,6 +54,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .llm li{border-top:2px solid var(--charcoal);padding:8px 0;flex:1 1 150px}
 .llm li b{display:block;font-family:var(--display);font-size:20px}
 .llm .more{margin-bottom:0}
+.llm .deeper{border-top:2px solid var(--charcoal);padding-top:12px;margin-top:14px}
+.llm .deeper a{font-weight:700}
 .extras svg{display:block;width:100%;max-width:420px;height:auto;margin:6px 0 14px}
 .extras .spots{margin:0 0 12px;padding-left:1.4em;max-width:40em}
 .extras .spots li{margin:0 0 6px;padding-left:4px}
@@ -240,7 +242,8 @@ footer p{margin:0 0 4px;max-width:75ch}
       <li><b>Claude</b> from Anthropic</li>
       <li><b>DeepSeek</b> from DeepSeek</li>
     </ul>
-    <p class="more">Everything else in this toolbox is something these tools can do beyond that chat. More terms are in the <a href="../learn.html#glossary">Glossary</a>.</p>
+    <p>Everything else in this toolbox is something these tools can do beyond that chat.</p>
+    <p class="more deeper" id="llm-terms">Go deeper in the Glossary: <a href="../learn.html#glossary:large-language-model-llm:toolbox">Large Language Model (LLM)</a>, <a href="../learn.html#glossary:hallucination:toolbox">Hallucination</a>, <a href="../learn.html#glossary:chatbot:toolbox">Chatbot</a>.</p>
   </aside>
 
   <aside class="llm extras" id="extras" aria-labelledby="h-extras">
