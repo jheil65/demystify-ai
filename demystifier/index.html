@@ -104,7 +104,11 @@ button{font-family:inherit;color:inherit}
 .finish h2{font-size:clamp(2.25rem,7vw,4rem);line-height:.98;margin-bottom:14px;color:var(--cream)}
 .finish p{font-size:20px;max-width:34em;color:var(--charcoal);font-weight:500}
 .finish .btn{margin-top:20px}
-.after{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin-top:20px}
+.after{background:var(--cream-light);border:2px solid var(--charcoal);padding:22px 24px;margin-top:24px}
+.after-note{margin:0 0 16px;max-width:36em}
+.after-btns{display:flex;flex-wrap:wrap;gap:12px}
+.after-btns .textlink{border:2px solid var(--charcoal);background:var(--cream);padding:12px 20px;font-weight:700;text-decoration:none}
+.after-btns .textlink:hover{background:var(--charcoal);color:var(--cream)}
 .copied{font-weight:700;margin-top:12px}
 
 footer.site-footer{max-width:1168px;margin:0 auto;padding:20px 24px 56px;font-size:16px}
@@ -243,9 +247,13 @@ footer.site-footer p + p{margin-top:6px}
     </div>
 
     <div class="after">
-      <button type="button" class="textlink" id="more" hidden></button>
-      <button type="button" class="textlink" id="change">Change my answers</button>
-      <button type="button" class="textlink" id="clear">Clear my path and start over</button>
+      <p class="eyebrow">Your saved path</p>
+      <p class="after-note">Your answers, checkmarks, and notes save by themselves on this device. Nothing is sent anywhere.</p>
+      <div class="after-btns">
+        <button type="button" class="textlink" id="more" hidden></button>
+        <button type="button" class="textlink" id="change">Change my answers</button>
+        <button type="button" class="textlink" id="clear">Clear my path and start over</button>
+      </div>
     </div>
   </section>
 
