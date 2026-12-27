@@ -414,6 +414,7 @@ main { max-width:1280px;margin:0 auto;padding:40px 56px 80px; }
 .resource-card .r-type { font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.2em;color:var(--red-text);margin-bottom:8px; }
 .resource-card .r-name { font-family:'Zilla Slab',Georgia,serif;font-weight:700;font-size:22px;line-height:1.15;margin-bottom:8px; }
 .resource-card .r-desc { font-size:16px;line-height:1.5;margin-bottom:14px; }
+.resource-card .r-note { border-top:2px dashed var(--charcoal);padding-top:12px; }
 .resource-card a { margin-top:auto;align-self:flex-start;font-weight:700;font-size:16px;color:var(--charcoal);padding:6px 0; }
 .empty-state { grid-column:1/-1;text-align:center;padding:60px 20px; }
 .empty-state .e-icon { display:none; }
@@ -771,6 +772,14 @@ function renderAILiteracy() {
       <span class="section-title">AI Literacy Resources & Research</span>
     </div>
     <div class="resources-grid">
+      <div class="resource-card" id="notebook-card">
+        <div class="r-icon"></div>
+        <div class="r-type">Ask the sources</div>
+        <div class="r-name">Understanding AI Literacy: a research notebook</div>
+        <div class="r-desc">The research behind this page, loaded into one notebook you can question. Ask where the sources agree, where they differ, and what each one leaves out. Every answer points to the passage it came from.</div>
+        <div class="r-desc r-note">You may need a Google account to open it. Its answers are AI summaries, so open the cited passage before you rely on one.</div>
+        <a href="https://notebook.google.com/notebook/ef973de7-249d-4eca-a37e-46076c9fd5d7" target="_blank" rel="noopener">Open the notebook →</a>
+      </div>
       <div class="resource-card">
         <div class="r-icon"></div>
         <div class="r-type">Foundational Research</div>
