@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do I Have a Say? (review copy) · Demystifying AI for All</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Six short situations on your own, at home, at school, at work, and in your community. Find out what you can do when AI shows up in your life. No score, no AI tool needed, nothing saved.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{--cream:#EFE3CC;--cream-light:#F7EEDD;--charcoal:#26262A;--coral:#E8452C;--red-text:#B5321E;--coral-light:#F0705A}
+*{box-sizing:border-box;margin:0}
+body{background:var(--cream);color:var(--charcoal);font-family:'Hanken Grotesk',Arial,sans-serif;font-size:17px;line-height:1.55;padding:0 16px}
+h1,h2,h3{font-family:'Zilla Slab',Georgia,serif;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(2.25rem,6vw,3.75rem);line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,3.6vw,2rem);line-height:1.15;margin-bottom:.75rem}
+h2:focus{outline:none}
+a{color:var(--charcoal)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--charcoal);outline-offset:3px}
+.container{max-width:900px;margin:0 auto;padding-block:2rem}
+.hero{padding:2rem 0 1rem;margin-bottom:1rem}
+.hero p{margin-top:1rem;font-size:clamp(1.0625rem,2.2vw,1.25rem);max-width:34em}
+.eyebrow{display:block;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red-text);margin-bottom:8px}
+.region-toggle{display:flex;margin-bottom:1.5rem}
+.region-toggle a{font-size:16px;font-weight:700;text-decoration:none;border:2px solid var(--charcoal);background:var(--cream-light);padding:9px 14px}
+.region-toggle a:first-child{border-right-width:1px}.region-toggle a:last-child{border-left-width:1px}
+.region-toggle a.active{background:var(--charcoal);color:var(--cream)}
+.region-toggle a:hover:not(.active){text-decoration:underline}
+.progress{display:flex;gap:.5rem;margin-bottom:1.5rem}
+.progress span{flex:1;height:10px;background:var(--cream-light);border:2px solid var(--charcoal)}
+.progress span.now{background:var(--coral);border-color:var(--coral)}
+.progress span.past{background:var(--charcoal)}
+.panel{background:var(--cream-light);border:2px solid var(--charcoal);padding:2rem}
+.panel>p{max-width:40em}
+.checks{list-style:none;padding:0;margin:1.5rem 0;display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}
+.checks li{border-top:2px solid var(--charcoal);padding:14px 0 18px}
+.checks b{display:block;font-family:'Zilla Slab',Georgia,serif;font-size:22px;line-height:1.2;margin-bottom:4px}
+.note{border:2px dashed var(--charcoal);background:var(--cream);padding:1rem 1.25rem;margin:1.25rem 0;font-size:16px}
+.btn{font-family:inherit;font-size:17px;font-weight:700;padding:12px 22px;border:2px solid var(--charcoal);cursor:pointer;background:var(--charcoal);color:var(--cream);text-decoration:none;display:inline-block}
+.btn.soft{background:var(--cream-light);color:var(--charcoal)}
+.btn:hover{text-decoration:underline}
+.btn[aria-disabled="true"]{background:var(--cream);color:var(--charcoal);border-style:dashed;cursor:default;text-decoration:none}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:1.5rem}
+.actions .hint{font-size:16px}
+.round-head{background:var(--charcoal);color:var(--cream);padding:1rem 2rem;margin:-2rem -2rem 1.5rem;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between}
+.round-head b{font-family:'Zilla Slab',Georgia,serif;font-size:22px}
+.round-head span{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--coral-light)}
+.asked{background:var(--cream);padding:1rem 1.25rem;margin-bottom:1rem}
+.asked p{font-weight:500}
+.source{border-left:3px solid var(--charcoal);padding-left:1rem;margin:0 0 1.25rem;font-style:italic}
+.source .eyebrow{font-style:normal}
+.line{border:2px solid var(--charcoal);background:var(--cream-light);padding:1rem 1.25rem;margin-top:12px}
+.line>p{font-size:18px;font-weight:500;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:inherit;font-size:16px;font-weight:500;color:var(--charcoal);background:var(--cream-light);border:2px solid var(--charcoal);padding:8px 12px;cursor:pointer;min-height:44px}
+.chip:hover{text-decoration:underline}
+.chip[aria-pressed="true"]{background:var(--charcoal);color:var(--cream);font-weight:700}
+.chip:disabled{cursor:default;text-decoration:none}
+.chip:disabled:not([aria-pressed="true"]){border-style:dashed;opacity:.75}
+.chip.answer:disabled{border:3px solid var(--charcoal);border-style:solid;opacity:1;font-weight:700}
+.fb{margin-top:12px;padding:12px 14px;font-size:16px;border:2px solid var(--charcoal);background:var(--cream)}
+.fb b{display:block}
+.fb.miss{border:3px solid var(--red-text)}.fb.miss b{color:var(--red-text)}
+.fb.alarm{border-style:dashed}
+.round-sum{margin-top:1.5rem;font-weight:700;font-size:18px}
+.done{background:var(--coral);padding:2.5rem 2rem}
+.done h2{font-size:clamp(2.25rem,7vw,4rem);line-height:1;color:var(--cream);margin-bottom:.5rem}
+.done .big{font-family:'Zilla Slab',Georgia,serif;font-weight:700;color:var(--cream);font-size:clamp(4rem,14vw,7rem);line-height:1}
+.done>p{font-weight:500;max-width:36em}
+.done .box{background:var(--cream-light);border:2px solid var(--charcoal);padding:1.25rem 1.5rem;margin-top:1.5rem}
+.done .box ul{margin:.5rem 0 0;padding-left:1.25rem}
+.done .box li{margin-bottom:.25rem}
+.stats{display:flex;flex-wrap:wrap;gap:8px 2.5rem}
+.stats div b{display:block;font-family:'Zilla Slab',Georgia,serif;font-size:28px;line-height:1.1}
+.stats div span{font-size:13px;text-transform:uppercase;letter-spacing:.14em;font-weight:700}
+.step{display:none}.step.active{display:block}
+@media (max-width:600px){.container{padding-block:1rem}.panel{padding:1.25rem}.round-head{margin:-1.25rem -1.25rem 1.25rem;padding:1rem 1.25rem}.checks{grid-template-columns:1fr}.done{padding:2rem 1.25rem}.chip{flex:1 1 45%}.line{padding:1rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.prompt{background:var(--cream);padding:1.25rem 1.5rem;margin-bottom:1.5rem}
+.prompt p{margin-top:.6rem;max-width:44em}
+.reply{border:2px solid var(--charcoal);background:var(--cream-light);padding:1.25rem 1.5rem;font-size:18px;line-height:1.9}
+.reply p{margin:0 0 .75rem;max-width:42em}.reply p:last-child{margin-bottom:0}
+.seg{cursor:pointer;padding:3px 2px;border-bottom:2px dotted var(--charcoal);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.seg:hover{background:var(--cream)}
+.seg:focus-visible{outline:3px solid var(--charcoal);outline-offset:2px}
+.seg[aria-pressed="true"]{background:var(--charcoal);color:var(--cream);border-bottom-color:var(--charcoal)}
+.reply.locked .seg{cursor:default;border-bottom-color:transparent}
+.reply.locked .seg:hover{background:none}
+.reply.locked .seg[aria-pressed="true"]:hover{background:var(--charcoal)}
+.reply.locked .seg.missed{background:none;color:var(--charcoal);border-bottom:4px solid var(--red-text)}
+.reply.locked .seg.extra{background:none;color:var(--charcoal);border-bottom:2px dashed var(--charcoal)}
+.reply.locked .seg.extra:hover{background:none}
+.how{font-size:16px;margin:0 0 .75rem}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;margin-top:12px}
+.key span::before{content:'';display:inline-block;width:22px;height:12px;margin-right:8px;vertical-align:-1px}
+.key .k1::before{background:var(--charcoal)}.key .k2::before{border-bottom:4px solid var(--red-text)}.key .k3::before{border-bottom:2px dashed var(--charcoal)}
+.item{border:2px solid var(--charcoal);background:var(--cream-light);padding:1rem 1.25rem;margin-top:12px;font-size:16px}
+.item q{display:block;font-size:17px;font-weight:500;font-style:italic;margin-bottom:8px;quotes:'\201C' '\201D'}
+.item .st{display:block;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.item.missed{border:3px solid var(--red-text)}.item.missed .st{color:var(--red-text)}
+.item.ok{border-style:dashed;background:var(--cream)}
+.item .tags{display:block;font-weight:700;margin-top:8px}
+.reveal h3{font-size:22px;margin:2rem 0 .25rem}
+@media (max-width:600px){.reply{padding:1rem;font-size:17px}.prompt{padding:1rem}}
+.site-nav{padding:28px 40px 0;font-family:'Hanken Grotesk',Arial,sans-serif}
+.site-nav-inner{max-width:1168px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;border-bottom:2px solid var(--charcoal);padding-bottom:12px}
+.wordmark{font-family:'Zilla Slab',Georgia,serif;font-weight:700;font-size:24px;text-decoration:none;padding:10px 0;color:var(--charcoal)}
+.site-nav-links{display:flex;flex-wrap:wrap;gap:0 28px}
+.site-nav-links a{font-weight:500;font-size:16px;text-decoration:none;padding:12px 0;color:var(--charcoal)}
+.site-nav a:hover{text-decoration:underline}
+.site-nav-links a[aria-current="page"]{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.site-footer{max-width:900px;margin:0 auto;padding:8px 0 40px;font-size:16px;line-height:1.5}
+.site-footer::before{content:'';display:block;border-top:2px solid var(--charcoal);margin-bottom:18px}
+.site-footer p{margin:0 0 4px;max-width:75ch}
+.site-footer a{color:var(--charcoal)}
+@media (max-width:600px){.site-nav{padding:16px 4px 0}.site-nav-links{gap:0 20px}}
+h1 .accent{color:var(--coral)}
+
+.moves{list-style:none;padding:0;margin:1.25rem 0;display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}
+.moves li{border-top:2px solid var(--charcoal);padding:14px 0 18px}
+.moves b{display:block;font-family:'Zilla Slab',Georgia,serif;font-size:22px;line-height:1.2;margin-bottom:4px}
+.sit{background:var(--cream);padding:1.25rem 1.5rem;margin-bottom:1.25rem;font-size:18px}
+.sit p{max-width:42em}.sit p+p{margin-top:.75rem}
+.ask{font-size:22px;margin:0 0 .25rem}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{font-family:inherit;font-size:17px;font-weight:500;line-height:1.4;text-align:left;color:var(--charcoal);background:var(--cream-light);border:2px solid var(--charcoal);padding:14px 16px;cursor:pointer;min-height:44px;width:100%}
+.opt:hover{text-decoration:underline}
+.opt:focus-visible{outline:3px solid var(--charcoal);outline-offset:3px}
+.opt[aria-pressed="true"]{background:var(--charcoal);color:var(--cream);font-weight:700}
+.opt:disabled{cursor:default;text-decoration:none}
+.opt:disabled:not([aria-pressed="true"]){border-style:dashed}
+.after{margin-top:1.5rem}
+.after h3{font-size:22px;margin:1.5rem 0 .25rem}
+.mv{border:2px solid var(--charcoal);background:var(--cream-light);padding:1rem 1.25rem;margin-top:12px;font-size:16px}
+.mv .st{display:block;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.mv .ch{display:block;font-size:17px;font-weight:700;margin-bottom:8px}
+.mv p{max-width:42em}.mv p+p{margin-top:6px}
+.mv.mine{background:var(--charcoal);color:var(--cream)}
+.mv.mine .st{color:var(--coral-light)}
+.asking{border:2px dashed var(--charcoal);background:var(--cream);padding:1rem 1.25rem;margin-top:1.25rem}
+.asking p{max-width:42em}.asking p+p{margin-top:.6rem}
+.asking .src{font-size:16px}
+.done .box h3{font-size:22px;margin-bottom:.35rem}
+.done .box p{max-width:40em}.done .box p+p{margin-top:.5rem}
+.tally{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 1.5rem}
+.tally div b{display:block;font-family:'Zilla Slab',Georgia,serif;font-size:34px;line-height:1.1}
+.tally div span{font-size:13px;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+.plan{display:grid;gap:10px;margin-top:12px}
+.plan .opt{font-size:16px}
+.plan textarea{font:inherit;font-size:16px;width:100%;min-height:76px;padding:10px 12px;border:2px solid var(--charcoal);background:var(--cream);color:var(--charcoal)}
+.plan label{font-weight:700;display:block;margin:10px 0 6px}
+.need{border:3px solid var(--red-text);background:var(--cream);padding:10px 14px;margin-top:14px;font-weight:700}
+.need.ok{border:2px solid var(--charcoal)}
+.flag{outline:3px solid var(--red-text);outline-offset:6px}
+.more{margin:.5rem 0 0;padding-left:1.25rem}.more li{margin-bottom:.3rem}
+.credit{font-size:16px;margin-top:1.25rem;max-width:44em}
+@media (max-width:600px){.moves{grid-template-columns:1fr}.sit{padding:1rem;font-size:17px}.tally{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Site">
+  <div class="site-nav-inner">
+    <a class="wordmark" href="../">Demystifying AI</a>
+    <div class="site-nav-links">
+      <a href="../learn.html">Learn AI</a>
+      <a href="../playground/">AI Playground</a>
+      <a href="../toolbox/">AI Toolbox</a>
+      <a href="./" aria-current="page">Activities</a>
+      <a href="../explainers/">Explainers</a>
+      <a href="../spark-intro/">SPARK AI Express</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container" id="top">
+  <div class="hero">
+    <span class="eyebrow">Review copy · six situations · not yet public</span>
+    <h1>Do I Have a <span class="accent">Say?</span></h1>
+    <p>Part 1 asked what you know about AI. Part 2 asks something different. When AI shows up in your life, what can you do about it?</p>
+  </div>
+
+  <div class="region-toggle" role="group" aria-label="Choose a version">
+    <a href="do-i-have-a-say-preview.html" class="active">United States</a>
+    <a href="do-i-have-a-say-preview-ph.html">Philippines</a>
+  </div>
+
+  <div class="progress" id="progress" role="img" aria-label="Six situations"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+  <div class="step active" id="intro">
+    <section class="panel">
+      <h2>Six situations. No wrong answers.</h2>
+      <p>You will read six short situations: on your own, at home, at school, at work, and in your community. In each one, choose what you would do first. Every choice gets a note on what it does and what it leaves untouched.</p>
+      <div class="note"><strong>No score:</strong> This is not a test. You do not need an AI tool, and nothing you choose is saved or sent anywhere.</div>
+      <p>There are four moves you can make when AI shows up:</p>
+      <ul class="moves"><li><b>Make it work</b>Get a good result for yourself.</li><li><b>Draw the line</b>Choose where AI stops and you take over, and what you will not share with it.</li><li><b>Question it</b>Find out who made it, what it learned from, and who it misses.</li><li><b>Speak up</b>Raise it with someone who helps set the rules.</li></ul>
+      <p>Most of us reach for the first move. That makes sense, and it is a real skill. This activity gives you practice with the other three.</p>
+      <div class="actions"><button class="btn" type="button" id="startBtn">Start with the first situation →</button><span class="hint">About 20 minutes.</span></div>
+    </section>
+  </div>
+
+  <div class="step" id="round">
+    <section class="panel">
+      <div class="round-head"><b id="rTitle"></b><span id="rLabel"></span></div>
+      <div class="sit" id="rText"></div>
+      <h3 class="ask" id="rAsk" tabindex="-1">What would you do first?</h3>
+      <p class="how" id="rHow">Tap one. The order changes each time.</p>
+      <div class="opts" id="rOpts"></div>
+      <div class="after" id="rAfter" hidden>
+        <div id="rMine"></div>
+        <h3>The other three moves</h3>
+        <div id="rRest"></div>
+        <div class="asking" id="rAsking"></div>
+        <div class="actions"><button class="btn" type="button" id="nextBtn">Next situation →</button></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="step" id="finish">
+    <section class="done">
+      <h2 tabindex="-1" id="fHead">You have a say.</h2>
+      <p>Here is what you reached for first.</p>
+      <div class="box"><div class="tally" id="tally"></div></div>
+      <div class="box">
+        <h3>Your pattern</h3>
+        <p id="pattern"></p>
+        <p id="unused"></p>
+      </div>
+      <div class="box" id="planBox">
+        <h3>One thing I will do this week</h3>
+        <p>Choose one safe first move. Each one is small on purpose.</p>
+        <div class="plan" id="planOpts"></div>
+        <div class="plan">
+          <label for="planNote">In my own words (optional)</label>
+          <textarea id="planNote"></textarea>
+        </div>
+        <div class="need" id="planNeed" role="status">Still needed: choose one move above.</div>
+        <div class="actions"><button class="btn" type="button" id="copyBtn">Copy my plan</button><span class="hint" id="copyMsg">This copies your plan so you can paste it anywhere. Nothing is sent.</span></div>
+      </div>
+      <div class="box">
+        <h3>Share what you learned</h3>
+        <p>Which situation felt closest to your own life? Tell one person which move you picked, and ask what they would do.</p>
+      </div>
+      <div class="box">
+        <h3>Keep going</h3>
+        <ul class="more">
+          <li><a href="ai-literacy-self-assessment.html">Part 1: AI Literacy Self-Assessment</a></li>
+          <li><a href="hcai-vs-traditional-ai.html">HCAI vs System-Centered AI</a></li>
+          <li><a href="human-in-the-loop-simulator.html">Human-in-the-Loop Simulator</a></li>
+          <li>Want to shape the technology itself? Try <a href="../toolbox/">Build something with me</a> in the AI Toolbox.</li>
+        </ul>
+        <p class="credit">The four moves draw on work by UNESCO, Digital Promise, the OECD and European Commission, and researchers Brady Lund and Zoe Teel. Read more in <a href="../learn.html#ailiteracy">AI Literacy</a>.</p>
+      </div>
+      <div class="actions">
+        <button class="btn" type="button" id="againBtn">Try again</button>
+        <a class="btn soft" href="../learn.html#ailiteracy">Read about AI Literacy</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>Part of <a href="../">Demystifying AI for All</a>. Created by <strong>Jeffery Heil</strong>, educator, ed-tech consultant, and speaker. © 2026 Jeffery Heil.</p>
+  <p>An independently developed, free resource to help anyone understand AI. Some of my activities also supplement the courses and training I lead for <a href="https://globallearningaccess.com/home" target="_blank" rel="noopener">Global Learning Access</a>.</p>
+  <p>Free to use and share with credit, for non-commercial purposes, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>. Logos and quoted sources belong to their owners.</p>
+</footer>
+
+<script>
+(function(){
+var D={"moves": [["work", "Make it work", "Get a good result for yourself."], ["line", "Draw the line", "Choose where AI stops and you take over, and what you will not share with it."], ["ask", "Question it", "Find out who made it, what it learned from, and who it misses."], ["speak", "Speak up", "Raise it with someone who helps set the rules."]], "plans": ["The next time an AI answer matters, I will open the source it names before I act on it.", "Before I upload a photo of someone else, I will ask myself: would they say yes?", "The next time a tool gives a verdict about a person, I will ask how often it is wrong, and who it gets wrong.", "Before I paste anything into an AI tool, I will take out names, numbers, and addresses that belong to someone else.", "I will write down one time a tool's result and a person's result did not match.", "I will notice one place where a screen replaced a person, and ask who might be struggling with it."], "sits": [{"where": "On your own", "title": "The confident answer", "text": ["You ask a chatbot when an important form is due and what you need to bring. It answers with confidence and names an official website as its source. You open the website. It does not say that."], "opts": {"work": ["Tell the chatbot the website says something different. Ask where its answer came from, then go by the official page.", "You get the right date, and you learn how this tool behaves when it is wrong.", "The next person who asks the same question and does not check."], "line": ["Stop asking chatbots about deadlines and official rules. Go straight to the office or its website.", "You will not be misled this way again.", "You give up a tool that is good at explaining the confusing parts once you have the facts."], "ask": ["Look into why it sounded so sure, and how old its information might be.", "You learn that a confident tone is not evidence.", "Your form is still due."], "speak": ["Report the wrong answer with the tool’s feedback button, and warn a friend who is filing the same form.", "The maker and one other person hear about it.", "A report may change nothing, and you still need the right date."]}, "asking": "<strong>What this situation was asking:</strong> Make it work. Here the first move is the skilled one. Using AI well means checking what matters against the source, not trusting the tone. Making it work is only a problem when it is the only move you ever make.", "safe": "The next time an AI answer matters, open the source it names before you act on it.", "extra": "<p class=\"src\">To see why this happens, watch <a href=\"../explainers/confident-mistakes/\">Why AI Makes Confident Mistakes</a>.</p>"}, {"where": "At home", "title": "The family photo app", "text": ["Your aunt texts the family group. She found a free app that turns photos into cartoon portraits. “Send me pictures of the kids and I’ll make one for every cousin!” Photos start coming in."], "opts": {"work": ["Send a photo and pick the style that looks best.", "You get a fun picture, and your aunt is happy.", "Where the photos go. Some photo apps have kept what people uploaded and used it to build face recognition. A child cannot agree to that."], "line": ["Hold back the children’s photos. Send one of yourself, or none.", "You chose what your own family shares. That is having a say at the smallest scale.", "The photos other relatives already sent."], "ask": ["Look up who makes the app and what it does with uploaded photos.", "You now know something the rest of the family does not.", "Nothing changes until you tell someone."], "speak": ["Tell the group, kindly, what you found. Suggest photos without the kids’ faces.", "You helped set a family rule.", "It can feel awkward. A message to one relative first is a gentler start."]}, "asking": "<strong>What this situation was asking:</strong> Draw the line. The people most affected were the children, and they had no say. An adult choosing carefully on their behalf is the first move.", "safe": "Before you upload a photo of someone else, ask yourself one question. Would they say yes?", "extra": "<p class=\"src\">The example of an app keeping photos comes from a <a href=\"https://www.ftc.gov/news-events/press-releases/2021/05/ftc-finalizes-settlement-photo-app-developer-related-misuse\" target=\"_blank\" rel=\"noopener\">2021 case brought by the US Federal Trade Commission</a>.</p>"}, {"where": "At school", "title": "The flagged essay", "text": ["A school starts using a tool that checks essays for AI writing. A student who wrote every word herself gets flagged. English is her second language. Her teacher says the tool is “usually right.”", "You might be the student, a parent, a classmate, or the teacher."], "opts": {"work": ["Rewrite the essay until the tool stops flagging it.", "Today’s problem goes away.", "The tool now shapes how she writes, and the next student gets flagged too."], "line": ["Treat the flag as a question, not a verdict. Offer or ask for drafts, notes, or a short conversation as proof.", "A person makes the final call again.", "The tool is still running on everyone else’s work."], "ask": ["Find out how often the tool is wrong, and who it is wrong about.", "You learn whether “usually right” is good enough for a decision about a person.", "Knowing is not the same as changing anything."], "speak": ["Ask the school how a flagged student can respond before any penalty.", "If the school answers, the rule gets fairer for every student.", "It takes some courage. One question to one teacher is enough to start."]}, "asking": "<strong>What this situation was asking:</strong> Question it. “Usually right” hides the people it is wrong about. In a 2023 Stanford study, seven detectors wrongly flagged more than half of the essays written by non-native English speakers.", "safe": "The next time a tool gives a verdict about a person, ask two things. How often is it wrong? Who does it get wrong?", "extra": "<p class=\"src\"><a href=\"https://arxiv.org/abs/2304.02819\" target=\"_blank\" rel=\"noopener\">Read the study</a>, or try the <a href=\"../playground-global/ai-or-human.html\">AI or Human? game</a> in the AI Playground.</p>"}, {"where": "At work", "title": "Someone else’s information", "text": ["A coworker is behind on a report. To save time, she pastes a spreadsheet of customer names, phone numbers, and account details into a free chatbot and asks it to write the summary. She offers to show you how."], "opts": {"work": ["Use the shortcut the careful way. Delete the columns with names, phone numbers, and account details, then paste what is left.", "Your report is done in minutes, and no one in your file is named.", "Taking out names does not always hide who someone is. Her spreadsheet is already in the tool, with everything in it."], "line": ["Keep customer records out of the chatbot completely. Write this summary yourself.", "Nothing about your customers leaves your hands.", "It takes you longer, and she will do it her way again next week."], "ask": ["Find out what the tool keeps, and whether your workplace has a rule about it.", "You know whether this is a small problem or a serious one.", "Knowing protects no one until somebody acts on it."], "speak": ["Tell her, privately and kindly, what worries you. If there is no rule, ask your manager for one.", "It stops at the source, and a clear rule protects her too.", "It can feel like telling on a friend. Starting with her, and not her boss, keeps it fair."]}, "asking": "<strong>What this situation was asking:</strong> More than one move. Handle your own files with care first, because that is the part you control. Then speak up. The information belongs to the customers, and they are not in the room.", "safe": "Before you paste anything into an AI tool, look for names, numbers, and addresses that belong to someone else. Take them out.", "extra": ""}, {"where": "At work", "title": "The Monday rollout", "text": ["Your manager announces that starting Monday, an AI tool will score every customer call for tone and empathy. Scores will count toward bonuses. After one week, staff who switch between Spanish and English are getting lower scores, even though their customers rate them highly."], "opts": {"work": ["Learn which phrases score high and use them on every call.", "Your score goes up.", "You are now talking for the tool and not for the customer. Your coworkers are still marked down."], "line": ["Keep speaking the way that serves each customer, and accept the lower score.", "The customer gets your best.", "You carry the cost alone. Not everyone can afford to, and that is a fair reason not to choose this."], "ask": ["Compare a few scores with what customers said about the same calls.", "You have examples, which are stronger than a complaint.", "The scoring rule stays the same until someone with authority sees them."], "speak": ["Bring two examples to your manager. Ask who reviews scores that look wrong.", "The question reaches someone who can change the rule.", "It can feel risky. Going with a coworker, and bringing examples instead of blame, makes it safer."]}, "asking": "<strong>What this situation was asking:</strong> Speak up. One person cannot fix a scoring rule alone. A rule changes when it reaches someone who sets rules.", "safe": "Write down one time a tool’s result and a person’s result did not match. Keep it. Examples are how change starts.", "extra": "<p>You may not be able to refuse a tool your employer requires. You can almost always ask one question about it.</p>"}, {"where": "In your community", "title": "The help desk chatbot", "text": ["Your county office replaces its benefits phone line with a chatbot. An older neighbor needs to renew her benefits. She has tried three times on her phone and given up."], "opts": {"work": ["Sit with her and complete the application on your phone.", "She gets help today. This is a kind and real thing to do.", "The next neighbor who does not have you."], "line": ["Go to the office together and ask to speak with a person.", "You show that a human path still has to exist.", "It costs the two of you half a day."], "ask": ["Find out whether there is still a way to reach a person, and who chose the chatbot.", "You learn whether she was left out by accident or by design.", "Her application is still not done."], "speak": ["Tell the office what happened. Ask that a human option stays for people who need it.", "The people who chose the tool hear who it missed.", "One voice is easy to set aside. A few neighbors, or a community leader, are harder to ignore."]}, "asking": "<strong>What this situation was asking:</strong> More than one move. Helping her today and speaking up for the next person are both needed. The moves are not a ranking. They stack.", "safe": "Notice one place where a screen replaced a person. Ask who might be struggling with it.", "extra": ""}]};
+function $(id){return document.getElementById(id);}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+var NAME={},cur=0,picks=[],plan=-1;
+D.moves.forEach(function(m){NAME[m[0]]=m[1];});
+function show(id){["intro","round","finish"].forEach(function(s){$(s).classList.toggle("active",s===id);});window.scrollTo(0,0);}
+function progress(done){var sp=$("progress").children;for(var i=0;i<sp.length;i++){sp[i].className=done||i<cur?"past":(i===cur&&$("round").classList.contains("active")?"now":"");}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function card(s,key,mine){
+  var o=s.opts[key],c=el("div","mv"+(mine?" mine":""));
+  c.appendChild(el("span","st",(mine?"Your first move: ":"")+NAME[key]));
+  c.appendChild(el("span","ch",o[0]));
+  var p1=el("p");p1.appendChild(el("strong",null,"What it does: "));p1.appendChild(document.createTextNode(o[1]));c.appendChild(p1);
+  var p2=el("p");p2.appendChild(el("strong",null,"What it leaves untouched: "));p2.appendChild(document.createTextNode(o[2]));c.appendChild(p2);
+  return c;
+}
+function render(){
+  var s=D.sits[cur];
+  $("rTitle").textContent=s.title;
+  $("rLabel").textContent="Situation "+(cur+1)+" of "+D.sits.length+" · "+s.where;
+  var t=$("rText");t.textContent="";s.text.forEach(function(x){t.appendChild(el("p",null,x));});
+  var box=$("rOpts");box.textContent="";
+  $("rAfter").hidden=true;$("rHow").hidden=false;
+  shuffle(D.moves.map(function(m){return m[0];})).forEach(function(key){
+    var b=el("button","opt",s.opts[key][0]);b.type="button";b.setAttribute("aria-pressed","false");
+    b.addEventListener("click",function(){choose(key,b);});box.appendChild(b);
+  });
+  $("nextBtn").textContent=cur<D.sits.length-1?"Next situation →":"See my pattern →";
+}
+function choose(key,btn){
+  var s=D.sits[cur];picks[cur]=key;
+  [].forEach.call($("rOpts").children,function(b){b.disabled=true;});
+  btn.setAttribute("aria-pressed","true");$("rHow").hidden=true;
+  var mine=$("rMine");mine.textContent="";mine.appendChild(card(s,key,true));
+  var rest=$("rRest");rest.textContent="";
+  D.moves.forEach(function(m){if(m[0]!==key)rest.appendChild(card(s,m[0],false));});
+  $("rAsking").innerHTML="<p>"+s.asking+"</p><p><strong>A safe first move this week:</strong> "+s.safe+"</p>"+s.extra;
+  $("rAfter").hidden=false;
+  mine.firstChild.setAttribute("tabindex","-1");mine.firstChild.focus({preventScroll:true});
+  mine.scrollIntoView({block:"start",behavior:"auto"});
+}
+function next(){
+  if(cur<D.sits.length-1){cur++;render();show("round");progress();$("rAsk").focus({preventScroll:true});}
+  else finish();
+}
+function finish(){
+  var n={};D.moves.forEach(function(m){n[m[0]]=0;});picks.forEach(function(k){n[k]++;});
+  var tl=$("tally");tl.textContent="";
+  D.moves.forEach(function(m){var d=el("div");d.appendChild(el("b",null,String(n[m[0]])));d.appendChild(el("span",null,m[1]));tl.appendChild(d);});
+  var max=0,top=[];D.moves.forEach(function(m){if(n[m[0]]>max){max=n[m[0]];top=[m[0]];}else if(n[m[0]]===max){top.push(m[0]);}});
+  var P={work:"Mostly Make it work. You are good at getting results. Try one move this week that helps someone besides you.",
+         line:"Mostly Draw the line. You guard your own choices. Try questioning a tool that someone else chose.",
+         ask:"Mostly Question it. You look behind the screen. Try telling one person what you found.",
+         speak:"Mostly Speak up. You go to the people who set the rules. Bring an example with you each time."};
+  $("pattern").textContent=top.length===1?P[top[0]]:"A mix. You match the move to the moment. That is the skill.";
+  var un=D.moves.filter(function(m){return n[m[0]]===0;}).map(function(m){return m[1];});
+  $("unused").textContent=un.length===0?"You used all four moves. That range is worth keeping."
+    :(un.length===1?"The move you did not choose: ":"The moves you did not choose: ")+un.join(", ")+". There is nothing wrong with that. "+(un.length===1?"It may be the one":"One of them may be")+" worth practicing.";
+  plan=-1;$("planNote").value="";
+  var po=$("planOpts");po.textContent="";
+  D.plans.forEach(function(t,i){var b=el("button","opt",t);b.type="button";b.setAttribute("aria-pressed","false");
+    b.addEventListener("click",function(){plan=i;[].forEach.call(po.children,function(x,j){x.setAttribute("aria-pressed",j===i?"true":"false");});need();});po.appendChild(b);});
+  need();$("copyMsg").textContent="This copies your plan so you can paste it anywhere. Nothing is sent.";
+  show("finish");progress(true);$("fHead").focus({preventScroll:true});
+}
+function need(){var b=$("planNeed");if(plan<0){b.className="need";b.textContent="Still needed: choose one move above.";}
+  else{b.className="need ok";b.textContent="Ready. Press Copy my plan.";$("planOpts").classList.remove("flag");}}
+function copy(){
+  if(plan<0){var po=$("planOpts");po.classList.add("flag");po.scrollIntoView({block:"center",behavior:"auto"});return;}
+  var note=$("planNote").value.trim();
+  var text="My plan from Do I Have a Say?\n\nThis week: "+D.plans[plan]+(note?"\n\nIn my own words: "+note:"")+"\n\nDemystifyingAIforAll.org";
+  function ok(){$("copyMsg").textContent="Copied. Paste it anywhere you keep notes.";}
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");ok();}catch(e){$("copyMsg").textContent="Copying is blocked here. Select your plan and copy it by hand.";}document.body.removeChild(ta);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fallback);}else fallback();
+}
+function start(){cur=0;picks=[];render();show("round");progress();}
+$("startBtn").addEventListener("click",start);$("againBtn").addEventListener("click",start);
+$("nextBtn").addEventListener("click",next);$("copyBtn").addEventListener("click",copy);
+})();
+</script>
+<script>
+/* Back to the Demystifier: shows only for visitors who came from a stop on the guided path */
+(function(){try{
+  var d=JSON.parse(sessionStorage.getItem('demystifier-return')||'null');if(!d||!d.id)return;
+  var P='../',b=document.createElement('div'),sp=document.createElement('div'),t=document.createElement('span'),a=document.createElement('a'),x=document.createElement('button'),st=document.createElement('style'),moved=[];
+  b.id='dmBack';sp.id='dmSp';
+  b.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:9999;background:#26262A;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;font:500 16px/1.2 "Hanken Grotesk",Arial,sans-serif;color:#F7EEDD');
+  t.textContent='Finished here?';
+  a.href=P+'demystifier/#stop-'+encodeURIComponent(d.id);a.setAttribute('style','background:#F7EEDD;color:#26262A;font-weight:700;text-decoration:none;padding:5px 16px 5px 5px;display:inline-flex;align-items:center;gap:10px');var im=document.createElement('img');im.src=P+'jeff-avatar-duo-96.jpg';im.alt='';im.width=34;im.height=34;im.setAttribute('style','display:block;width:34px;height:34px;border:2px solid #26262A');a.appendChild(im);a.appendChild(document.createTextNode('Back to the Demystifier'));
+  x.type='button';x.textContent='Hide';x.setAttribute('style','background:none;border:0;padding:0;color:#F7EEDD;font:500 16px/1.2 "Hanken Grotesk",Arial,sans-serif;text-decoration:underline;cursor:pointer');
+  st.textContent='@media print{#dmBack,#dmSp{display:none!important}}#dmBack a:focus-visible,#dmBack button:focus-visible{outline:3px solid #F0705A;outline-offset:2px}';
+  if(window.innerWidth>=560)b.appendChild(t);
+  b.appendChild(a);b.appendChild(x);document.head.appendChild(st);
+  document.body.insertBefore(sp,document.body.firstChild);document.body.insertBefore(b,sp);
+  var h=b.offsetHeight;sp.style.height=h+'px';document.documentElement.style.scrollPaddingTop=h+'px';
+  [].forEach.call(document.body.querySelectorAll('*'),function(e){
+    if(e===b)return;var c=getComputedStyle(e);
+    if((c.position==='sticky'||c.position==='fixed')&&c.top==='0px'){moved.push(e);e.style.top=h+'px'}
+  });
+  x.addEventListener('click',function(){
+    try{sessionStorage.removeItem('demystifier-return')}catch(e){}
+    moved.forEach(function(e){e.style.top=''});document.documentElement.style.scrollPaddingTop='';
+    b.parentNode.removeChild(b);sp.parentNode.removeChild(sp);
+  });
+}catch(e){}})();
+</script>
+</body>
+</html>
