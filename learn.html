@@ -415,6 +415,13 @@ main { max-width:1280px;margin:0 auto;padding:40px 56px 80px; }
 .resource-card .r-name { font-family:'Zilla Slab',Georgia,serif;font-weight:700;font-size:22px;line-height:1.15;margin-bottom:8px; }
 .resource-card .r-desc { font-size:16px;line-height:1.5;margin-bottom:14px; }
 .resource-card .r-note { border-top:2px dashed var(--charcoal);padding-top:12px; }
+#notebook-card { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); column-gap:28px; align-items:start; }
+#notebook-card > * { grid-column:2; }
+#notebook-card figure { grid-column:1; grid-row:1 / span 6; margin:0; }
+#notebook-card img { display:block; width:100%; height:auto; border:2px solid var(--charcoal); background:#fff; }
+#notebook-card figcaption { font-size:16px; line-height:1.45; margin-top:10px; }
+#notebook-card .r-desc { max-width:36em; }
+@media (max-width:760px){ #notebook-card { display:flex; } #notebook-card figure { margin-bottom:18px; } }
 .resource-card a { margin-top:auto;align-self:flex-start;font-weight:700;font-size:16px;color:var(--charcoal);padding:6px 0; }
 .empty-state { grid-column:1/-1;text-align:center;padding:60px 20px; }
 .empty-state .e-icon { display:none; }
@@ -773,6 +780,10 @@ function renderAILiteracy() {
     </div>
     <div class="resources-grid">
       <div class="resource-card" id="notebook-card">
+        <figure>
+          <img src="notebook-preview.jpg" width="673" height="323" alt="The notebook's opening screen, titled Understanding AI Literacy, with a question typed into its chat box." loading="lazy">
+          <figcaption>The first question we asked it: "Where do these sources disagree about what a learner should be able to do?"</figcaption>
+        </figure>
         <div class="r-icon"></div>
         <div class="r-type">Ask the sources</div>
         <div class="r-name">Understanding AI Literacy: a research notebook</div>
