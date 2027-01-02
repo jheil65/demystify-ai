@@ -210,6 +210,19 @@ body { font-family: 'Hanken Grotesk', Arial, sans-serif; background: var(--cream
 
 /* AI LITERACY SECTION (demystify-site-style) */
 .ailiteracy-wrap { margin-top:0; font-family:'Hanken Grotesk',Arial,sans-serif; color:var(--charcoal); font-size:16px; line-height:1.5; }
+.choice-card { margin:8px 0 48px; background:var(--cream-light); border:2px solid var(--charcoal); padding:32px 36px; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:8px 44px; align-items:start; }
+.choice-card .def-label { grid-column:1 / -1; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.2em; color:var(--red-text); margin-bottom:6px; }
+.choice-card blockquote { margin:0; }
+.choice-card ol { margin:0; padding-left:1.3em; font-family:'Zilla Slab',Georgia,serif; font-weight:700; font-size:clamp(1.5rem,3.2vw,2.125rem); line-height:1.15; }
+.choice-card li + li { margin-top:14px; }
+.choice-card figcaption { font-size:16px; font-weight:700; margin-top:16px; }
+.choice-card figcaption span { font-weight:400; }
+.choice-card figcaption a { display:block; margin-top:4px; color:var(--charcoal); font-weight:700; }
+.choice-mine { border-left:2px solid var(--charcoal); padding-left:28px; font-size:17px; }
+.choice-mine p { margin:0 0 12px; max-width:34em; }
+.choice-mine a { color:var(--charcoal); font-weight:700; }
+.choice-mine .choice-q { font-family:'Zilla Slab',Georgia,serif; font-weight:700; font-size:22px; line-height:1.2; margin:0; }
+@media (max-width:760px){ .choice-card { grid-template-columns:1fr; padding:22px 20px; } .choice-mine { border-left:none; border-top:2px solid var(--charcoal); padding:18px 0 0; margin-top:18px; } }
 .why-box { margin:8px 0 48px; }
 .why-box h3 { font-family:'Zilla Slab',Georgia,serif; font-weight:700; font-size:clamp(1.75rem,4.5vw,2.5rem); line-height:1.1; border-bottom:2px solid var(--charcoal); padding-bottom:10px; margin-bottom:26px; }
 .why-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:28px 32px; }
@@ -630,8 +643,29 @@ function renderAILiteracy() {
   wrap.className = 'dyn-section ailiteracy-wrap';
 
   wrap.innerHTML = `
+    <!-- THE CHOICE -->
+    <figure class="choice-card">
+      <div class="def-label">Start with a choice</div>
+      <div class="choice-quote">
+      <blockquote>
+        <ol>
+          <li>AI is the best tool ever invented for learning.</li>
+          <li>AI is the best tool ever invented for not learning.</li>
+        </ol>
+      </blockquote>
+      <figcaption>Zvi Mowshowitz · <span>Don't Worry About the Vase, December 2025</span> <a href="https://thezvi.substack.com/p/ai-146-chipping-in" target="_blank" rel="noopener">Read the post →</a></figcaption>
+      </div>
+      <div class="choice-mine">
+        <p>Those two lines hold the fear and the promise of AI.</p>
+        <p>Used one way, AI is an answer machine, and it raises a fair question: who is doing the thinking, and is anyone learning? Skeptics call this <a href="#glossary:cognitive-offloading">cognitive offloading</a>, and they are right to watch for it.</p>
+        <p>Used another way, AI is a patient teacher that can bring learning to far more people than at any other time in history.</p>
+        <p>The tool is the same. What changes is what you ask of it, and of yourself. AI literacy helps you choose your path.</p>
+        <p class="choice-q">Do you want to pass along words that aren't yours, or cultivate the curious learner in you and construct your own knowledge? The choice is yours.</p>
+      </div>
+    </figure>
+
     <!-- WHY IT MATTERS -->
-    <div class="why-box" style="margin-top:8px">
+    <div class="why-box">
       <h3>Why AI Literacy Matters</h3>
       <div class="why-grid">
         <div class="why-item"><div class="wi-icon"></div><div class="wi-text"><strong>Equity</strong>Without AI literacy, existing inequalities deepen. Those who understand AI gain advantages; those who don't fall further behind.</div></div>
@@ -978,6 +1012,7 @@ const GLOSSARY = [
   {term:"Synthetic Media",icon:"🎬",tier:"critical",cat:"ethics",def:"Content (text, images, audio, video) that has been generated or significantly altered by AI. Includes deepfakes, AI-written articles, and AI-generated voice clones.",context:"<strong>Why it matters:</strong> Synthetic media is increasingly indistinguishable from human-created content. Media literacy now requires knowing how to identify AI-generated content, a core AI literacy skill.",prompt:"Could this content be AI-generated? What signals would distinguish it from human-created content?"},
   {term:"Data Privacy",icon:"🔐",tier:"critical",cat:"ethics",def:"The right of individuals to control how their personal data is collected, stored, used, and shared, including when that data is used to train AI models.",context:"<strong>Why it matters:</strong> When students and educators use AI tools, their inputs may become training data. In school contexts especially, understanding data privacy rights is essential.",prompt:"What data from this conversation might be retained or used for training? What should users know about privacy in this context?"},
   {term:"Automation Bias",icon:"🎰",tier:"critical",cat:"ethics",def:"The tendency to over-trust automated systems and favor their outputs over human judgment, even when the system is wrong. A documented phenomenon in healthcare, aviation, and education.",context:"<strong>Why it matters:</strong> When AI grades an essay or recommends a diagnosis, humans often defer to it even when it's wrong. The antidote is critical AI literacy: knowing when to override the machine. <a href='explainers/confident-mistakes/'>See it explained in two minutes.</a>",prompt:"What would it look like to over-rely on your response here? What human judgment should I apply before acting on what you've told me?"},
+  {term:"Cognitive Offloading",icon:"🧠",tier:"critical",cat:"ethics",def:"Using something outside your own head to carry part of a mental task, such as writing a list, using a calculator, or asking AI. People have always done it, and it is often useful.",context:"<strong>Why it matters:</strong> The risk with AI is handing off the thinking that builds understanding, and not only the busywork. Research on how this affects learning is still new. A practical habit is to decide which part of a task you want to keep for yourself.",prompt:"Before you give me an answer, ask what I already think and where I am stuck. Then guide me with questions and hints so that I do the reasoning myself."},
   {term:"Digital Divide",icon:"📶",tier:"critical",cat:"ethics",def:"The gap between those who have access to digital technology, including AI tools, and those who don't, often divided along lines of income, geography, age, and disability.",context:"<strong>Why it matters:</strong> As AI becomes more central to work and learning, those without reliable internet, devices, or AI literacy fall further behind. Equity-focused AI work must address the digital divide explicitly. <a href='explainers/training-data/'>See it explained in two minutes.</a>",prompt:"How could this AI tool or approach be adapted for users with limited internet connectivity, shared devices, or low-bandwidth conditions?"},
 ];
 
